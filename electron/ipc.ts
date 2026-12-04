@@ -27,6 +27,7 @@ import {
 import { enableAdBlocker, getBlockedCount } from './adBlocker'
 import { isLockEnabled, verifyPin, verifyRecovery, setupPin, changePin, clearPin } from './appLock'
 import { resolveToolUrl, shutdownAllTools } from './tools'
+import { getMediaToolsStatus, installMediaTools, ytdlpCommand, ffmpegLocation } from './mediaTools'
 
 // ── App Lock — session state ──────────────────────────────────────────────────
 let _sessionUnlocked = false
@@ -3787,35 +3788,52 @@ export function registerIpcHandlers() {
     } catch (e: any) { return { ok: false, error: e?.message } }
   })
 
-  ipcMain.handle('media:ytdlpAvailable', async () => {
-    const { execFile } = require('child_process') as typeof import('child_process')
-    const bin = process.platform === 'win32' ? 'yt-dlp.exe' : 'yt-dlp'
-    return new Promise<boolean>(resolve => {
-      execFile(bin, ['--version'], (err) => resolve(!err))
+  // yt-dlp / ffmpeg presence, and user-approved install into userData
+  ipcMain.handle('media:ytdlpAvailable', async () => (await getMediaToolsStatus()).ytdlp.installed)
+  ipcMain.handle('media:toolsStatus', () => getMediaToolsStatus())
+  ipcMain.handle('media:installTools', (_e, opts?: { updateYtdlp?: boolean }) => {
+    const win = getMainWindow()
+    return installMediaTools(win, { updateYtdlp: !!opts?.updateYtdlp }, p => {
+      if (win && !win.isDestroyed()) win.webContents.send('media:installProgress', p)
     })
   })
 
+  // yt-dlp download — spawns yt-dlp with the page URL, saves to Downloads folder.
   ipcMain.handle('media:ytdlpDownload', async (_e, { pageUrl, format }: { pageUrl: string; format: string }) => {
+    if (typeof pageUrl !== 'string' || !/^https?:\/\//i.test(pageUrl)) return { ok: false, error: 'Only http(s) pages can be downloaded' }
     const { spawn } = require('child_process') as typeof import('child_process')
-    const bin = process.platform === 'win32' ? 'yt-dlp.exe' : 'yt-dlp'
-    const downloadsPath = require('electron').app.getPath('downloads')
-    const args = format === 'audio'
-      ? ['-x', '--audio-format', 'mp3', '-o', `${downloadsPath}/%(title)s.%(ext)s`, pageUrl]
-      : ['-f', 'bestvideo+bestaudio/best', '-o', `${downloadsPath}/%(title)s.%(ext)s`, pageUrl]
-    return new Promise<{ ok: boolean; error?: string }>(resolve => {
-      const proc = spawn(bin, args, { detached: true, stdio: 'ignore' })
-      proc.on('error', (e) => resolve({ ok: false, error: e.message }))
-      proc.on('close', (code: number) => {
-        if (code === 0) {
-          const win = getMainWindow()
-          win?.webContents.send('media:ytdlpDone', { pageUrl })
-          resolve({ ok: true })
-        } else {
-          resolve({ ok: false, error: `yt-dlp exited with code ${code}` })
-        }
+    const outDir = app.getPath('downloads')
+    const ffDir = ffmpegLocation()
+    const hasFfmpeg = !!ffDir || (await getMediaToolsStatus()).ffmpeg.installed
+    const args = ['--no-playlist', '--no-mtime', '-o', path.join(outDir, '%(title)s.%(ext)s')]
+    if (ffDir) args.push('--ffmpeg-location', ffDir)
+    if (format === 'audio') {
+      args.push('-f', 'bestaudio[ext=m4a]/bestaudio')
+      if (hasFfmpeg) args.push('-x', '--audio-format', 'mp3')
+    } else {
+      args.push('-f', hasFfmpeg ? 'bestvideo[ext=mp4]+bestaudio[ext=m4a]/bestvideo+bestaudio/best' : 'best[ext=mp4]/best')
+      if (hasFfmpeg) args.push('--merge-output-format', 'mp4')
+    }
+    args.push('--', pageUrl)
+    const win = getMainWindow()
+    try {
+      const proc = spawn(ytdlpCommand(), args, { windowsHide: true })
+      let stderr = ''
+      proc.stderr?.on('data', (d: Buffer) => { stderr += d.toString() })
+      return await new Promise<{ ok: boolean; error?: string }>((resolve) => {
+        proc.on('error', (e: Error) => resolve({ ok: false, error: e.message }))
+        proc.on('close', (code: number) => {
+          if (code === 0) {
+            win?.webContents.send('media:ytdlpDone', { pageUrl })
+            resolve({ ok: true })
+          } else {
+            resolve({ ok: false, error: stderr.slice(-300) || `yt-dlp exited with code ${code}` })
+          }
+        })
       })
-      proc.unref()
-    })
+    } catch (e: any) {
+      return { ok: false, error: String(e?.message) }
+    }
   })
 
   ipcMain.handle('media:scanPage', async (_e, tabId: number) => {

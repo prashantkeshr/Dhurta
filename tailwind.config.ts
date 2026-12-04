@@ -18,6 +18,15 @@ export default {
         muted:         'rgb(var(--color-muted) / <alpha-value>)',
         text:          'rgb(var(--color-text) / <alpha-value>)',
         'text-dim':    'rgb(var(--color-text-dim) / <alpha-value>)',
+        // Semantic roles (shared panel components) mapped onto Dhurta's saffron identity
+        accent:           '#FA2D48',
+        'on-accent':      '#FFFFFF',
+        secondary:        '#FF7849',
+        'secondary-tint': '#FF78491F',
+        hover:            'rgb(var(--color-surface3) / <alpha-value>)',
+        success:          '#22C55E',
+        warning:          '#F59E0B',
+        danger:           '#F43F5E',
       },
       fontFamily: {
         sans:    ['Inter', 'Space Grotesk', 'system-ui', 'sans-serif'],
