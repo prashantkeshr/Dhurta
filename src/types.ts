@@ -68,6 +68,7 @@ export type Panel =
   | 'transparency'
   | 'shortcuts'
   | 'ai'
+  | 'media'
 
 export interface LockStatus {
   locked: boolean

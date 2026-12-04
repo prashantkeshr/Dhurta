@@ -19,6 +19,7 @@ import DataHubPanel from './components/panels/DataHubPanel'
 import TransparencyPanel from './components/panels/TransparencyPanel'
 import ShortcutsPanel from './components/panels/ShortcutsPanel'
 import AIPanel from './components/panels/AIPanel'
+import MediaPanel from './components/panels/MediaPanel'
 import BookmarksBar from './components/BookmarksBar'
 import LockScreen from './components/LockScreen'
 import NotificationPermissionBanner from './components/NotificationPermissionBanner'
@@ -61,6 +62,7 @@ const PANEL_WIDTHS: Record<string, number> = {
   transparency: 360,
   shortcuts: 272,
   ai: 320,
+  media: 320,
 }
 
 export default function App() {
@@ -550,6 +552,13 @@ export default function App() {
                 {activePanel === 'shortcuts' && <ShortcutsPanel />}
                 {activePanel === 'ai' && (
                   <AIPanel
+                    activeTabId={activeTabId}
+                    activeTabUrl={activeTab?.url}
+                    activeTabTitle={activeTab?.title}
+                  />
+                )}
+                {activePanel === 'media' && (
+                  <MediaPanel
                     activeTabId={activeTabId}
                     activeTabUrl={activeTab?.url}
                     activeTabTitle={activeTab?.title}

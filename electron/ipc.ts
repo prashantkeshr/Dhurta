@@ -1706,6 +1706,58 @@ function setupDownloadTracking() {
   attachDownloadSession(session.fromPartition('persist:default'))
 }
 
+// ── Media detection: sniff video/audio response headers so the Media panel
+// can offer one-click download. Deduplicates within a 30-second window per URL.
+
+const VIDEO_MIME_RE = /^(video\/|audio\/|application\/(x-mpegURL|vnd\.apple\.mpegurl|dash\+xml|x-mpeg))/i
+const STREAM_EXT_RE = /\.(m3u8|mpd|ts|mp4|webm|mkv|mov|avi|flv|opus|m4a|m4v)(\?|$)/i
+
+const _mediaSeenUrls  = new Map<string, number>()
+const MEDIA_TTL_MS    = 30_000
+
+function _isMediaUrl(url: string): boolean {
+  return STREAM_EXT_RE.test(url.split('?')[0].split('#')[0])
+}
+
+function _attachMediaSniffSession(sess: Electron.Session) {
+  sess.webRequest.onResponseStarted(
+    { urls: ['http://*/*', 'https://*/*'] },
+    (details) => {
+      try {
+        const ct = (details.responseHeaders?.['content-type']?.[0] || '').toLowerCase()
+        const url = details.url
+        const isMedia = VIDEO_MIME_RE.test(ct) || (ct === '' && _isMediaUrl(url))
+        if (!isMedia) return
+        const now = Date.now()
+        const last = _mediaSeenUrls.get(url) || 0
+        if (now - last < MEDIA_TTL_MS) return
+        _mediaSeenUrls.set(url, now)
+        if (_mediaSeenUrls.size > 200) {
+          for (const [k, v] of _mediaSeenUrls) {
+            if (now - v > MEDIA_TTL_MS * 4) _mediaSeenUrls.delete(k)
+          }
+        }
+        const win = getMainWindow()
+        if (!win || win.isDestroyed()) return
+        const tab = [...tabs.values()].find(t => t.view.webContents.id === details.webContentsId)
+        win.webContents.send('media:detected', {
+          url,
+          mimeType: ct || 'video/mp4',
+          pageTitle: tab?.title || '',
+          pageUrl:   tab?.url   || '',
+          tabId:     tab?.id    || -1,
+          isStream:  /m3u8|mpd/i.test(url),
+        })
+      } catch (_) {}
+    }
+  )
+}
+
+function setupMediaDetection() {
+  _attachMediaSniffSession(session.defaultSession)
+  _attachMediaSniffSession(session.fromPartition('persist:default'))
+}
+
 export function saveSession() {
   try {
     const tabsToSave = [...tabs.values()]
@@ -3721,6 +3773,82 @@ export function registerIpcHandlers() {
   // hasn't run yet), so the old `if (win)` guard silently skipped it every launch.
   // The handler now resolves the window lazily at event-fire time.
   setupDownloadTracking()
+
+  // Media detection: sniff video/audio responses so the UI can offer downloads.
+  setupMediaDetection()
+
+  // ── Media download IPC ────────────────────────────────────────────────────
+  ipcMain.handle('media:download', async (_e, url: string) => {
+    const win = getMainWindow()
+    if (!win) return { ok: false, error: 'no window' }
+    try {
+      win.webContents.downloadURL(url)
+      return { ok: true }
+    } catch (e: any) { return { ok: false, error: e?.message } }
+  })
+
+  ipcMain.handle('media:ytdlpAvailable', async () => {
+    const { execFile } = require('child_process') as typeof import('child_process')
+    const bin = process.platform === 'win32' ? 'yt-dlp.exe' : 'yt-dlp'
+    return new Promise<boolean>(resolve => {
+      execFile(bin, ['--version'], (err) => resolve(!err))
+    })
+  })
+
+  ipcMain.handle('media:ytdlpDownload', async (_e, { pageUrl, format }: { pageUrl: string; format: string }) => {
+    const { spawn } = require('child_process') as typeof import('child_process')
+    const bin = process.platform === 'win32' ? 'yt-dlp.exe' : 'yt-dlp'
+    const downloadsPath = require('electron').app.getPath('downloads')
+    const args = format === 'audio'
+      ? ['-x', '--audio-format', 'mp3', '-o', `${downloadsPath}/%(title)s.%(ext)s`, pageUrl]
+      : ['-f', 'bestvideo+bestaudio/best', '-o', `${downloadsPath}/%(title)s.%(ext)s`, pageUrl]
+    return new Promise<{ ok: boolean; error?: string }>(resolve => {
+      const proc = spawn(bin, args, { detached: true, stdio: 'ignore' })
+      proc.on('error', (e) => resolve({ ok: false, error: e.message }))
+      proc.on('close', (code: number) => {
+        if (code === 0) {
+          const win = getMainWindow()
+          win?.webContents.send('media:ytdlpDone', { pageUrl })
+          resolve({ ok: true })
+        } else {
+          resolve({ ok: false, error: `yt-dlp exited with code ${code}` })
+        }
+      })
+      proc.unref()
+    })
+  })
+
+  ipcMain.handle('media:scanPage', async (_e, tabId: number) => {
+    const tab = tabs.get(tabId)
+    if (!tab) return { items: [] }
+    try {
+      const items = await tab.view.webContents.executeJavaScript(`
+        (() => {
+          const seen = new Set()
+          const results = []
+          document.querySelectorAll('video, audio').forEach(el => {
+            const sources = [el.currentSrc, el.src, ...Array.from(el.querySelectorAll('source')).map(s => s.src)]
+            sources.forEach(src => {
+              if (src && !seen.has(src) && !src.startsWith('blob:') && src.startsWith('http')) {
+                seen.add(src)
+                results.push({
+                  src,
+                  tag: el.tagName.toLowerCase(),
+                  duration: el.duration || 0,
+                  width: el.videoWidth || 0,
+                  height: el.videoHeight || 0,
+                  title: document.title || '',
+                  pageUrl: location.href,
+                })
+              }
+            })
+          })
+          return results
+        })()
+      `)
+      return { items: Array.isArray(items) ? items : [] }
+    } catch (_) { return { items: [] } }
+  })
 
   // NOTE: Window resize listeners and VPN restoration are deferred to
   // setupWindowListeners(), which must be called from main.ts AFTER createWindow()

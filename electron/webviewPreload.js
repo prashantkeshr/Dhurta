@@ -298,21 +298,35 @@ try {
     btn.addEventListener('mouseleave', function () { btn.style.background = 'rgba(0,0,0,.78)' })
     document.body && document.body.appendChild(btn)
 
-    let hideTimer
+    let hideTimer, inVideo = false, inBtn = false, raf = 0
     function syncPos() {
       const r = video.getBoundingClientRect()
-      if (r.width < 80 || r.height < 60 || r.top < -10) { btn.style.display = 'none'; return }
-      btn.style.top  = (r.top  + 7)  + 'px'
-      btn.style.left = (r.right - 42) + 'px'
+      btn.style.top  = Math.max(8, r.top + 12) + 'px'
+      btn.style.left = (r.left + r.width / 2 - 17) + 'px'
     }
     function show() { syncPos(); btn.style.display = 'flex'; clearTimeout(hideTimer) }
-    function hide() { hideTimer = setTimeout(function () { btn.style.display = 'none' }, 350) }
+    function hide() {
+      clearTimeout(hideTimer)
+      hideTimer = setTimeout(function () { if (!inVideo && !inBtn) btn.style.display = 'none' }, 600)
+    }
 
-    video.addEventListener('mouseenter', show)
-    video.addEventListener('mouseleave', hide)
-    btn.addEventListener('mouseenter', function () { clearTimeout(hideTimer); syncPos(); btn.style.display = 'flex' })
-    btn.addEventListener('mouseleave', hide)
-    document.addEventListener('scroll', function () { if (btn.style.display !== 'none') syncPos() }, { passive: true })
+    // Player overlays sit above <video>, so it rarely gets mouseenter — hit-test the pointer instead.
+    document.addEventListener('mousemove', function (e) {
+      if (raf) return
+      const x = e.clientX, y = e.clientY
+      raf = requestAnimationFrame(function () {
+        raf = 0
+        const r = video.getBoundingClientRect()
+        const over = video.isConnected && r.width >= 80 && r.height >= 60 &&
+          x >= r.left && x <= r.right && y >= r.top && y <= r.bottom
+        if (over !== inVideo) { inVideo = over; over ? show() : hide() }
+        else if (over) syncPos()
+      })
+    }, { passive: true, capture: true })
+    document.documentElement.addEventListener('mouseleave', function () { inVideo = false; hide() })
+    btn.addEventListener('mouseenter', function () { inBtn = true; clearTimeout(hideTimer); syncPos(); btn.style.display = 'flex' })
+    btn.addEventListener('mouseleave', function () { inBtn = false; hide() })
+    window.addEventListener('scroll', function () { if (btn.style.display !== 'none') syncPos() }, { passive: true, capture: true })
 
     btn.addEventListener('click', function (e) {
       e.stopPropagation()

@@ -25,6 +25,7 @@ const VALID_CHANNELS = new Set([
   'tab:readerChanged',
   'permission:notify',
   'captcha:detected',
+  'media:detected', 'media:ytdlpDone',
 ])
 
 contextBridge.exposeInMainWorld('dhurta', {
@@ -227,6 +228,12 @@ contextBridge.exposeInMainWorld('dhurta', {
 
   // AI assistant — extract page text for local LLM
   getPageTextForAI: (tabId: number) => ipcRenderer.invoke('ai:getPageText', tabId),
+
+  // Media download
+  mediaDownload:       (url: string)   => ipcRenderer.invoke('media:download', url),
+  mediaYtdlpAvailable: ()              => ipcRenderer.invoke('media:ytdlpAvailable'),
+  mediaYtdlpDownload:  (opts: { pageUrl: string; format: string }) => ipcRenderer.invoke('media:ytdlpDownload', opts),
+  mediaScanPage:       (tabId: number) => ipcRenderer.invoke('media:scanPage', tabId),
 
   // Notification permission — respond to a pending request
   respondPermission: (tabId: number, origin: string, allow: boolean, remember: boolean) =>
