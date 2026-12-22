@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -10,145 +10,156 @@
   padding: 0;
 }
 
-/* ── Opera-inspired Dark Theme ───────────────────────────────────────────── */
+/* ── Theme: Dark (default) ─────────────────────────────────────────────────── */
 :root {
   color-scheme: dark;
-  --color-obsidian: 18 18 22;        /* #121216 — Opera deep dark base   */
-  --color-surface:  26 27 32;        /* #1A1B20 — toolbar / panel bg     */
-  --color-surface2: 36 37 44;        /* #24252C — hover / elevated       */
-  --color-surface3: 50 52 62;        /* #32343E — active / selected      */
-  --color-border:   58 60 72;        /* #3A3C48 — neutral subtle border  */
-  --color-muted:    118 120 134;     /* #767886 — muted icons / labels   */
-  --color-text:     240 240 245;     /* #F0F0F5 — Opera-clean near-white */
-  --color-text-dim: 150 152 164;     /* #9698A4 — secondary text         */
-  --accent-primary: #FA2D48;         /* Opera signature red              */
-  --accent-gold:    #FF7849;         /* Opera warm secondary             */
-  --accent-glow:    rgba(250,45,72,0.20);
-  --color-ghost-tab: 10 2 22;
+  --color-obsidian: 10 10 10;
+  --color-surface:  17 17 17;
+  --color-surface2: 26 26 26;
+  --color-surface3: 34 34 34;
+  --color-border:   42 42 42;
+  --color-muted:    102 102 102;
+  --color-text:     232 232 232;
+  --color-text-dim: 153 153 153;
+  /* Ghost mode tab bar — deep purple, overridden for light mode */
+  --color-ghost-tab: 13 0 24;
   --color-ghost-border: 255 0 51;
 }
 
-/* ── Light Theme ─────────────────────────────────────────────────────────── */
+/* ── Theme: Light ──────────────────────────────────────────────────────────── */
 [data-theme="light"] {
   color-scheme: light;
-  --color-obsidian: 248 248 250;    /* #F8F8FA */
-  --color-surface:  240 241 244;    /* #F0F1F4 */
-  --color-surface2: 229 230 236;    /* #E5E6EC */
-  --color-surface3: 215 217 226;    /* #D7D9E2 */
-  --color-border:   194 196 206;    /* #C2C4CE */
-  --color-muted:    118 120 132;    /* #767884 */
-  --color-text:     12 12 18;       /* #0C0C12 */
-  --color-text-dim: 72 74 86;       /* #484A56 */
-  --accent-primary: #FA2D48;
-  --accent-gold:    #E8600A;
-  --accent-glow:    rgba(250,45,72,0.14);
-  --color-ghost-tab: 236 230 255;
-  --color-ghost-border: 172 72 218;
+  /* Blue-tinted neutral palette — feels airy and premium against saffron */
+  --color-obsidian: 250 251 252;    /* #FAFBFC — near-white with subtle cool tint */
+  --color-surface:  242 244 248;    /* #F2F4F8 — light panel bg                  */
+  --color-surface2: 232 235 242;    /* #E8EBF2 — nested surfaces                 */
+  --color-surface3: 220 224 234;    /* #DCE0EA — hover surface                   */
+  --color-border:   198 204 218;    /* #C6CCDA — clean visible border             */
+  --color-muted:    130 142 164;    /* #828EA4 — muted icons / secondary text     */
+  --color-text:     13 18 38;       /* #0D1226 — deep navy-black                  */
+  --color-text-dim: 64 78 108;      /* #404E6C — secondary text                   */
+  /* Ghost mode tab bar — light lavender tint for light theme */
+  --color-ghost-tab: 238 232 255;
+  --color-ghost-border: 180 80 220;
 }
 
 body {
   background: rgb(var(--color-obsidian));
   color: rgb(var(--color-text));
-  font-family: 'Inter', 'Space Grotesk', system-ui, sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
   overflow: hidden;
   user-select: none;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Scrollbar — Opera slim clean */
-::-webkit-scrollbar { width: 4px; height: 4px; }
+/* Scrollbar — slim Opera-style, fades when idle */
+::-webkit-scrollbar { width: 3px; height: 3px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 8px; transition: background 0.25s; }
-::-webkit-scrollbar-thumb:hover { background: var(--accent-primary); }
+::-webkit-scrollbar-thumb { background: rgba(100,100,100,0.25); border-radius: 6px; transition: background 0.25s; }
+::-webkit-scrollbar-thumb:hover { background: #FF4500; }
 
-[data-theme="light"] ::-webkit-scrollbar-track { background: rgba(0,0,0,0.04); }
-[data-theme="light"] ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 8px; }
-[data-theme="light"] ::-webkit-scrollbar-thumb:hover { background: var(--accent-primary); }
+/* ── Light mode overrides ──────────────────────────────────────────────────── */
+[data-theme="light"] ::-webkit-scrollbar-track { background: transparent; }
+[data-theme="light"] ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 6px; }
+[data-theme="light"] ::-webkit-scrollbar-thumb:hover { background: #FF4500; }
 
-/* ── Opera tab shape — rounded top corners ───────────────────────────────── */
-.tab-sharp { border-radius: 8px 8px 0 0; }
+/* Tab bar items — rounded top corners for Chrome-style physical tab shape */
+.tab-sharp { border-radius: 6px 6px 0 0; }
 
-/* Opera active tab — elevated bg + TOP accent border (Opera trademark) */
+/* Saffron underline for active tab + elevation shadow */
 .tab-active {
   position: relative;
-  box-shadow: none;
+  box-shadow: 0 -4px 16px rgba(0,0,0,0.42), 0 -1px 0 rgba(255,255,255,0.03) inset;
 }
 .tab-active::after {
   content: '';
   position: absolute;
-  top: 0;
+  bottom: 0;
   left: 0;
   right: 0;
   height: 2px;
-  background: var(--accent-primary);
-  border-radius: 2px 2px 0 0;
+  background: #FF4500;
+  box-shadow: 0 0 8px #FF4500;
 }
 
+/* Light mode active tab — crisp underline, no dark glow bleed */
 [data-theme="light"] .tab-active::after {
-  box-shadow: none;
+  box-shadow: 0 0 5px rgba(255, 69, 0, 0.45);
 }
 
+/* Light mode active tab — subtle top shadow for "lifted" feeling */
 [data-theme="light"] .tab-active {
-  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  box-shadow: 0 -1px 6px rgba(13, 18, 38, 0.06) inset;
 }
 
-/* Sidebar icon — Opera clean, no glow */
+/* Sidebar icon glow on hover */
 .sidebar-icon {
-  transition: color 0.15s;
+  transition: color 0.15s, filter 0.15s;
 }
 .sidebar-icon:hover {
-  color: var(--accent-primary);
+  color: #FF4500;
+  filter: drop-shadow(0 0 6px #FF4500);
 }
 
-/* Ghost mode pulse */
+/* Ghost mode pulse on sidebar icon */
 .ghost-active {
-  color: var(--accent-primary);
+  color: #FF4500;
   animation: saffron-pulse 2s ease-in-out infinite;
-  filter: drop-shadow(0 0 8px var(--accent-primary));
+  filter: drop-shadow(0 0 8px #FF4500);
 }
 
-[data-theme="light"] .sidebar-icon:hover { color: var(--accent-primary); filter: none; }
-[data-theme="light"] .ghost-active { filter: none; }
+/* Light mode — remove neon glow from sidebar icons (looks harsh on white) */
+[data-theme="light"] .sidebar-icon:hover {
+  color: #FF4500;
+  filter: none;
+}
+[data-theme="light"] .ghost-active {
+  filter: none;
+}
 
-/* Glitch hover */
+/* Glitch on hover */
 .glitch-hover:hover {
   animation: glitch 0.4s ease-in-out;
 }
 
-/* Opera sidebar — solid dark panel (not glass) */
+/* Glassmorphism sidebar */
 .glass {
-  background: rgb(var(--color-surface));
-  border-right: 1px solid rgba(255,255,255,0.07);
-  box-shadow: 1px 0 0 rgba(0,0,0,0.3);
+  background: rgba(10, 10, 10, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
+/* Light mode sidebar — white frosted glass with right-side depth shadow */
 [data-theme="light"] .glass {
-  background: rgb(var(--color-surface));
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  box-shadow: 1px 0 0 rgba(0,0,0,0.06);
-  border-right-color: rgba(0,0,0,0.08);
+  background: rgba(248, 249, 252, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 2px 0 24px rgba(13, 18, 38, 0.07), 1px 0 0 rgba(13, 18, 38, 0.05);
+  border-right-color: rgba(198, 204, 218, 0.5);
 }
 
-/* URL bar container */
+/* URL bar glassmorphism — frosted chrome feel like Opera */
 .url-bar {
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
 }
 
-/* UI density */
+/* UI density overrides — set via data-density on <html> */
 [data-density="compact"] body { zoom: 0.91; }
 [data-density="comfortable"] body { zoom: 1.08; }
 
-/* Text size */
+/* Text size overrides — set via data-fontsize on <html> */
 [data-fontsize="small"]  body { font-size: 11px; }
 [data-fontsize="large"]  body { font-size: 15px; }
 [data-fontsize="xlarge"] body { font-size: 17px; }
 
-/* Draggable region */
-.drag-region { -webkit-app-region: drag; }
-.no-drag { -webkit-app-region: no-drag; }
+/* Draggable titlebar region */
+.drag-region {
+  -webkit-app-region: drag;
+}
+.no-drag {
+  -webkit-app-region: no-drag;
+}
 
 /* Input reset */
 input, textarea {
@@ -158,34 +169,34 @@ input, textarea {
   font-family: inherit;
 }
 
-/* URL bar font */
+/* URL bar font — Inter for a clean Chrome/Opera feel */
 .url-font {
   font-family: 'Inter', system-ui, sans-serif;
   font-size: 12.5px;
   letter-spacing: -0.01em;
 }
 
-/* Panel overlay */
+/* Panel overlay fade-in */
 .panel-overlay {
-  animation: panel-slide-in 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: fade-in 0.15s ease-out;
 }
 
-/* Nuclear button — Opera red on hover */
+/* Nuclear button pulse */
 .nuclear-btn {
   transition: all 0.2s;
 }
 .nuclear-btn:hover {
-  background: var(--accent-primary);
-  box-shadow: 0 0 20px var(--accent-glow), 0 0 40px var(--accent-glow);
+  background: #FF4500;
+  box-shadow: 0 0 20px #FF4500, 0 0 40px #FF450044;
 }
 
+/* Light mode nuclear — softer glow (dark glow bleeds on white) */
 [data-theme="light"] .nuclear-btn:hover {
-  background: var(--accent-primary);
-  box-shadow: 0 0 14px rgba(250,45,72,0.4), 0 2px 8px rgba(250,45,72,0.26);
+  background: #FF4500;
+  box-shadow: 0 0 14px rgba(255, 69, 0, 0.4), 0 2px 8px rgba(255, 69, 0, 0.25);
   color: #fff;
 }
 
-/* ── Keyframes ─────────────────────────────────────────────────────────────── */
 @keyframes glitch {
   0%, 100% { transform: translate(0); opacity: 1; }
   20% { transform: translate(-2px, 1px); opacity: 0.8; }
@@ -195,8 +206,8 @@ input, textarea {
 }
 
 @keyframes saffron-pulse {
-  0%, 100% { box-shadow: 0 0 5px var(--accent-primary); }
-  50% { box-shadow: 0 0 14px var(--accent-primary), 0 0 28px var(--accent-glow); }
+  0%, 100% { box-shadow: 0 0 4px #FF4500; }
+  50% { box-shadow: 0 0 12px #FF4500, 0 0 24px #FF450055; }
 }
 
 @keyframes fade-in {
@@ -204,11 +215,16 @@ input, textarea {
   to { opacity: 1; transform: translateX(0); }
 }
 
+/* ── Chrome/Opera-style panel slide-in from left ──────────────────────────── */
 @keyframes panel-slide-in {
   from { opacity: 0; transform: translateX(-12px); }
   to   { opacity: 1; transform: translateX(0); }
 }
+.panel-overlay {
+  animation: panel-slide-in 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
 
+/* ── Tab smooth-appear on new tab ─────────────────────────────────────────── */
 @keyframes tab-appear {
   from { opacity: 0; transform: scaleX(0.85); transform-origin: left; }
   to   { opacity: 1; transform: scaleX(1); }
@@ -217,11 +233,12 @@ input, textarea {
   animation: tab-appear 0.14s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* ── Smooth tab background transition ─────────────────────────────────────── */
 .tab-sharp {
   transition: background-color 0.1s ease, color 0.1s ease;
 }
 
-/* Close button — hidden, visible on hover */
+/* ── Close button always visible on active tab ────────────────────────────── */
 .tab-close-btn {
   opacity: 0;
   transition: opacity 0.12s ease, color 0.1s ease, transform 0.08s ease;
@@ -232,9 +249,10 @@ input, textarea {
 }
 .tab-close-btn:hover {
   opacity: 1 !important;
-  color: var(--accent-primary);
+  color: #FF4500;
 }
 
+/* ── Tooltip slide-down ────────────────────────────────────────────────────── */
 @keyframes tooltip-in {
   from { opacity: 0; transform: translateY(-4px) scale(0.97); }
   to   { opacity: 1; transform: translateY(0) scale(1); }
@@ -243,6 +261,7 @@ input, textarea {
   animation: tooltip-in 0.12s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* ── Toggle switch — smooth thumb slide ──────────────────────────────────── */
 .toggle-thumb {
   transition: left 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.15s ease;
 }
@@ -250,12 +269,14 @@ input, textarea {
   transition: background 0.15s ease, border-color 0.15s ease;
 }
 
+/* ── Button press ripple ──────────────────────────────────────────────────── */
 @keyframes btn-press {
   0%   { transform: scale(1); }
   50%  { transform: scale(0.93); }
   100% { transform: scale(1); }
 }
 
+/* ── Sidebar panel item hover ─────────────────────────────────────────────── */
 .sidebar-btn {
   transition: color 0.12s ease, background 0.12s ease, transform 0.08s ease;
 }
@@ -263,10 +284,12 @@ input, textarea {
   transform: scale(0.9);
 }
 
+/* ── URL bar focus ring (Chrome-style) ───────────────────────────────────── */
 .url-bar-focus-ring {
   transition: box-shadow 0.15s ease, border-color 0.15s ease;
 }
 
+/* ── Inline confirm row (extension removal) ──────────────────────────────── */
 @keyframes confirm-slide-in {
   from { opacity: 0; max-height: 0; }
   to   { opacity: 1; max-height: 48px; }
@@ -290,7 +313,7 @@ input, textarea {
   animation: tab-tooltip-in 0.1s ease-out;
 }
 
-/* Favicon placeholder shimmer */
+/* Favicon placeholder shimmer — plays while favicon loads */
 @keyframes favicon-shimmer {
   0%   { transform: translateX(-100%); }
   100% { transform: translateX(100%); }
@@ -298,7 +321,7 @@ input, textarea {
 .favicon-shimmer {
   position: relative;
   overflow: hidden;
-  background: rgba(255,255,255,0.08);
+  background: rgba(60,60,60,0.8);
   border-radius: 2px;
 }
 .favicon-shimmer::after {
@@ -309,14 +332,14 @@ input, textarea {
   animation: favicon-shimmer 1.5s ease-in-out infinite;
 }
 
-/* Tab audio pulse */
+/* Tab audio — pulse when playing */
 @keyframes audio-pulse {
   0%, 100% { opacity: 0.65; }
   50%       { opacity: 1; }
 }
 .tab-audio-playing { animation: audio-pulse 1.8s ease-in-out infinite; }
 
-/* Chakra spin — Opera red glow */
+/* Chakra privacy mode — slow wheel spin, accelerates on first enable then settles */
 @keyframes chakra-spin {
   from { transform: rotate(0deg); }
   to   { transform: rotate(360deg); }
@@ -324,7 +347,7 @@ input, textarea {
 
 .chakra-active {
   animation: chakra-spin 6s linear infinite;
-  filter: drop-shadow(0 0 6px var(--accent-primary)) drop-shadow(0 0 14px var(--accent-glow));
+  filter: drop-shadow(0 0 6px #FF4500) drop-shadow(0 0 14px #FF450055);
 }
 
 .chakra-idle {
@@ -336,7 +359,7 @@ input, textarea {
   opacity: 1;
 }
 
-/* Tab loading bar — Opera red to orange */
+/* Tab bar loading progress bar — indeterminate shimmer */
 @keyframes tab-loading-sweep {
   0%   { transform: translateX(-100%); }
   60%  { transform: translateX(200%); }
@@ -349,7 +372,7 @@ input, textarea {
   left: 0;
   width: 55%;
   height: 100%;
-  background: linear-gradient(90deg, transparent 0%, var(--accent-primary) 35%, var(--accent-gold) 65%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, #FF4500 40%, #FFB300 60%, transparent 100%);
   animation: tab-loading-sweep 1.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
@@ -358,51 +381,60 @@ input, textarea {
   100% { transform: translateX(400%); }
 }
 
-/* Light mode overrides */
+/* ── Light mode component elevation ───────────────────────────────────────── */
+
+/* Panels slide in with a shadow to "float" above the browser content */
 [data-theme="light"] .panel-overlay {
-  box-shadow: 4px 0 36px rgba(0,0,0,0.08), 1px 0 0 rgba(0,0,0,0.04);
+  box-shadow: 4px 0 32px rgba(13, 18, 38, 0.1), 1px 0 0 rgba(13, 18, 38, 0.06);
 }
 
+/* URL bar — separate it from the white page content with a crisp bottom shadow */
 [data-theme="light"] .url-bar {
   background: rgb(var(--color-surface));
-  box-shadow: 0 1px 0 rgba(0,0,0,0.06);
-  border-bottom-color: rgba(0,0,0,0.1) !important;
+  box-shadow: 0 1px 0 rgba(13, 18, 38, 0.06), 0 2px 8px rgba(13, 18, 38, 0.04);
+  border-bottom-color: rgba(198, 204, 218, 0.7) !important;
 }
 
+/* Tab bar — light mode top border and deeper active-tab separation */
 [data-theme="light"] .tab-bar {
   background: rgb(var(--color-surface));
-  border-bottom-color: rgba(0,0,0,0.1) !important;
+  border-bottom-color: rgba(198, 204, 218, 0.8) !important;
 }
 
+/* Inactive tab hover in light mode — warmer saffron tint */
 [data-theme="light"] .tab-inactive-hover:hover {
   background: rgb(var(--color-surface2));
 }
 
+/* Download tray popup in light — distinct card shadow */
 [data-theme="light"] .download-tray-popup {
-  box-shadow: 0 10px 36px rgba(0,0,0,0.1), 0 2px 8px rgba(0,0,0,0.06),
-              0 0 0 1px rgba(0,0,0,0.04);
+  box-shadow: 0 8px 32px rgba(13, 18, 38, 0.12), 0 2px 8px rgba(13, 18, 38, 0.06),
+              0 0 0 1px rgba(13, 18, 38, 0.05);
 }
 
+/* URL input box in light — inset shadow for depth, white bg for contrast */
 [data-theme="light"] .url-input-box {
   background: #ffffff !important;
-  box-shadow: inset 0 1px 3px rgba(0,0,0,0.06), inset 0 0 0 1px rgba(0,0,0,0.1);
+  box-shadow: inset 0 1px 3px rgba(13, 18, 38, 0.08), inset 0 0 0 1px rgba(198, 204, 218, 0.8);
   border-color: transparent !important;
 }
 
 [data-theme="light"] .url-input-box:focus-within {
-  box-shadow: inset 0 1px 2px rgba(0,0,0,0.04),
-              0 0 0 2px rgba(250,45,72,0.2);
+  box-shadow: inset 0 1px 3px rgba(13, 18, 38, 0.06),
+              0 0 0 2px rgba(255, 69, 0, 0.18);
   border-color: transparent !important;
 }
 
+/* Saffron badge / chip — brighter on white backgrounds */
 [data-theme="light"] .chip-saffron {
-  background: rgba(250,45,72,0.08);
-  color: #c0001a;
-  border-color: rgba(250,45,72,0.3);
+  background: rgba(255, 69, 0, 0.08);
+  color: #cc3700;
+  border-color: rgba(255, 69, 0, 0.3);
 }
 
+/* Ghost badge in light mode */
 [data-theme="light"] .ghost-badge {
-  background: rgba(250,45,72,0.07);
-  color: #c0001a;
-  border-color: rgba(250,45,72,0.25);
+  background: rgba(255, 69, 0, 0.06);
+  color: #cc3700;
+  border-color: rgba(255, 69, 0, 0.25);
 }
