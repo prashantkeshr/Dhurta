@@ -122,7 +122,7 @@ export default function Sidebar({
       <button
         title={ghostMode
           ? (torActive ? 'Ghost ON · Tor active ✓' : 'Ghost ON · upgrading to Tor…')
-          : 'Dhurta Developer Browser — Enable Ghost Mode (Tor + fingerprint spoofing)'}
+          : 'Dhurta — Enable Ghost Mode (Tor + fingerprint spoofing)'}
         onClick={onToggleGhost}
         className="w-10 h-10 flex items-center justify-center mb-0.5 transition-all duration-300 active:scale-[0.92] relative"
         style={ghostMode ? {
@@ -131,7 +131,7 @@ export default function Sidebar({
           background: 'radial-gradient(circle, #FF003318 0%, transparent 70%)',
         } : {}}
       >
-        <img src="./dhurta-logo.png" alt="Dhurta Developer Browser" draggable={false}
+        <img src="./dhurta-logo.png" alt="Dhurta" draggable={false}
           className="w-9 h-9 object-contain transition-all duration-300"
           style={ghostMode
             ? { filter: 'drop-shadow(0 0 8px #FF0033cc) drop-shadow(0 0 20px #FF003388)' }
@@ -143,12 +143,12 @@ export default function Sidebar({
 
       {/* Chakra — one-click full shield */}
       <button
-        title={chakraBusy ? 'Activating…' : chakraActive ? 'Dhurta Developer Browser — Chakra Shield ON (click to disable)' : 'Dhurta Developer Browser — Chakra Shield (enable all privacy)'}
+        title={chakraBusy ? 'Activating…' : chakraActive ? 'Dhurta — Chakra Shield ON (click to disable)' : 'Dhurta — Chakra Shield (enable all privacy)'}
         onClick={onToggleChakra}
         disabled={chakraBusy}
         className="w-10 h-10 flex items-center justify-center transition-all duration-300 active:scale-[0.92] disabled:opacity-50"
       >
-        <img src="./chakra-icon.png" alt="Dhurta Developer Browser — Chakra Shield" draggable={false}
+        <img src="./chakra-icon.png" alt="Dhurta — Chakra Shield" draggable={false}
           className={['w-8 h-8 object-contain', chakraActive ? 'chakra-active' : 'chakra-idle'].join(' ')} />
       </button>
 

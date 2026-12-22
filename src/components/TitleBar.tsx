@@ -65,7 +65,7 @@ export default function TitleBar({ title, onOpenOmni }: Props) {
       <div className="w-16 shrink-0 flex items-center justify-center">
         <img
           src="./dhurta-logo.png"
-          alt="Dhurta Developer Browser"
+          alt="Dhurta"
           className="w-8 h-8 object-contain"
           style={{ filter: 'drop-shadow(0 0 5px rgba(250,45,72,0.5)) drop-shadow(0 0 12px rgba(255,120,73,0.2))' }}
           draggable={false}
@@ -74,7 +74,7 @@ export default function TitleBar({ title, onOpenOmni }: Props) {
 
       {/* Title — show page title or branded app name */}
       <div className="flex-1 flex items-center justify-center gap-2 min-w-0">
-        {title && title !== 'Dhurta' && title !== 'Dhurta Developer Browser' ? (
+        {title && title !== 'Dhurta' ? (
           <span className="text-xs text-muted font-mono tracking-widest uppercase truncate max-w-[400px]">
             {title}
           </span>
@@ -83,11 +83,6 @@ export default function TitleBar({ title, onOpenOmni }: Props) {
             <span className="text-[10px] font-mono tracking-[0.3em] uppercase"
               style={{ color: 'var(--accent-primary)', letterSpacing: '0.3em' }}>
               DHURTA
-            </span>
-            <span className="text-[10px] font-mono text-muted/40 tracking-widest">·</span>
-            <span className="text-[10px] font-mono tracking-[0.22em] uppercase"
-              style={{ color: 'rgba(240,240,245,0.45)', letterSpacing: '0.22em' }}>
-              DEVELOPER BROWSER
             </span>
           </span>
         )}

@@ -348,7 +348,7 @@ export default function NewTabPage({ onNavigate, ghost, wallpapers, browserTheme
       <div className="flex flex-col items-center">
         <img
           src="./dhurta-logo.png"
-          alt="Dhurta Developer Browser"
+          alt="Dhurta"
           draggable={false}
           className="w-28 h-28 object-contain select-none transition-all duration-500"
           style={ghost
@@ -367,14 +367,6 @@ export default function NewTabPage({ onNavigate, ghost, wallpapers, browserTheme
           }}>
             {ghost ? 'GHOST MODE' : 'DHURTA'}
           </span>
-          {!ghost && (
-            <>
-              <span style={{ color: 'rgba(88,96,148,0.4)', fontSize: '8px' }}>·</span>
-              <span style={{ color: 'rgba(218,222,248,0.3)', letterSpacing: '0.3em', fontSize: '9px' }}>
-                DEVELOPER BROWSER
-              </span>
-            </>
-          )}
         </h1>
         {ghost && (
           <p className="text-[10px] font-mono tracking-wider mt-0.5" style={{ color: '#FF0033', textShadow: '0 0 6px #FF003388' }}>

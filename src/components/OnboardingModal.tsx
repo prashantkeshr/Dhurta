@@ -13,13 +13,13 @@ interface Step {
 const STEPS: Step[] = [
   {
     icon: (
-      <img src="./dhurta-logo.png" alt="Dhurta Developer Browser" draggable={false}
+      <img src="./dhurta-logo.png" alt="Dhurta" draggable={false}
         className="w-16 h-16 object-contain"
         style={{ filter: 'drop-shadow(0 0 18px rgba(250,45,72,0.55)) drop-shadow(0 0 36px rgba(255,120,73,0.22))' }} />
     ),
-    title: 'Welcome to Dhurta Developer Browser',
+    title: 'Welcome to Dhurta',
     subtitle: 'The browser that puts privacy first — always.',
-    body: 'Dhurta Developer Browser is built around one principle: what you browse is your business. No telemetry, no cloud sync, no fingerprinting. Everything runs locally on your machine.',
+    body: 'Dhurta is built around one principle: what you browse is your business. No telemetry, no cloud sync, no fingerprinting. Everything runs locally on your machine.',
     accent: '#FA2D48',
   },
   {
