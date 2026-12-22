@@ -22,7 +22,7 @@ export type { FingerprintProfile, FingerprintOptions } from './fingerprint/index
 export {
   DESKTOP_PROFILE,
   MOBILE_PROFILE,
-  buildBaselineScript,
+  buildBaselineScript, buildChromeShimScript,
   buildNoiseScript,
   buildFingerprintScript,
 } from './fingerprint/index'

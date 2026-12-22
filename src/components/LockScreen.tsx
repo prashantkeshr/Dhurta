@@ -75,7 +75,7 @@ export default function LockScreen({ hasPin, onUnlocked }: Props) {
       {!hasPin && (mode === 'setup-pin' || mode === 'confirm-pin') && (
         <button
           onClick={onUnlocked}
-          className="absolute top-3 left-3 flex items-center gap-1.5 text-muted hover:text-text transition-colors text-xs font-mono"
+          className="absolute top-3 left-3 flex items-center gap-1.5 text-muted hover:text-text transition-colors text-xs font-sans"
         >
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square">
             <polyline points="9,2 4,7 9,12" />
@@ -93,7 +93,7 @@ export default function LockScreen({ hasPin, onUnlocked }: Props) {
         <div className="flex flex-col items-center gap-2">
           <img src="./dhurta-logo.png" alt="Dhurta" className="w-14 h-14 object-contain opacity-90"
             style={{ filter: 'drop-shadow(0 0 12px #FF450066)' }} />
-          <p className="text-[10px] font-mono text-saffron uppercase tracking-[0.3em]">
+          <p className="text-xs font-sans text-saffron uppercase tracking-[0.3em]">
             {mode === 'show-recovery' ? 'Save Recovery Phrase' :
              mode === 'recovery'      ? 'Account Recovery' :
              mode === 'setup-pin'     ? 'Create Browser Lock' :
@@ -113,16 +113,16 @@ export default function LockScreen({ hasPin, onUnlocked }: Props) {
               onChange={e => { setPin(e.target.value); setError('') }}
               onKeyDown={handleKeyDown}
               placeholder="Enter PIN"
-              className="w-full bg-transparent border-b border-border focus:border-saffron text-center text-lg font-mono text-text outline-none py-2 transition-colors tracking-[0.5em]"
+              className="w-full bg-transparent border-b border-border focus:border-saffron text-center text-lg font-sans text-text outline-none py-2 transition-colors tracking-[0.5em]"
               autoComplete="off"
             />
-            {error && <p className="text-[10px] font-mono text-red-400 text-center">{error}</p>}
+            {error && <p className="text-xs font-sans text-red-400 text-center">{error}</p>}
             <button onClick={handleUnlock}
-              className="w-full py-2.5 bg-saffron text-black font-mono text-xs uppercase tracking-widest hover:bg-orange-400 transition-colors">
+              className="w-full py-2.5 bg-saffron text-black font-sans text-xs uppercase tracking-wide hover:bg-orange-400 transition-colors">
               Unlock
             </button>
             <button onClick={() => { setMode('recovery'); setError('') }}
-              className="text-[10px] font-mono text-muted hover:text-saffron transition-colors">
+              className="text-xs font-sans text-muted hover:text-saffron transition-colors">
               Forgot PIN? Use recovery phrase
             </button>
           </>
@@ -131,7 +131,7 @@ export default function LockScreen({ hasPin, onUnlocked }: Props) {
         {/* ── Setup PIN ── */}
         {(mode === 'setup-pin' || mode === 'confirm-pin') && (
           <>
-            <p className="text-[10px] font-mono text-muted text-center leading-relaxed">
+            <p className="text-xs font-sans text-muted text-center leading-relaxed">
               {mode === 'setup-pin'
                 ? 'Create a PIN to lock Dhurta. You\'ll need it every time the browser starts.'
                 : 'Enter your PIN again to confirm.'}
@@ -148,17 +148,17 @@ export default function LockScreen({ hasPin, onUnlocked }: Props) {
               }}
               onKeyDown={handleKeyDown}
               placeholder={mode === 'setup-pin' ? 'Create PIN (min 4 chars)' : 'Confirm PIN'}
-              className="w-full bg-transparent border-b border-border focus:border-saffron text-center text-lg font-mono text-text outline-none py-2 transition-colors tracking-[0.5em]"
+              className="w-full bg-transparent border-b border-border focus:border-saffron text-center text-lg font-sans text-text outline-none py-2 transition-colors tracking-[0.5em]"
               autoComplete="new-password"
             />
-            {error && <p className="text-[10px] font-mono text-red-400 text-center">{error}</p>}
+            {error && <p className="text-xs font-sans text-red-400 text-center">{error}</p>}
             <button onClick={handleSetup}
-              className="w-full py-2.5 bg-saffron text-black font-mono text-xs uppercase tracking-widest hover:bg-orange-400 transition-colors">
+              className="w-full py-2.5 bg-saffron text-black font-sans text-xs uppercase tracking-wide hover:bg-orange-400 transition-colors">
               {mode === 'setup-pin' ? 'Next' : 'Create Lock'}
             </button>
             {mode === 'confirm-pin' && (
               <button onClick={() => { setMode('setup-pin'); setConfirm(''); setError('') }}
-                className="text-[10px] font-mono text-muted hover:text-saffron transition-colors">
+                className="text-xs font-sans text-muted hover:text-saffron transition-colors">
                 ← Back
               </button>
             )}
@@ -169,16 +169,16 @@ export default function LockScreen({ hasPin, onUnlocked }: Props) {
         {mode === 'show-recovery' && (
           <>
             <div className="w-full border border-saffron/40 bg-obsidian p-4 space-y-3">
-              <p className="text-[10px] font-mono text-saffron uppercase tracking-widest">Your Recovery Phrase</p>
+              <p className="text-xs font-sans text-saffron uppercase tracking-wide">Your Recovery Phrase</p>
               <div className="grid grid-cols-3 gap-2">
                 {recovery.split(' ').map((word, i) => (
                   <div key={i} className="border border-border px-2 py-1 text-center">
-                    <span className="text-[10px] font-mono text-muted block">{i + 1}</span>
-                    <span className="text-[11px] font-mono text-text">{word}</span>
+                    <span className="text-xs font-sans text-muted block">{i + 1}</span>
+                    <span className="text-xs font-sans text-text">{word}</span>
                   </div>
                 ))}
               </div>
-              <p className="text-[10px] font-mono text-muted leading-relaxed">
+              <p className="text-xs font-sans text-muted leading-relaxed">
                 Write this down and keep it safe. It is the only way to recover access if you forget your PIN.
                 This phrase will never be shown again.
               </p>
@@ -186,12 +186,12 @@ export default function LockScreen({ hasPin, onUnlocked }: Props) {
             <label className="flex items-center gap-2 cursor-pointer">
               <input type="checkbox" checked={confirmed} onChange={e => setConfirmed(e.target.checked)}
                 className="w-3 h-3 accent-saffron" />
-              <span className="text-[10px] font-mono text-muted">I have saved my recovery phrase</span>
+              <span className="text-xs font-sans text-muted">I have saved my recovery phrase</span>
             </label>
             <button
               onClick={() => { if (confirmed) onUnlocked() }}
               disabled={!confirmed}
-              className="w-full py-2.5 bg-saffron text-black font-mono text-xs uppercase tracking-widest hover:bg-orange-400 transition-colors disabled:opacity-40">
+              className="w-full py-2.5 bg-saffron text-black font-sans text-xs uppercase tracking-wide hover:bg-orange-400 transition-colors disabled:opacity-40">
               Enter Dhurta
             </button>
           </>
@@ -200,7 +200,7 @@ export default function LockScreen({ hasPin, onUnlocked }: Props) {
         {/* ── Recovery ── */}
         {mode === 'recovery' && (
           <>
-            <p className="text-[10px] font-mono text-muted text-center leading-relaxed">
+            <p className="text-xs font-sans text-muted text-center leading-relaxed">
               Enter your 6-word recovery phrase exactly as written.
             </p>
             <textarea
@@ -209,20 +209,20 @@ export default function LockScreen({ hasPin, onUnlocked }: Props) {
               onChange={e => { setRecoveryInput(e.target.value); setError('') }}
               placeholder="word1 word2 word3 word4 word5 word6"
               rows={3}
-              className="w-full bg-obsidian border border-border focus:border-saffron text-xs font-mono text-text outline-none px-3 py-2 resize-none transition-colors"
+              className="w-full bg-obsidian border border-border focus:border-saffron text-xs font-sans text-text outline-none px-3 py-2 resize-none transition-colors"
               autoComplete="off"
             />
-            {error && <p className="text-[10px] font-mono text-red-400 text-center">{error}</p>}
+            {error && <p className="text-xs font-sans text-red-400 text-center">{error}</p>}
             <button onClick={handleRecover}
-              className="w-full py-2.5 bg-saffron text-black font-mono text-xs uppercase tracking-widest hover:bg-orange-400 transition-colors">
+              className="w-full py-2.5 bg-saffron text-black font-sans text-xs uppercase tracking-wide hover:bg-orange-400 transition-colors">
               Recover Access
             </button>
             <button onClick={() => { setMode('enter-pin'); setError('') }}
-              className="text-[10px] font-mono text-muted hover:text-saffron transition-colors">
+              className="text-xs font-sans text-muted hover:text-saffron transition-colors">
               ← Back to PIN entry
             </button>
             <div className="border-t border-border/40 pt-3 w-full space-y-1">
-              <p className="text-[10px] font-mono text-muted/60 text-center leading-relaxed">
+              <p className="text-xs font-sans text-muted/60 text-center leading-relaxed">
                 Recovery works offline — no internet needed.
                 Your recovery phrase was shown once when you set up the lock.
               </p>

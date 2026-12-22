@@ -1,6 +1,6 @@
 export type { FingerprintProfile } from './profile'
 export { DESKTOP_PROFILE, MOBILE_PROFILE } from './profile'
-export { buildBaselineScript } from './baseline'
+export { buildBaselineScript, buildChromeShimScript } from './baseline'
 export { buildNoiseScript } from './noise'
 
 import type { FingerprintProfile } from './profile'

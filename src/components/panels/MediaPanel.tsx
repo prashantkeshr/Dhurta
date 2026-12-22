@@ -267,7 +267,7 @@ export default function MediaPanel({ activeTabId, activeTabUrl, activeTabTitle }
       <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden">
         {/* Page actions */}
         <section className="flex flex-col gap-2 p-3">
-          <p className="text-[10px] leading-4 uppercase tracking-[0.06em] text-muted">Find media on this page</p>
+          <p className="text-xs leading-4 uppercase tracking-[0.06em] text-muted">Find media on this page</p>
           <button onClick={handleScan} disabled={scanning || !activeTabId} className={`${secondaryBtn} w-full`}>
             {scanning ? 'Scanning…' : '+ Scan page for video & audio'}
           </button>
@@ -275,13 +275,13 @@ export default function MediaPanel({ activeTabId, activeTabUrl, activeTabTitle }
 
         {/* Media tools — yt-dlp + ffmpeg, installed only after the user approves */}
         <section className="flex flex-col gap-2 px-3 pb-3">
-          <p className="text-[10px] leading-4 uppercase tracking-[0.06em] text-muted">Media tools</p>
+          <p className="text-xs leading-4 uppercase tracking-[0.06em] text-muted">Media tools</p>
           <div className="flex flex-col gap-2 p-3 rounded-[10px] bg-surface-2">
             {([['yt-dlp', tools?.ytdlp], ['ffmpeg', tools?.ffmpeg]] as const).map(([name, st]) => (
               <div key={name} className="flex items-center gap-2 text-[12px] leading-[18px]">
                 <span aria-hidden className={`w-1.5 h-1.5 rounded-full shrink-0 ${st?.installed ? 'bg-success' : 'bg-muted/60'}`} />
-                <span className="font-mono text-text">{name}</span>
-                <span className="ml-auto truncate font-mono text-[10px] text-muted">
+                <span className="font-sans text-text">{name}</span>
+                <span className="ml-auto truncate font-sans text-xs text-muted">
                   {!tools ? '…' : st?.installed ? `${st.version ?? 'ready'}${st.source === 'system' ? ' · system' : ''}` : 'not installed'}
                 </span>
               </div>
@@ -289,14 +289,14 @@ export default function MediaPanel({ activeTabId, activeTabUrl, activeTabTitle }
 
             {install && installing && (
               <div className="flex flex-col gap-1.5 pt-1" role="status" aria-live="polite">
-                <div className="flex justify-between text-[10px] leading-4 text-muted">
+                <div className="flex justify-between text-xs leading-4 text-muted">
                   <span>
                     {install.stage === 'checking' ? 'Waiting for your approval…'
                       : install.stage === 'extracting' ? 'Unpacking ffmpeg…'
                       : `Downloading ${install.stage}`}
                   </span>
                   {(install.stage === 'yt-dlp' || install.stage === 'ffmpeg') && (
-                    <span className="font-mono">{fmtMB(install.received)}{install.total ? ` / ${fmtMB(install.total)}` : ''}</span>
+                    <span className="font-sans">{fmtMB(install.received)}{install.total ? ` / ${fmtMB(install.total)}` : ''}</span>
                   )}
                 </div>
                 <div className="h-1 rounded-full bg-surface-3 overflow-hidden">
@@ -352,8 +352,8 @@ export default function MediaPanel({ activeTabId, activeTabUrl, activeTabTitle }
         ) : (
           <section className="flex flex-col gap-3 p-3">
             <div className="flex items-center justify-between">
-              <p className="text-[10px] leading-4 uppercase tracking-[0.06em] text-muted">
-                Detected · <span className="font-mono">{items.length}</span>
+              <p className="text-xs leading-4 uppercase tracking-[0.06em] text-muted">
+                Detected · <span className="font-sans">{items.length}</span>
               </p>
               <button onClick={() => setItems([])} className="text-[12px] text-muted hover:text-danger transition-colors duration-[120ms]">
                 Clear all
@@ -374,7 +374,7 @@ export default function MediaPanel({ activeTabId, activeTabUrl, activeTabTitle }
                     <span className="mt-0.5 shrink-0 text-secondary">{getTypeIcon(item)}</span>
                     <div className="flex-1 min-w-0">
                       <p className="truncate text-[12px] leading-[18px] text-text" title={item.url}>{filename}</p>
-                      <p className="font-mono text-[10px] leading-4 text-muted">{meta}</p>
+                      <p className="font-sans text-xs leading-4 text-muted">{meta}</p>
                     </div>
                     <button
                       onClick={() => dismiss(item.url)}
@@ -402,7 +402,7 @@ export default function MediaPanel({ activeTabId, activeTabUrl, activeTabTitle }
                       </button>
                     )}
                     {!ytdlpAvail && isYt && (
-                      <span className="text-[10px] leading-4 text-muted">Install media tools above to save this</span>
+                      <span className="text-xs leading-4 text-muted">Install media tools above to save this</span>
                     )}
                   </div>
                 </article>

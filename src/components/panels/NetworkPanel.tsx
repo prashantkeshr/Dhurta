@@ -89,16 +89,16 @@ export default function NetworkPanel({ activeTabId }: Props) {
       <div className="p-3 border-b border-border shrink-0">
         <div className="flex items-center justify-between mb-2">
           <div>
-            <h2 className="text-xs font-mono text-saffron uppercase tracking-widest">Network Monitor</h2>
-            <p className="text-[10px] text-muted font-mono mt-0.5">
+            <h2 className="text-xs font-mono text-saffron uppercase tracking-wide">Network Monitor</h2>
+            <p className="text-xs text-muted font-mono mt-0.5">
               {total} req · <span className="text-red-400">{errors} err</span>
               {pending > 0 && <> · <span className="text-yellow-400">{pending} pending</span></>}
             </p>
           </div>
-          <div className="flex gap-1">
+          <div className="flex gap-1 mr-8">
             <button
               onClick={() => setPaused(p => !p)}
-              className={`text-[10px] border px-1.5 py-0.5 font-mono transition-colors ${
+              className={`text-xs border px-1.5 py-0.5 font-mono transition-colors ${
                 paused ? 'border-saffron text-saffron' : 'border-border text-muted hover:border-saffron hover:text-saffron'
               }`}
             >
@@ -106,7 +106,7 @@ export default function NetworkPanel({ activeTabId }: Props) {
             </button>
             <button
               onClick={() => { setRequests([]); setSelected(null) }}
-              className="text-[10px] border border-border text-muted px-1.5 py-0.5 font-mono hover:border-saffron hover:text-saffron transition-colors"
+              className="text-xs border border-border text-muted px-1.5 py-0.5 font-mono hover:border-saffron hover:text-saffron transition-colors"
             >
               CLEAR
             </button>
@@ -127,7 +127,7 @@ export default function NetworkPanel({ activeTabId }: Props) {
             <button
               key={t}
               onClick={() => setTypeFilter(t)}
-              className={`text-[10px] font-mono px-1.5 py-0.5 border transition-colors ${
+              className={`text-xs font-mono px-1.5 py-0.5 border transition-colors ${
                 typeFilter === t
                   ? 'border-saffron text-saffron bg-saffron/10'
                   : 'border-border text-muted hover:border-saffron/50'
@@ -146,7 +146,7 @@ export default function NetworkPanel({ activeTabId }: Props) {
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" className="mb-2 opacity-30">
               <path d="M22 12h-4l-3 9L9 3l-3 9H2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
-            <p className="text-[10px]">Waiting for requests…</p>
+            <p className="text-xs">Waiting for requests…</p>
           </div>
         ) : (
           visible.map(r => (
@@ -160,27 +160,27 @@ export default function NetworkPanel({ activeTabId }: Props) {
             >
               <div className="flex items-center gap-1.5">
                 {/* Method */}
-                <span className={`text-[10px] font-bold shrink-0 w-10 ${METHOD_COLORS[r.method] ?? 'text-text-dim'}`}>
+                <span className={`text-xs font-bold shrink-0 w-10 ${METHOD_COLORS[r.method] ?? 'text-text-dim'}`}>
                   {r.method}
                 </span>
                 {/* Status */}
-                <span className={`text-[10px] font-mono shrink-0 w-8 ${statusColor(r.status)}`}>
+                <span className={`text-xs font-mono shrink-0 w-8 ${statusColor(r.status)}`}>
                   {r.status ?? '…'}
                 </span>
                 {/* Domain */}
-                <span className="text-[10px] text-muted shrink-0 truncate max-w-[70px]" title={r.url}>
+                <span className="text-xs text-muted shrink-0 truncate max-w-[70px]" title={r.url}>
                   {formatDomain(r.url)}
                 </span>
                 {/* Type chip */}
-                <span className="text-[10px] font-mono border border-border/40 text-muted/60 px-1 shrink-0">
+                <span className="text-xs font-mono border border-border/40 text-muted/60 px-1 shrink-0">
                   {r.type.slice(0, 6)}
                 </span>
                 {/* Time */}
-                <span className="text-[10px] text-muted/50 ml-auto shrink-0">
+                <span className="text-xs text-muted/50 ml-auto shrink-0">
                   {new Date(r.timestamp).toLocaleTimeString('en', { hour12: false })}
                 </span>
               </div>
-              <p className="text-[10px] text-muted/70 truncate mt-0.5 pl-[4.5rem]">{formatPath(r.url)}</p>
+              <p className="text-xs text-muted/70 truncate mt-0.5 pl-[4.5rem]">{formatPath(r.url)}</p>
             </button>
           ))
         )}
@@ -190,20 +190,20 @@ export default function NetworkPanel({ activeTabId }: Props) {
       {selected && (
         <div className="border-t border-border bg-obsidian p-3 shrink-0 max-h-44 overflow-y-auto">
           <div className="flex items-center justify-between mb-2">
-            <span className={`text-[10px] font-mono font-bold ${METHOD_COLORS[selected.method] ?? 'text-text'}`}>
+            <span className={`text-xs font-mono font-bold ${METHOD_COLORS[selected.method] ?? 'text-text'}`}>
               {selected.method}
             </span>
-            <span className={`text-[10px] font-mono ${statusColor(selected.status)}`}>
+            <span className={`text-xs font-mono ${statusColor(selected.status)}`}>
               {selected.status ? `HTTP ${selected.status}` : 'Pending'}
             </span>
-            <button onClick={() => setSelected(null)} className="text-[10px] text-muted hover:text-saffron">✕</button>
+            <button onClick={() => setSelected(null)} className="text-xs text-muted hover:text-saffron">✕</button>
           </div>
-          <p className="text-[10px] font-mono text-text break-all leading-relaxed">{selected.url}</p>
+          <p className="text-xs font-mono text-text break-all leading-relaxed">{selected.url}</p>
           <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1">
-            <span className="text-[10px] text-muted font-mono">Type</span>
-            <span className="text-[10px] text-text font-mono">{selected.type}</span>
-            <span className="text-[10px] text-muted font-mono">Time</span>
-            <span className="text-[10px] text-text font-mono">
+            <span className="text-xs text-muted font-mono">Type</span>
+            <span className="text-xs text-text font-mono">{selected.type}</span>
+            <span className="text-xs text-muted font-mono">Time</span>
+            <span className="text-xs text-text font-mono">
               {new Date(selected.timestamp).toLocaleTimeString('en', { hour12: false })}
             </span>
           </div>

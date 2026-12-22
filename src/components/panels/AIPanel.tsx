@@ -205,7 +205,7 @@ export default function AIPanel({ activeTabId, activeTabUrl, activeTabTitle }: P
   return (
     <div className="flex flex-col h-full bg-surface text-text text-[13px]">
       {/* Header */}
-      <div className="flex items-center justify-between px-3 py-2 border-b border-border shrink-0">
+      <div className="flex items-center justify-between pl-3 pr-11 py-2 border-b border-border shrink-0">
         <div className="flex items-center gap-2">
           <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" strokeWidth="1.4" className="text-saffron">
             <circle cx="6.5" cy="4.5" r="2.5" />
@@ -213,14 +213,14 @@ export default function AIPanel({ activeTabId, activeTabUrl, activeTabTitle }: P
           </svg>
           <span className="font-medium text-[12px] tracking-wide">AI Assistant</span>
           {loadingModels ? (
-            <span className="text-[10px] text-muted bg-surface/60 border border-border px-1 py-0.5 rounded flex items-center gap-1">
+            <span className="text-xs text-muted bg-surface/60 border border-border px-1 py-0.5 rounded flex items-center gap-1">
               <span className="w-2 h-2 border border-saffron border-t-transparent rounded-full animate-spin inline-block" />
               detecting…
             </span>
           ) : availableModels.length > 0 ? (
-            <span className="text-[10px] text-green-400 bg-green-900/20 border border-green-700/40 px-1 py-0.5 rounded">● connected</span>
+            <span className="text-xs text-green-400 bg-green-900/20 border border-green-700/40 px-1 py-0.5 rounded">● connected</span>
           ) : (
-            <span className="text-[10px] text-muted bg-surface/60 border border-border px-1 py-0.5 rounded">local</span>
+            <span className="text-xs text-muted bg-surface/60 border border-border px-1 py-0.5 rounded">local</span>
           )}
         </div>
         <div className="flex items-center gap-1">
@@ -228,7 +228,7 @@ export default function AIPanel({ activeTabId, activeTabUrl, activeTabTitle }: P
             <button
               onClick={handleClear}
               title="Clear conversation"
-              className="text-muted hover:text-saffron transition-colors text-[10px] px-1.5 py-0.5 border border-border/50 hover:border-saffron/50 rounded"
+              className="text-muted hover:text-saffron transition-colors text-xs px-1.5 py-0.5 border border-border/50 hover:border-saffron/50 rounded"
             >
               clear
             </button>
@@ -249,19 +249,19 @@ export default function AIPanel({ activeTabId, activeTabUrl, activeTabTitle }: P
       {/* Settings drawer */}
       {showSettings && (
         <div className="px-3 py-2.5 border-b border-border bg-obsidian/40 shrink-0 space-y-2">
-          <p className="text-[10px] text-muted mb-1.5">Works with Ollama, LM Studio, or any OpenAI-compatible local server.</p>
-          <label className="block text-[11px] text-muted mb-0.5">Endpoint</label>
+          <p className="text-xs text-muted mb-1.5">Works with Ollama, LM Studio, or any OpenAI-compatible local server.</p>
+          <label className="block text-xs text-muted mb-0.5">Endpoint</label>
           <input
             value={endpoint}
             onChange={e => { setEndpoint(e.target.value); persistSettings(e.target.value, model) }}
             onBlur={e => fetchModels(e.target.value)}
             placeholder="http://localhost:11434"
-            className="w-full bg-surface border border-border text-text text-[11px] px-2 py-1 rounded outline-none focus:border-saffron/60 font-mono"
+            className="w-full bg-surface border border-border text-text text-xs px-2 py-1 rounded outline-none focus:border-saffron/60 font-sans"
           />
           <div className="flex items-center justify-between mt-1.5">
-            <label className="block text-[11px] text-muted">Model</label>
+            <label className="block text-xs text-muted">Model</label>
             <button onClick={() => fetchModels(endpoint)} disabled={loadingModels}
-              className="text-[10px] text-saffron hover:text-saffron/70 transition-colors disabled:opacity-40 font-mono">
+              className="text-xs text-saffron hover:text-saffron/70 transition-colors disabled:opacity-40 font-sans">
               {loadingModels ? '…' : '↺ detect'}
             </button>
           </div>
@@ -269,7 +269,7 @@ export default function AIPanel({ activeTabId, activeTabUrl, activeTabTitle }: P
             <select
               value={model}
               onChange={e => { setModel(e.target.value); persistSettings(endpoint, e.target.value) }}
-              className="w-full bg-surface border border-border text-text text-[11px] px-2 py-1 rounded outline-none focus:border-saffron/60 font-mono"
+              className="w-full bg-surface border border-border text-text text-xs px-2 py-1 rounded outline-none focus:border-saffron/60 font-sans"
             >
               {availableModels.map(m => <option key={m} value={m}>{m}</option>)}
             </select>
@@ -278,11 +278,11 @@ export default function AIPanel({ activeTabId, activeTabUrl, activeTabTitle }: P
               value={model}
               onChange={e => { setModel(e.target.value); persistSettings(endpoint, e.target.value) }}
               placeholder="llama3"
-              className="w-full bg-surface border border-border text-text text-[11px] px-2 py-1 rounded outline-none focus:border-saffron/60 font-mono"
+              className="w-full bg-surface border border-border text-text text-xs px-2 py-1 rounded outline-none focus:border-saffron/60 font-sans"
             />
           )}
-          <p className="text-[10px] text-muted/60 mt-1">
-            Ollama: <span className="font-mono">localhost:11434</span> · LM Studio: <span className="font-mono">localhost:1234</span>
+          <p className="text-xs text-muted/60 mt-1">
+            Ollama: <span className="font-sans">localhost:11434</span> · LM Studio: <span className="font-sans">localhost:1234</span>
           </p>
         </div>
       )}
@@ -290,7 +290,7 @@ export default function AIPanel({ activeTabId, activeTabUrl, activeTabTitle }: P
       {/* Page-content loading indicator */}
       {pageLoading && (
         <div className="px-3 py-2 shrink-0 border-b border-border bg-obsidian/40">
-          <div className="flex items-center gap-2 text-[11px] text-muted">
+          <div className="flex items-center gap-2 text-xs text-muted">
             <span className="inline-block w-3 h-3 border border-saffron border-t-transparent rounded-full animate-spin" />
             Reading page content…
           </div>
@@ -300,7 +300,7 @@ export default function AIPanel({ activeTabId, activeTabUrl, activeTabTitle }: P
       {/* Quick actions */}
       {messages.length === 0 && !streaming && !pageLoading && (
         <div className="px-3 pt-4 pb-2 shrink-0">
-          <p className="text-[11px] text-muted mb-2">Quick actions</p>
+          <p className="text-xs text-muted mb-2">Quick actions</p>
           <div className="flex flex-col gap-1.5">
             <QuickBtn
               label="Summarize this page"
@@ -370,7 +370,7 @@ export default function AIPanel({ activeTabId, activeTabUrl, activeTabTitle }: P
           <MessageBubble message={{ role: 'assistant', content: streamBuffer }} streaming />
         )}
         {error && (
-          <div className="bg-red-950/40 border border-red-700/40 rounded px-2.5 py-2 text-[11px] text-red-400">
+          <div className="bg-red-950/40 border border-red-700/40 rounded px-2.5 py-2 text-xs text-red-400">
             <span className="font-medium">Error: </span>{error}
           </div>
         )}
@@ -413,7 +413,7 @@ export default function AIPanel({ activeTabId, activeTabUrl, activeTabTitle }: P
             </button>
           )}
         </div>
-        <p className="text-[10px] text-muted/40 mt-1">All processing is local — no data leaves your machine.</p>
+        <p className="text-xs text-muted/40 mt-1">All processing is local — no data leaves your machine.</p>
       </div>
     </div>
   )
@@ -424,7 +424,7 @@ function QuickBtn({ label, icon, onClick, disabled }: { label: string; icon: Rea
     <button
       onClick={onClick}
       disabled={disabled}
-      className="flex items-center gap-2 w-full text-left px-2.5 py-1.5 bg-obsidian/40 border border-border hover:border-saffron/50 hover:text-saffron text-muted rounded text-[11px] transition-colors disabled:opacity-40 disabled:cursor-default"
+      className="flex items-center gap-2 w-full text-left px-2.5 py-1.5 bg-obsidian/40 border border-border hover:border-saffron/50 hover:text-saffron text-muted rounded text-xs transition-colors disabled:opacity-40 disabled:cursor-default"
     >
       <span className="shrink-0 text-saffron/70">{icon}</span>
       {label}
@@ -465,7 +465,7 @@ function renderMarkdown(text: string): React.ReactNode[] {
       } else if (first.type === 'code') {
         const end = rem.indexOf('`', first.idx + 1)
         if (end < 0) { parts.push(rem); break }
-        parts.push(<code key={k++} className="font-mono text-[11px] bg-obsidian/60 text-saffron px-1 rounded">{rem.slice(first.idx + 1, end)}</code>)
+        parts.push(<code key={k++} className="font-sans text-xs bg-obsidian/60 text-saffron px-1 rounded">{rem.slice(first.idx + 1, end)}</code>)
         rem = rem.slice(end + 1)
       } else {
         const end = rem.indexOf('*', first.idx + 1)
@@ -482,7 +482,7 @@ function renderMarkdown(text: string): React.ReactNode[] {
       if (!inCode) { inCode = true; codeLang = line.slice(3).trim(); codeLines = [] }
       else {
         nodes.push(
-          <pre key={key++} className="bg-obsidian border border-border rounded p-2 text-[10px] font-mono text-saffron/90 overflow-x-auto my-1 leading-relaxed">
+          <pre key={key++} className="bg-obsidian border border-border rounded p-2 text-xs font-sans text-saffron/90 overflow-x-auto my-1 leading-relaxed">
             <code>{codeLines.join('\n')}</code>
           </pre>
         )
@@ -506,7 +506,7 @@ function MessageBubble({ message, streaming }: { message: Message; streaming?: b
   const isUser = message.role === 'user'
   return (
     <div className={['flex flex-col gap-0.5', isUser ? 'items-end' : 'items-start'].join(' ')}>
-      <span className="text-[10px] text-muted/60 px-1">{isUser ? 'you' : 'assistant'}</span>
+      <span className="text-xs text-muted/60 px-1">{isUser ? 'you' : 'assistant'}</span>
       <div
         className={[
           'max-w-[92%] px-2.5 py-2 rounded text-[12px] break-words',

@@ -96,7 +96,7 @@ export default function GhostBootstrapBanner({ ghostMode, torActive }: Props) {
             }}
           />
         </span>
-        <span className="ml-2 text-[#ff8a50] font-mono">{percent}%</span>
+        <span className="ml-2 text-[#ff8a50] font-sans">{percent}%</span>
         <span className="text-[#806050]"> · {etaText}</span>
         {progress?.summary && (
           <span className="text-[#705848] italic"> — {summary}</span>

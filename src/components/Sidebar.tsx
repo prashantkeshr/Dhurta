@@ -54,8 +54,8 @@ function SecBtn({ children, label, active, danger, onClick }: {
       className={[
         'w-9 h-9 flex items-center justify-center transition-all duration-100 active:scale-[0.92]',
         active  ? 'text-saffron bg-saffron/15 rounded-xl'
-        : danger ? 'text-text/45 hover:text-[#FF4500] hover:bg-white/8 rounded-xl'
-        : 'text-text/40 hover:text-saffron hover:bg-white/8 rounded-xl',
+        : danger ? 'text-text-dim hover:text-saffron hover:bg-white/8 rounded-xl'
+        : 'text-text-dim hover:text-saffron hover:bg-white/8 rounded-xl',
       ].join(' ')}
     >
       {children}
@@ -73,7 +73,7 @@ function UtilBtn({ children, label, active, onClick }: {
       onClick={onClick}
       className={[
         'w-8 h-8 flex items-center justify-center transition-all duration-100 active:scale-[0.92]',
-        active ? 'text-saffron bg-saffron/15 rounded-xl' : 'text-text/50 hover:text-text/80 hover:bg-white/8 rounded-xl',
+        active ? 'text-saffron bg-saffron/15 rounded-xl' : 'text-text-dim hover:text-text/80 hover:bg-white/8 rounded-xl',
       ].join(' ')}
     >
       {children}
@@ -115,7 +115,7 @@ export default function Sidebar({
   }
 
   return (
-    <aside className="glass border-r border-border flex flex-col items-center py-2 w-14 shrink-0 z-50">
+    <aside className="sidebar-rail glass border-r border-border flex flex-col items-center py-2 w-16 shrink-0 z-50">
 
       {/* ━━━ TIER 1 — Identity & Privacy Shield ━━━ */}
       {/* Ghost toggle — primary action, always prominent */}
@@ -137,7 +137,7 @@ export default function Sidebar({
             ? { filter: 'drop-shadow(0 0 8px #FF0033cc) drop-shadow(0 0 20px #FF003388)' }
             : { opacity: 0.75, filter: 'drop-shadow(0 0 4px #FFB30055)' }} />
         {torConnecting && (
-          <span className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-[#FF4500] border border-[#0a0a0a] animate-pulse" />
+          <span className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-saffron border border-[#0a0a0a] animate-pulse" />
         )}
       </button>
 
@@ -155,10 +155,10 @@ export default function Sidebar({
       {/* Chakra warning toast */}
       {chakraWarning && (
         <div className="relative w-full px-1 mb-1">
-          <div className="bg-[#1a0800] border border-[#FF4500]/60 rounded-xl px-2 py-1.5 text-[9px] font-sans text-[#FF4500] leading-snug">
-            <p className="font-semibold mb-0.5 text-[10px]">⚠ Security Risk</p>
-            <p className="text-[#FF4500]/80">{chakraWarning}</p>
-            <button onClick={onDismissChakraWarning} className="mt-1 text-[9px] text-[#FF4500]/50 hover:text-[#FF4500] transition-colors">✕ dismiss</button>
+          <div className="bg-[#1a0800] border border-saffron/60 rounded-xl px-2 py-1.5 text-xs font-sans text-saffron leading-snug">
+            <p className="font-semibold mb-0.5 text-xs">⚠ Security Risk</p>
+            <p className="text-saffron/80">{chakraWarning}</p>
+            <button onClick={onDismissChakraWarning} className="mt-1 text-xs text-saffron/50 hover:text-saffron transition-colors">✕ dismiss</button>
           </div>
         </div>
       )}
@@ -168,7 +168,7 @@ export default function Sidebar({
       {/* ━━━ TIER 2 — Navigation & Page Actions ━━━ */}
       {/* Apps */}
       <button ref={appsRef} title="Dhurta Apps" onClick={handleAppsClick}
-        className="w-9 h-9 flex items-center justify-center text-text/40 hover:text-saffron hover:bg-white/8 rounded-xl transition-all duration-100 active:scale-[0.92]">
+        className="w-9 h-9 flex items-center justify-center text-text-dim hover:text-saffron hover:bg-white/8 rounded-xl transition-all duration-100 active:scale-[0.92]">
         <svg width="13" height="13" viewBox="0 0 13 13" fill="currentColor">
           <circle cx="2.5" cy="2.5" r="1.3" /><circle cx="6.5" cy="2.5" r="1.3" /><circle cx="10.5" cy="2.5" r="1.3" />
           <circle cx="2.5" cy="6.5" r="1.3" /><circle cx="6.5" cy="6.5" r="1.3" /><circle cx="10.5" cy="6.5" r="1.3" />
@@ -178,7 +178,7 @@ export default function Sidebar({
 
       {/* Tools */}
       <button ref={toolsRef} title="Dhurta Tools — Setu, Connect, Developer, Omni, Bridge" onClick={handleToolsClick}
-        className="w-9 h-9 flex items-center justify-center text-text/40 hover:text-saffron hover:bg-white/8 rounded-xl transition-all duration-100 active:scale-[0.92]">
+        className="w-9 h-9 flex items-center justify-center text-text-dim hover:text-saffron hover:bg-white/8 rounded-xl transition-all duration-100 active:scale-[0.92]">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
           <path d="M10.5 2.5a3 3 0 0 0-3.3 4.8L3 11.5l1.5 1.5 4.2-4.2a3 3 0 0 0 4.8-3.3L11.5 7.5 10 6l2-2z" />
         </svg>
@@ -327,7 +327,7 @@ export default function Sidebar({
       <button
         title="Nuclear Wipe — Destroy all data and quit"
         onClick={onNuclearWipe}
-        className="nuclear-btn w-9 h-9 flex items-center justify-center border border-border/40 text-text/25 hover:border-[#FF4500]/60 hover:text-[#FF4500] transition-all duration-200 active:scale-[0.90] mb-1 mt-0.5"
+        className="nuclear-btn w-9 h-9 flex items-center justify-center border border-border/40 text-text-dim hover:border-saffron/60 hover:text-saffron transition-all duration-200 active:scale-[0.90] mb-1 mt-0.5"
       >
         <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.4">
           <circle cx="9" cy="9" r="7" />

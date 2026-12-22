@@ -31,8 +31,9 @@ export const PORTS = {
 export const KILLSWITCH_RULES = 'socks5://127.0.0.1:1'
 
 /** Plain Chrome UA — strips "Electron/x.x" which makes sites render broken. */
+// Must match the bundled engine: bot checks reject a UA that disagrees with sec-ch-ua.
 export const CHROME_UA =
-  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36'
+  `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${process.versions.chrome?.split('.')[0]}.0.0.0 Safari/537.36`
 
 // ── Persisted settings keys (sqlite `settings` table; written by the UI) ──
 export const SETTINGS = {

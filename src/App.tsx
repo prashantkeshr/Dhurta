@@ -139,7 +139,7 @@ export default function App() {
   const activePanelWidth = useMemo(() => {
     if (!activePanel) return 0
     const raw = PANEL_WIDTHS[activePanel] ?? 288
-    const maxAllowed = Math.max(200, windowWidth - 64 - 260) // 64=sidebar, 260=min browser area
+    const maxAllowed = Math.max(200, windowWidth - 64 - 360) // 64=sidebar, 360=min browser area
     return Math.min(raw, maxAllowed)
   }, [activePanel, windowWidth])
 
@@ -530,7 +530,7 @@ export default function App() {
             />
             {activePanel && activePanelWidth > 0 && (
               <div
-                className="relative flex shrink-0 h-full border-r border-border z-40 overflow-hidden transition-[width] duration-150 ease-out"
+                className="drawer relative flex shrink-0 h-full border-r border-border z-40 overflow-hidden transition-[width] duration-150 ease-out"
                 style={{ width: activePanelWidth }}
               >
                 {activePanel === 'history' && <HistoryPanel onNavigate={handleNavigate} closedTabs={closedTabs} onReopenTab={reopenTab} />}
@@ -575,7 +575,7 @@ export default function App() {
                 <button
                   onClick={() => setActivePanel(null)}
                   title="Close panel (Esc)"
-                  className="absolute top-2 right-2 z-50 w-7 h-7 flex items-center justify-center text-muted hover:text-saffron bg-surface/80 border border-border/50 hover:border-saffron transition-colors text-xs"
+                  className="absolute top-2 right-2 z-50 w-7 h-7 flex items-center justify-center text-muted hover:text-saffron bg-surface border border-border hover:border-saffron transition-colors text-xs"
                 >✕</button>
               </div>
             )}

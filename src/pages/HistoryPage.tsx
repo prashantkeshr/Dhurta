@@ -72,9 +72,9 @@ export default function HistoryPage({ onNavigate }: Props) {
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#FF4500" strokeWidth="1.4" strokeLinecap="round">
               <circle cx="9" cy="9" r="7" /><path d="M9 5v4l3 2" />
             </svg>
-            <h1 className="text-sm font-mono text-text tracking-widest uppercase">History</h1>
+            <h1 className="text-sm font-sans text-text tracking-wide uppercase">History</h1>
           </div>
-          <p className="text-[10px] text-muted font-mono mt-0.5 ml-6">{entries.length} items</p>
+          <p className="text-xs text-muted font-sans mt-0.5 ml-6">{entries.length} items</p>
         </div>
 
         <div className="flex-1 max-w-lg">
@@ -86,7 +86,7 @@ export default function HistoryPage({ onNavigate }: Props) {
               value={query}
               onChange={e => handleSearch(e.target.value)}
               placeholder="Search history…"
-              className="w-full bg-surface border border-border focus:border-saffron pl-7 pr-3 py-1.5 text-[11px] font-mono text-text outline-none transition-colors"
+              className="w-full bg-surface border border-border focus:border-saffron pl-7 pr-3 py-1.5 text-xs font-sans text-text outline-none transition-colors"
             />
             {query && (
               <button onClick={() => handleSearch('')}
@@ -97,7 +97,7 @@ export default function HistoryPage({ onNavigate }: Props) {
 
         {selected.size > 0 && (
           <button onClick={deleteSelected}
-            className="text-[11px] font-mono border border-red-500/60 text-red-400 hover:bg-red-500/10 px-3 py-1.5 transition-colors shrink-0">
+            className="text-xs font-sans border border-red-500/60 text-red-400 hover:bg-red-500/10 px-3 py-1.5 transition-colors shrink-0">
             Delete {selected.size}
           </button>
         )}
@@ -110,14 +110,14 @@ export default function HistoryPage({ onNavigate }: Props) {
             <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" strokeWidth="1.2" className="opacity-25">
               <circle cx="18" cy="18" r="14" /><path d="M18 9v9l5 3" strokeLinecap="round" />
             </svg>
-            <p className="text-xs font-mono">{query ? 'No results for "' + query + '"' : 'No browsing history yet'}</p>
+            <p className="text-xs font-sans">{query ? 'No results for "' + query + '"' : 'No browsing history yet'}</p>
           </div>
         )}
 
         <div className="px-4 md:px-8 py-4 max-w-4xl mx-auto w-full">
           {groups.map(({ label, items }) => (
             <section key={label} className="mb-6">
-              <p className="text-[10px] font-mono text-muted/70 uppercase tracking-widest mb-1.5 pb-1 border-b border-border/30">
+              <p className="text-xs font-sans text-muted/70 uppercase tracking-wide mb-1.5 pb-1 border-b border-border/30">
                 {label} · {items.length}
               </p>
               <div className="flex flex-col">
@@ -152,11 +152,11 @@ export default function HistoryPage({ onNavigate }: Props) {
 
                     {/* Title + URL */}
                     <div className="flex-1 min-w-0">
-                      <p className="text-[11px] font-mono text-text leading-tight truncate">{e.title || e.url}</p>
-                      <p className="text-[10px] font-mono text-muted/60 truncate">{e.url}</p>
+                      <p className="text-xs font-sans text-text leading-tight truncate">{e.title || e.url}</p>
+                      <p className="text-xs font-sans text-muted/60 truncate">{e.url}</p>
                     </div>
 
-                    <span className="shrink-0 text-[10px] font-mono text-muted/50 tabular-nums">{fmtTime(e.visited_at)}</span>
+                    <span className="shrink-0 text-xs font-mono text-muted/50 tabular-nums">{fmtTime(e.visited_at)}</span>
 
                     <button
                       onClick={ev => deleteEntry(e.id, ev)}

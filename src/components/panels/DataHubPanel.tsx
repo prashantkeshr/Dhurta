@@ -44,20 +44,20 @@ function HistoryTab({ onNavigate }: { onNavigate: (url: string) => void }) {
     <div className="flex flex-col h-full">
       <div className="flex items-center gap-1.5 px-2 py-1.5 border-b border-border">
         <input
-          className="flex-1 bg-surface text-text text-[11px] font-mono px-2 py-1 rounded outline-none border border-border focus:border-accent"
+          className="flex-1 bg-surface text-text text-xs font-sans px-2 py-1 rounded outline-none border border-border focus:border-accent"
           placeholder="Search history…"
           value={query}
           onChange={e => setQuery(e.target.value)}
         />
         {entries.length > 0 && (
-          <button onClick={clearAll} className="text-[10px] font-mono text-danger hover:text-red-400 px-1.5 py-1 rounded border border-danger/30 hover:border-danger/60 shrink-0">
+          <button onClick={clearAll} className="text-xs font-sans text-danger hover:text-red-400 px-1.5 py-1 rounded border border-danger/30 hover:border-danger/60 shrink-0">
             Clear All
           </button>
         )}
       </div>
       <div className="flex-1 overflow-y-auto">
         {entries.length === 0 && (
-          <p className="text-muted text-[11px] font-mono text-center mt-10">No history</p>
+          <p className="text-muted text-xs font-sans text-center mt-10">No history</p>
         )}
         {entries.map(e => (
           <div key={e.id} className="group flex items-center gap-1.5 px-2 py-1.5 hover:bg-surface border-b border-border/40">
@@ -66,10 +66,10 @@ function HistoryTab({ onNavigate }: { onNavigate: (url: string) => void }) {
               : <div className="w-3.5 h-3.5 rounded-full bg-border shrink-0" />
             }
             <div className="flex-1 min-w-0 cursor-pointer" onClick={() => onNavigate(e.url)}>
-              <p className="text-[11px] font-mono text-text truncate">{e.title || e.url}</p>
-              <p className="text-[10px] font-mono text-muted truncate">{fmt(e.visited_at)}</p>
+              <p className="text-xs font-sans text-text truncate">{e.title || e.url}</p>
+              <p className="text-xs font-sans text-muted truncate">{fmt(e.visited_at)}</p>
             </div>
-            <button onClick={() => del(e.id)} className="opacity-0 group-hover:opacity-100 text-muted hover:text-danger text-[10px] shrink-0">✕</button>
+            <button onClick={() => del(e.id)} className="opacity-0 group-hover:opacity-100 text-muted hover:text-danger text-xs shrink-0">✕</button>
           </div>
         ))}
       </div>
@@ -101,7 +101,7 @@ function BookmarksTab({ onNavigate }: { onNavigate: (url: string) => void }) {
     <div className="flex flex-col h-full">
       <div className="px-2 py-1.5 border-b border-border">
         <input
-          className="w-full bg-surface text-text text-[11px] font-mono px-2 py-1 rounded outline-none border border-border focus:border-accent"
+          className="w-full bg-surface text-text text-xs font-sans px-2 py-1 rounded outline-none border border-border focus:border-accent"
           placeholder="Search bookmarks…"
           value={query}
           onChange={e => setQuery(e.target.value)}
@@ -109,7 +109,7 @@ function BookmarksTab({ onNavigate }: { onNavigate: (url: string) => void }) {
       </div>
       <div className="flex-1 overflow-y-auto">
         {filtered.length === 0 && (
-          <p className="text-muted text-[11px] font-mono text-center mt-10">No bookmarks</p>
+          <p className="text-muted text-xs font-sans text-center mt-10">No bookmarks</p>
         )}
         {filtered.map(b => (
           <div key={b.id} className="group flex items-center gap-1.5 px-2 py-1.5 hover:bg-surface border-b border-border/40">
@@ -118,10 +118,10 @@ function BookmarksTab({ onNavigate }: { onNavigate: (url: string) => void }) {
               : <div className="w-3.5 h-3.5 rounded-sm bg-accent/30 shrink-0" />
             }
             <div className="flex-1 min-w-0 cursor-pointer" onClick={() => onNavigate(b.url)}>
-              <p className="text-[11px] font-mono text-text truncate">{b.title || b.url}</p>
-              <p className="text-[10px] font-mono text-muted truncate">{b.url}</p>
+              <p className="text-xs font-sans text-text truncate">{b.title || b.url}</p>
+              <p className="text-xs font-sans text-muted truncate">{b.url}</p>
             </div>
-            <button onClick={() => del(b.id)} className="opacity-0 group-hover:opacity-100 text-muted hover:text-danger text-[10px] shrink-0">✕</button>
+            <button onClick={() => del(b.id)} className="opacity-0 group-hover:opacity-100 text-muted hover:text-danger text-xs shrink-0">✕</button>
           </div>
         ))}
       </div>
@@ -170,14 +170,14 @@ function DownloadsTab() {
   return (
     <div className="flex flex-col h-full">
       <div className="flex items-center justify-between px-2 py-1.5 border-b border-border">
-        <span className="text-[10px] font-mono text-muted">{downloads.length} item{downloads.length !== 1 ? 's' : ''}</span>
+        <span className="text-xs font-sans text-muted">{downloads.length} item{downloads.length !== 1 ? 's' : ''}</span>
         {hasDone && (
-          <button onClick={clearDone} className="text-[10px] font-mono text-muted hover:text-accent">Clear done</button>
+          <button onClick={clearDone} className="text-xs font-sans text-muted hover:text-accent">Clear done</button>
         )}
       </div>
       <div className="flex-1 overflow-y-auto">
         {downloads.length === 0 && (
-          <p className="text-muted text-[11px] font-mono text-center mt-10">No downloads</p>
+          <p className="text-muted text-xs font-sans text-center mt-10">No downloads</p>
         )}
         {downloads.map(d => {
           const pct = d.totalBytes ? Math.round((d.receivedBytes / d.totalBytes) * 100) : 0
@@ -186,8 +186,8 @@ function DownloadsTab() {
             <div key={d.id} className="group px-2 py-2 border-b border-border/40 hover:bg-surface">
               <div className="flex items-center gap-1.5 mb-1">
                 <span className="text-[13px]">{done ? '✓' : d.state === 'progressing' ? '⬇' : '✕'}</span>
-                <span className="flex-1 text-[11px] font-mono text-text truncate">{d.filename}</span>
-                <span className="text-[10px] font-mono text-muted shrink-0">{fmtBytes(d.totalBytes)}</span>
+                <span className="flex-1 text-xs font-sans text-text truncate">{d.filename}</span>
+                <span className="text-xs font-sans text-muted shrink-0">{fmtBytes(d.totalBytes)}</span>
               </div>
               {d.state === 'progressing' && (
                 <div className="h-0.5 bg-border rounded-full overflow-hidden">
@@ -196,8 +196,8 @@ function DownloadsTab() {
               )}
               {done && (
                 <div className="flex gap-2 opacity-0 group-hover:opacity-100 mt-1">
-                  <button onClick={() => api().openDownloadItem(d.id)} className="text-[10px] font-mono text-accent hover:underline">Open</button>
-                  <button onClick={() => api().showDownloadInFolder(d.id)} className="text-[10px] font-mono text-muted hover:text-accent">Show in folder</button>
+                  <button onClick={() => api().openDownloadItem(d.id)} className="text-xs font-sans text-accent hover:underline">Open</button>
+                  <button onClick={() => api().showDownloadInFolder(d.id)} className="text-xs font-sans text-muted hover:text-accent">Show in folder</button>
                 </div>
               )}
             </div>
@@ -219,7 +219,7 @@ export default function DataHubPanel({ onNavigate }: Props) {
   ]
 
   return (
-    <div className="flex flex-col h-full w-full bg-bg font-mono overflow-hidden">
+    <div className="flex flex-col h-full w-full bg-bg font-sans overflow-hidden">
       {/* Header */}
       <div className="flex items-center gap-1 px-2 pt-2 pb-0 border-b border-border shrink-0">
         {tabs.map(t => (
@@ -227,7 +227,7 @@ export default function DataHubPanel({ onNavigate }: Props) {
             key={t.id}
             onClick={() => setActiveTab(t.id)}
             className={[
-              'flex items-center gap-1 text-[11px] px-2 py-1.5 rounded-t border-b-2 transition-colors',
+              'flex items-center gap-1 text-xs px-2 py-1.5 rounded-t border-b-2 transition-colors',
               activeTab === t.id
                 ? 'border-accent text-accent bg-surface'
                 : 'border-transparent text-muted hover:text-text',

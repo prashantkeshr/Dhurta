@@ -105,13 +105,13 @@ export default function UpdateBanner({ onOpenUpdatePage }: Props) {
           <>
             <button
               onClick={() => (window as any).dhurta.installUpdate?.()}
-              className="px-3 py-1 text-[11px] font-semibold bg-saffron hover:bg-saffron/90 text-black transition-colors"
+              className="px-3 py-1 text-xs font-semibold bg-saffron hover:bg-saffron/90 text-black transition-colors"
             >
               Restart &amp; Update
             </button>
             <button
               onClick={onOpenUpdatePage}
-              className="px-2 py-1 text-[11px] text-saffron hover:text-saffron/80 transition-colors"
+              className="px-2 py-1 text-xs text-saffron hover:text-saffron/80 transition-colors"
             >
               Details
             </button>
@@ -120,14 +120,14 @@ export default function UpdateBanner({ onOpenUpdatePage }: Props) {
         {!isReady && (
           <button
             onClick={onOpenUpdatePage}
-            className="px-2 py-1 text-[11px] text-saffron hover:text-saffron/80 transition-colors"
+            className="px-2 py-1 text-xs text-saffron hover:text-saffron/80 transition-colors"
           >
             Details
           </button>
         )}
         <button
           onClick={() => setDismissed(true)}
-          className="w-5 h-5 flex items-center justify-center rounded text-[#666] hover:text-[#aaa] transition-colors text-[10px]"
+          className="w-5 h-5 flex items-center justify-center rounded text-[#666] hover:text-[#aaa] transition-colors text-xs"
           title="Dismiss"
         >
           ✕

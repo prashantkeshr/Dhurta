@@ -24,6 +24,7 @@ import {
   openGhostSession, hardenNormalSession, webRTCPolicyFor,
   type NetHostDeps,
 } from './net'
+import { CHROME_UA } from './net/types'
 import { enableAdBlocker, getBlockedCount } from './adBlocker'
 import { isLockEnabled, verifyPin, verifyRecovery, setupPin, changePin, clearPin } from './appLock'
 import { resolveToolUrl, shutdownAllTools } from './tools'
@@ -1265,6 +1266,7 @@ function attachViewEvents(tab: Tab) {
   const pendingPermissions = new Map<string, (allow: boolean) => void>()
 
   wc.session.setPermissionRequestHandler((reqWc, permission, callback, details) => {
+    if (permission === 'geolocation' || (tab.ghost && permission === 'media')) { callback(false); return }
     if (permission !== 'notifications') { callback(true); return }
     const origin = details?.requestingUrl
       ? new URL(details.requestingUrl).origin
@@ -2491,7 +2493,7 @@ export function registerIpcHandlers() {
     tab.jsDisabled = !tab.jsDisabled
     tab.view.webContents.session.setPermissionRequestHandler(
       (_wc, perm, cb) => {
-        if (tab.jsDisabled && perm === 'geolocation') cb(false)
+        if (perm === 'geolocation' || (tab.ghost && perm === 'media')) cb(false)
         else cb(true)
       }
     )
@@ -3205,11 +3207,11 @@ export function registerIpcHandlers() {
         const https = require('https')
         const chunks: Buffer[] = []
         const req = https.get(crxUrl, {
-          headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36' }
+          headers: { 'User-Agent': CHROME_UA }
         }, (res: any) => {
           if (res.statusCode === 302 || res.statusCode === 301) {
             const redirect = res.headers.location
-            https.get(redirect, { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36' } }, (res2: any) => {
+            https.get(redirect, { headers: { 'User-Agent': CHROME_UA } }, (res2: any) => {
               res2.on('data', (c: Buffer) => chunks.push(c))
               res2.on('end', () => resolve(Buffer.concat(chunks)))
               res2.on('error', reject)

@@ -204,7 +204,7 @@ export default function URLBar({
 
       {/* Ghost badge */}
       {ghost && (
-        <span className="text-[10px] text-saffron font-sans border border-saffron px-2.5 shrink-0 leading-tight py-0.5 rounded-full tracking-wide">
+        <span className="text-xs text-saffron font-sans border border-saffron px-2.5 shrink-0 leading-tight py-0.5 rounded-full tracking-wide">
           Ghost
         </span>
       )}
@@ -222,7 +222,7 @@ export default function URLBar({
       {/* Protected / Exposed — quick, glanceable status for the current tab */}
       {isRealPage && (
         <span
-          className="text-[10px] font-sans border px-2.5 shrink-0 leading-tight py-0.5 rounded-full"
+          className="text-xs font-sans border px-2.5 shrink-0 leading-tight py-0.5 rounded-full"
           style={isProtected
             ? { color: '#4CAF50', borderColor: '#4CAF50' }
             : { color: '#ef4444', borderColor: '#ef4444' }}
@@ -293,7 +293,7 @@ export default function URLBar({
             }}
             onKeyDown={handleFindKey}
             placeholder="Find…"
-            className="w-32 bg-transparent text-xs font-mono text-text outline-none placeholder:text-muted"
+            className="w-32 bg-transparent text-xs font-sans text-text outline-none placeholder:text-muted"
           />
           <button onClick={() => isElectron && findText && window.dhurta.findInPageNext(findText, false)} className="text-muted hover:text-saffron text-xs" title="Previous">↑</button>
           <button onClick={() => isElectron && findText && window.dhurta.findInPageNext(findText, true)}  className="text-muted hover:text-saffron text-xs" title="Next">↓</button>
@@ -301,6 +301,7 @@ export default function URLBar({
         </div>
       )}
 
+      <div className="url-extra flex items-center gap-0.5 shrink-0">
       {/* Zoom */}
       <NavBtn onClick={onZoomOut} title="Zoom out (Ctrl+-)">
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square">
@@ -310,7 +311,7 @@ export default function URLBar({
       <button
         onClick={onZoomReset}
         title="Reset zoom (Ctrl+0)"
-        className={['h-7 px-1 text-[10px] font-mono transition-all duration-100 active:scale-[0.90] shrink-0 tabular-nums', zoomedAway ? 'text-saffron hover:text-text' : 'text-muted hover:text-saffron'].join(' ')}
+        className={['h-7 px-1 text-xs font-mono transition-all duration-100 active:scale-[0.90] shrink-0 tabular-nums', zoomedAway ? 'text-saffron hover:text-text' : 'text-muted hover:text-saffron'].join(' ')}
       >
         {zoomPct}%
       </button>
@@ -322,13 +323,14 @@ export default function URLBar({
 
       {/* JS toggle */}
       <NavBtn onClick={onToggleJS} title={jsDisabled ? 'JavaScript DISABLED — click to enable' : 'Disable JavaScript'} active={jsDisabled}>
-        <span className="text-[10px] font-mono font-bold">JS</span>
+        <span className="text-xs font-sans font-bold">JS</span>
         {jsDisabled && (
           <svg width="8" height="8" viewBox="0 0 8 8" stroke="currentColor" strokeWidth="1.2" className="ml-0.5">
             <line x1="0" y1="0" x2="8" y2="8" /><line x1="8" y1="0" x2="0" y2="8" />
           </svg>
         )}
       </NavBtn>
+      </div>
 
       {/* Bookmark — fills orange when page is already bookmarked */}
       {isRealPage && (
@@ -447,7 +449,7 @@ function NavBtn({ children, onClick, title, active }: {
 
 function Chip({ label, title }: { label: string; title: string }) {
   return (
-    <span title={title} className="text-[10px] font-sans text-saffron border border-saffron px-2 leading-tight py-0.5 shrink-0 rounded-full">
+    <span title={title} className="text-xs font-sans text-saffron border border-saffron px-2 leading-tight py-0.5 shrink-0 rounded-full">
       {label}
     </span>
   )
@@ -522,7 +524,7 @@ function ExtensionTray({ extensions }: { extensions: Extension[] }) {
       </svg>
       {/* Count badge — only shown when extensions exist */}
       {hasExt && (
-        <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-saffron text-black text-[7px] font-mono font-bold flex items-center justify-center leading-none pointer-events-none">
+        <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-saffron text-black text-[7px] font-sans font-bold flex items-center justify-center leading-none pointer-events-none">
           {extensions.length > 9 ? '9+' : extensions.length}
         </span>
       )}
@@ -571,12 +573,12 @@ function DownloadTray({ downloads, onOpenPanel }: { downloads: Download[]; onOpe
         </svg>
       </span>
       {hasActive && (
-        <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-saffron text-black text-[7px] font-mono font-bold flex items-center justify-center leading-none pointer-events-none">
+        <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-saffron text-black text-[7px] font-sans font-bold flex items-center justify-center leading-none pointer-events-none">
           {active.length > 9 ? '9+' : active.length}
         </span>
       )}
       {!hasActive && hasAny && (
-        <span className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-surface border border-border/60 text-muted text-[6px] font-mono font-bold flex items-center justify-center leading-none pointer-events-none">
+        <span className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-surface border border-border/60 text-muted text-[6px] font-sans font-bold flex items-center justify-center leading-none pointer-events-none">
           {downloads.length > 9 ? '9+' : downloads.length}
         </span>
       )}
@@ -619,7 +621,7 @@ function WarmthButton({ warmthLevel, onWarmthChange: _onWarmthChange }: { warmth
         <circle cx="6.5" cy="5.5" r="0.7" fill="currentColor" stroke="none" />
       </svg>
       {active && (
-        <span className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-saffron/80 border border-obsidian text-black text-[6px] font-mono font-bold flex items-center justify-center leading-none pointer-events-none">
+        <span className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-saffron/80 border border-obsidian text-black text-[6px] font-sans font-bold flex items-center justify-center leading-none pointer-events-none">
           {Math.round(warmthLevel / 10)}
         </span>
       )}

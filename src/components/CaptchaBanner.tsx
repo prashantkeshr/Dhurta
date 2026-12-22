@@ -99,7 +99,7 @@ export default function CaptchaBanner({ activeTabId, ghostMode, onNavigate }: Pr
   // Auto-redirect notice (shown after auto-redirect, no event)
   if (!event && autoMsg) {
     return (
-      <div className="shrink-0 flex items-center gap-2 px-3 py-1 bg-[#0a1a0a] border-b border-[#22c55e]/20 text-[10px] font-mono animate-[security-slide-down_0.15s_ease-out]">
+      <div className="shrink-0 flex items-center gap-2 px-3 py-1 bg-[#0a1a0a] border-b border-[#22c55e]/20 text-xs font-sans animate-[security-slide-down_0.15s_ease-out]">
         <span className="text-[#22c55e]">✓</span>
         <span className="text-[#22c55e]/70 flex-1">{autoMsg}</span>
         <button onClick={() => setAutoMsg('')} className="text-[#22c55e]/30 hover:text-[#22c55e]/60 transition-colors">✕</button>
@@ -114,7 +114,7 @@ export default function CaptchaBanner({ activeTabId, ghostMode, onNavigate }: Pr
 
   return (
     <div className="shrink-0 border-b border-[#f8a000]/25 bg-[#100a00] animate-[security-slide-down_0.15s_ease-out]">
-      <div className="flex items-center gap-2 px-3 py-1.5 text-[11px]">
+      <div className="flex items-center gap-2 px-3 py-1.5 text-xs">
 
         {/* Warning icon */}
         <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="#f8a000" strokeWidth="1.3" className="shrink-0">
@@ -141,11 +141,11 @@ export default function CaptchaBanner({ activeTabId, ghostMode, onNavigate }: Pr
         {isGoogle && !ghostMode && query && (
           <>
             <button onClick={switchToBrave}
-              className="px-2.5 py-0.5 bg-[#FF4500] text-black text-[10px] font-mono hover:bg-[#FF5a1a] transition-colors shrink-0">
+              className="px-2.5 py-0.5 bg-saffron text-black text-xs font-sans hover:bg-[#FF5a1a] transition-colors shrink-0">
               → Brave Search
             </button>
             <button onClick={switchToDDG}
-              className="px-2 py-0.5 border border-[#f8a000]/40 text-[#f8a000] text-[10px] font-mono hover:bg-[#f8a000]/10 transition-colors shrink-0">
+              className="px-2 py-0.5 border border-[#f8a000]/40 text-[#f8a000] text-xs font-sans hover:bg-[#f8a000]/10 transition-colors shrink-0">
               DuckDuckGo
             </button>
           </>
@@ -154,13 +154,13 @@ export default function CaptchaBanner({ activeTabId, ghostMode, onNavigate }: Pr
         {/* Non-Google CAPTCHA: new circuit if in Ghost Mode */}
         {!isGoogle && ghostMode && (
           <button onClick={newCircuit} disabled={busy}
-            className="px-2 py-0.5 border border-[#f8a000]/40 text-[#f8a000] text-[10px] font-mono hover:bg-[#f8a000]/10 disabled:opacity-40 transition-colors shrink-0">
+            className="px-2 py-0.5 border border-[#f8a000]/40 text-[#f8a000] text-xs font-sans hover:bg-[#f8a000]/10 disabled:opacity-40 transition-colors shrink-0">
             New circuit
           </button>
         )}
 
         <button onClick={bypass}
-          className="px-2 py-0.5 border border-border text-muted text-[10px] font-mono hover:text-text transition-colors shrink-0">
+          className="px-2 py-0.5 border border-border text-muted text-xs font-sans hover:text-text transition-colors shrink-0">
           Open normally
         </button>
 
@@ -170,7 +170,7 @@ export default function CaptchaBanner({ activeTabId, ghostMode, onNavigate }: Pr
 
       {/* Tip for non-ghost Google CAPTCHA */}
       {isGoogle && !ghostMode && (
-        <div className="px-3 pb-1.5 text-[10px] font-mono text-[#f8a000]/40 border-t border-[#f8a000]/8">
+        <div className="px-3 pb-1.5 text-xs font-sans text-[#f8a000]/40 border-t border-[#f8a000]/8">
           Google flagged your IP. Switch to Brave Search or DuckDuckGo — they work without CAPTCHA.
         </div>
       )}

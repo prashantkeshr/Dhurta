@@ -16,6 +16,7 @@ import { setupAdBlocker } from './adBlocker'
 import { registerIpcHandlers, saveSession, loadInstalledExtensions, setupWindowListeners } from './ipc'
 import { shutdownAllTools } from './tools'
 import { setupAutoUpdater } from './updater'
+import { CHROME_UA } from './net/types'
 
 const isDev = !app.isPackaged
 
@@ -27,7 +28,7 @@ app.commandLine.appendSwitch('enable-features', 'OverscrollHistoryNavigation')
 
 // Strip "Electron/x.x" from the UA for all requests that happen before a session
 // is fully initialized (extension requests, initial resource loads, etc.).
-app.userAgentFallback = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36'
+app.userAgentFallback = CHROME_UA
 
 // ── Privacy hardening at the Chromium engine level ────────────────────────────
 // These switches enforce privacy constraints that JS-level spoofing cannot cover

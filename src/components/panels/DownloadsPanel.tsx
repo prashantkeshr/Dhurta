@@ -107,8 +107,8 @@ export default function DownloadsPanel() {
       {/* Header */}
       <div className="p-3 border-b border-border flex items-center justify-between shrink-0">
         <div>
-          <h2 className="text-xs font-mono text-saffron uppercase tracking-widest">Downloads</h2>
-          <p className="text-[10px] text-muted font-mono mt-0.5">
+          <h2 className="text-xs font-sans text-saffron uppercase tracking-wide">Downloads</h2>
+          <p className="text-xs text-muted font-sans mt-0.5">
             {active.length > 0
               ? `${active.length} downloading · ${downloads.length} total`
               : `${downloads.length} item${downloads.length !== 1 ? 's' : ''}`}
@@ -123,7 +123,7 @@ export default function DownloadsPanel() {
           )}
           {(completed.length > 0 || failed.length > 0) && (
             <button onClick={handleClear}
-              className="text-[10px] font-mono text-muted hover:text-saffron border border-border hover:border-saffron px-2 py-1 transition-colors">
+              className="text-xs font-sans text-muted hover:text-saffron border border-border hover:border-saffron px-2 py-1 transition-colors">
               Clear done
             </button>
           )}
@@ -135,8 +135,8 @@ export default function DownloadsPanel() {
         {downloads.length === 0 && (
           <div className="flex flex-col items-center justify-center h-full gap-3 text-muted px-6">
             <DownloadEmptyIcon />
-            <p className="text-xs font-mono text-center">No downloads yet</p>
-            <p className="text-[10px] font-mono text-muted text-center leading-relaxed">
+            <p className="text-xs font-sans text-center">No downloads yet</p>
+            <p className="text-xs font-sans text-muted text-center leading-relaxed">
               Files will auto-save to your Downloads folder and appear here with live progress.
             </p>
           </div>
@@ -144,7 +144,7 @@ export default function DownloadsPanel() {
 
         {active.length > 0 && (
           <section className="border-b border-border">
-            <p className="text-[10px] font-mono text-muted uppercase tracking-widest px-3 pt-2.5 pb-1 bg-obsidian/40">
+            <p className="text-xs font-sans text-muted uppercase tracking-wide px-3 pt-2.5 pb-1 bg-obsidian/40">
               Active
             </p>
             {active.map(d => (
@@ -161,7 +161,7 @@ export default function DownloadsPanel() {
 
         {completed.length > 0 && (
           <section className="border-b border-border">
-            <p className="text-[10px] font-mono text-muted uppercase tracking-widest px-3 pt-2.5 pb-1 bg-obsidian/40">
+            <p className="text-xs font-sans text-muted uppercase tracking-wide px-3 pt-2.5 pb-1 bg-obsidian/40">
               Completed
             </p>
             {completed.map(d => (
@@ -175,7 +175,7 @@ export default function DownloadsPanel() {
 
         {failed.length > 0 && (
           <section>
-            <p className="text-[10px] font-mono text-muted uppercase tracking-widest px-3 pt-2.5 pb-1 bg-obsidian/40">
+            <p className="text-xs font-sans text-muted uppercase tracking-wide px-3 pt-2.5 pb-1 bg-obsidian/40">
               Failed / Cancelled
             </p>
             {failed.map(d => (
@@ -190,7 +190,7 @@ export default function DownloadsPanel() {
 
       {/* Footer */}
       <div className="px-3 py-2 border-t border-border shrink-0">
-        <p className="text-[10px] font-mono text-muted">
+        <p className="text-xs font-sans text-muted">
           Saved to <span className="text-text">~/Downloads</span> automatically
         </p>
       </div>
@@ -242,20 +242,20 @@ function DownloadRow({ d, onRemove, onDeleteFile, onPause, onResume, onCancel }:
 
         <div className="flex-1 min-w-0">
           {/* Filename */}
-          <p className="text-[11px] font-mono text-text leading-tight truncate" title={d.filename}>
+          <p className="text-xs font-sans text-text leading-tight truncate" title={d.filename}>
             {d.filename || 'Unnamed file'}
           </p>
 
           {/* Size line */}
           <div className="flex items-center justify-between mt-0.5 gap-2">
-            <span className="text-[10px] font-mono text-muted truncate">
+            <span className="text-xs font-sans text-muted truncate">
               {isRunning && d.totalBytes > 0 && `${fmtBytes(d.receivedBytes)} / ${fmtBytes(d.totalBytes)}`}
               {isRunning && d.totalBytes <= 0 && `${fmtBytes(d.receivedBytes)} downloaded`}
               {isDone    && (d.totalBytes > 0 ? fmtBytes(d.totalBytes) : 'Done')}
               {isFailed  && (d.state === 'cancelled' ? 'Cancelled' : 'Failed')}
             </span>
             <span className={[
-              'text-[10px] font-mono font-bold shrink-0',
+              'text-xs font-sans font-bold shrink-0',
               isActive ? 'text-saffron' : isPaused ? 'text-muted' : isDone ? 'text-green-400' : 'text-red-400',
             ].join(' ')}>
               {isActive && pct !== null && `${pct}%`}
@@ -269,8 +269,8 @@ function DownloadRow({ d, onRemove, onDeleteFile, onPause, onResume, onCancel }:
           {/* Speed + ETA */}
           {isActive && (speedStr || etaStr) && (
             <div className="flex items-center gap-2 mt-0.5">
-              {speedStr && <span className="text-[10px] font-mono text-saffron/80">{speedStr}</span>}
-              {etaStr   && <span className="text-[10px] font-mono text-muted">{etaStr}</span>}
+              {speedStr && <span className="text-xs font-sans text-saffron/80">{speedStr}</span>}
+              {etaStr   && <span className="text-xs font-sans text-muted">{etaStr}</span>}
             </div>
           )}
 
@@ -302,7 +302,7 @@ function DownloadRow({ d, onRemove, onDeleteFile, onPause, onResume, onCancel }:
 
           {/* Completed: save path */}
           {isDone && d.savePath && (
-            <p className="text-[10px] font-mono text-muted/70 truncate mt-0.5" title={d.savePath}>
+            <p className="text-xs font-sans text-muted/70 truncate mt-0.5" title={d.savePath}>
               {d.savePath}
             </p>
           )}
@@ -385,7 +385,7 @@ function PanelBtn({ children, onClick, title, highlight, danger }: {
       onClick={onClick}
       title={title}
       className={[
-        'flex items-center justify-center gap-1 px-1.5 py-0.5 text-[10px] font-mono border transition-colors shrink-0',
+        'flex items-center justify-center gap-1 px-1.5 py-0.5 text-xs font-sans border transition-colors shrink-0',
         highlight ? 'border-saffron/60 text-saffron hover:bg-saffron hover:text-black'
           : danger ? 'border-transparent text-muted/50 hover:border-red-500/50 hover:text-red-400'
           : 'border-transparent text-muted/50 hover:border-border hover:text-muted',

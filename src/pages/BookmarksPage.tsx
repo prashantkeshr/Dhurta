@@ -54,9 +54,9 @@ export default function BookmarksPage({ onNavigate }: Props) {
             <svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="#FF4500" strokeWidth="1.4" strokeLinecap="round">
               <path d="M1 1h14v16l-7-4-7 4V1z" />
             </svg>
-            <h1 className="text-sm font-mono text-text tracking-widest uppercase">Bookmarks</h1>
+            <h1 className="text-sm font-sans text-text tracking-wide uppercase">Bookmarks</h1>
           </div>
-          <p className="text-[10px] text-muted font-mono mt-0.5 ml-6">{bookmarks.length} saved</p>
+          <p className="text-xs text-muted font-sans mt-0.5 ml-6">{bookmarks.length} saved</p>
         </div>
 
         <div className="flex-1 max-w-lg">
@@ -68,7 +68,7 @@ export default function BookmarksPage({ onNavigate }: Props) {
               value={query}
               onChange={e => setQuery(e.target.value)}
               placeholder="Search bookmarks…"
-              className="w-full bg-surface border border-border focus:border-saffron pl-7 pr-3 py-1.5 text-[11px] font-mono text-text outline-none transition-colors"
+              className="w-full bg-surface border border-border focus:border-saffron pl-7 pr-3 py-1.5 text-xs font-sans text-text outline-none transition-colors"
             />
             {query && (
               <button onClick={() => setQuery('')}
@@ -108,8 +108,8 @@ export default function BookmarksPage({ onNavigate }: Props) {
             <svg width="36" height="40" viewBox="0 0 36 40" fill="none" stroke="currentColor" strokeWidth="1.2" className="opacity-25">
               <path d="M2 2h32v36l-16-9-16 9V2z" />
             </svg>
-            <p className="text-xs font-mono">{query ? 'No bookmarks match' : 'No bookmarks saved yet'}</p>
-            <p className="text-[10px] font-mono text-center leading-relaxed opacity-60">
+            <p className="text-xs font-sans">{query ? 'No bookmarks match' : 'No bookmarks saved yet'}</p>
+            <p className="text-xs font-sans text-center leading-relaxed opacity-60">
               Click the bookmark icon in the URL bar to save pages
             </p>
           </div>
@@ -159,12 +159,12 @@ function BookmarkCard({ b, editing, editTitle, editUrl, onNavigate, onEdit, onSa
       {isEditing ? (
         <div className="flex flex-col gap-1.5" onClick={e => e.stopPropagation()}>
           <input value={editTitle} onChange={e => onEditTitle(e.target.value)}
-            placeholder="Title" className="bg-obsidian border border-saffron text-xs font-mono text-text px-2 py-1 w-full outline-none" />
+            placeholder="Title" className="bg-obsidian border border-saffron text-xs font-sans text-text px-2 py-1 w-full outline-none" />
           <input value={editUrl} onChange={e => onEditUrl(e.target.value)}
-            placeholder="URL" className="bg-obsidian border border-border text-[10px] font-mono text-muted px-2 py-1 w-full outline-none" />
+            placeholder="URL" className="bg-obsidian border border-border text-xs font-sans text-muted px-2 py-1 w-full outline-none" />
           <div className="flex gap-1">
-            <button onClick={() => onSave(b.id)} className="flex-1 text-[10px] font-mono bg-saffron text-black py-0.5 hover:bg-orange-400 transition-colors">Save</button>
-            <button onClick={onCancel} className="flex-1 text-[10px] font-mono border border-border text-muted py-0.5 hover:text-text transition-colors">Cancel</button>
+            <button onClick={() => onSave(b.id)} className="flex-1 text-xs font-sans bg-saffron text-black py-0.5 hover:bg-orange-400 transition-colors">Save</button>
+            <button onClick={onCancel} className="flex-1 text-xs font-sans border border-border text-muted py-0.5 hover:text-text transition-colors">Cancel</button>
           </div>
         </div>
       ) : (
@@ -173,13 +173,13 @@ function BookmarkCard({ b, editing, editTitle, editUrl, onNavigate, onEdit, onSa
             {b.favicon
               ? <img src={b.favicon} alt="" className="w-5 h-5 shrink-0 object-contain"
                   onError={ev => { (ev.currentTarget as HTMLImageElement).style.display = 'none' }} />
-              : <div className="w-5 h-5 shrink-0 bg-border/30 flex items-center justify-center text-[10px] font-mono text-muted uppercase">
+              : <div className="w-5 h-5 shrink-0 bg-border/30 flex items-center justify-center text-xs font-sans text-muted uppercase">
                   {getDomain(b.url)[0] ?? '?'}
                 </div>
             }
-            <span className="text-[10px] font-mono text-muted/60 truncate">{getDomain(b.url)}</span>
+            <span className="text-xs font-sans text-muted/60 truncate">{getDomain(b.url)}</span>
           </div>
-          <p className="text-[11px] font-mono text-text leading-tight line-clamp-2 flex-1">{b.title || getDomain(b.url)}</p>
+          <p className="text-xs font-sans text-text leading-tight line-clamp-2 flex-1">{b.title || getDomain(b.url)}</p>
           {/* Hover actions */}
           <div className="absolute top-1.5 right-1.5 flex gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
             <button onClick={e => onEdit(b, e)} title="Edit"
@@ -209,26 +209,26 @@ function BookmarkRow({ b, editing, editTitle, editUrl, onNavigate, onEdit, onSav
       {b.favicon
         ? <img src={b.favicon} alt="" className="shrink-0 w-4 h-4 object-contain"
             onError={ev => { (ev.currentTarget as HTMLImageElement).style.display = 'none' }} />
-        : <div className="shrink-0 w-4 h-4 bg-border/30 flex items-center justify-center text-[7px] font-mono text-muted uppercase">
+        : <div className="shrink-0 w-4 h-4 bg-border/30 flex items-center justify-center text-[7px] font-sans text-muted uppercase">
             {getDomain(b.url)[0] ?? '?'}
           </div>
       }
       {isEditing ? (
         <div className="flex flex-1 gap-2 items-center" onClick={e => e.stopPropagation()}>
           <input value={editTitle} onChange={e => onEditTitle(e.target.value)} placeholder="Title"
-            className="flex-1 bg-surface border border-saffron text-[11px] font-mono text-text px-2 py-0.5 outline-none" />
+            className="flex-1 bg-surface border border-saffron text-xs font-sans text-text px-2 py-0.5 outline-none" />
           <input value={editUrl} onChange={e => onEditUrl(e.target.value)} placeholder="URL"
-            className="flex-1 bg-surface border border-border text-[10px] font-mono text-muted px-2 py-0.5 outline-none" />
-          <button onClick={() => onSave(b.id)} className="text-[10px] font-mono bg-saffron text-black px-2 py-0.5 hover:bg-orange-400">Save</button>
-          <button onClick={onCancel} className="text-[10px] font-mono text-muted hover:text-text">Cancel</button>
+            className="flex-1 bg-surface border border-border text-xs font-sans text-muted px-2 py-0.5 outline-none" />
+          <button onClick={() => onSave(b.id)} className="text-xs font-sans bg-saffron text-black px-2 py-0.5 hover:bg-orange-400">Save</button>
+          <button onClick={onCancel} className="text-xs font-sans text-muted hover:text-text">Cancel</button>
         </div>
       ) : (
         <>
           <div className="flex-1 min-w-0">
-            <p className="text-[11px] font-mono text-text truncate">{b.title || getDomain(b.url)}</p>
-            <p className="text-[10px] font-mono text-muted/60 truncate">{b.url}</p>
+            <p className="text-xs font-sans text-text truncate">{b.title || getDomain(b.url)}</p>
+            <p className="text-xs font-sans text-muted/60 truncate">{b.url}</p>
           </div>
-          <span className="shrink-0 text-[10px] font-mono text-muted/40">{getDomain(b.url)}</span>
+          <span className="shrink-0 text-xs font-sans text-muted/40">{getDomain(b.url)}</span>
           <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
             <button onClick={e => onEdit(b, e)} title="Edit"
               className="w-5 h-5 text-muted hover:text-saffron flex items-center justify-center transition-colors">

@@ -64,11 +64,11 @@ export default function InterceptorPanel({ activeTabId }: Props) {
     <div className="panel-overlay flex flex-col h-full bg-surface border-r border-border w-96">
       <div className="p-3 border-b border-border">
         <div className="flex items-center justify-between mb-2">
-          <h2 className="text-xs font-mono text-saffron uppercase tracking-widest">API Interceptor</h2>
-          <div className="flex gap-1">
+          <h2 className="text-xs font-mono text-saffron uppercase tracking-wide">API Interceptor</h2>
+          <div className="flex gap-1 mr-8">
             <button
               onClick={() => setPaused((p) => !p)}
-              className={`text-[10px] border px-1.5 py-0.5 font-mono transition-colors ${
+              className={`text-xs border px-1.5 py-0.5 font-mono transition-colors ${
                 paused ? 'border-saffron text-saffron' : 'border-border text-muted hover:border-saffron hover:text-saffron'
               }`}
             >
@@ -76,7 +76,7 @@ export default function InterceptorPanel({ activeTabId }: Props) {
             </button>
             <button
               onClick={clear}
-              className="text-[10px] border border-border text-muted px-1.5 py-0.5 font-mono hover:border-saffron hover:text-saffron transition-colors"
+              className="text-xs border border-border text-muted px-1.5 py-0.5 font-mono hover:border-saffron hover:text-saffron transition-colors"
             >
               CLEAR
             </button>
@@ -89,27 +89,27 @@ export default function InterceptorPanel({ activeTabId }: Props) {
           onChange={(e) => setFilter(e.target.value)}
         />
         <div className="flex gap-3 mt-1">
-          <span className="text-[10px] text-muted font-mono">{visible.length} requests</span>
+          <span className="text-xs text-muted font-mono">{visible.length} requests</span>
         </div>
       </div>
 
       <div ref={listRef} className="flex-1 overflow-y-auto font-mono">
         {visible.length === 0 ? (
-          <p className="text-muted text-[10px] text-center mt-8">Waiting for requests...</p>
+          <p className="text-muted text-xs text-center mt-8">Waiting for requests...</p>
         ) : (
           visible.map((r) => (
             <div key={r.id} className="px-3 py-1.5 border-b border-border hover:bg-surface-2 cursor-default">
               <div className="flex items-center gap-2">
-                <span className={`text-[10px] font-bold shrink-0 w-12 ${METHOD_COLORS[r.method] ?? 'text-text-dim'}`}>
+                <span className={`text-xs font-bold shrink-0 w-12 ${METHOD_COLORS[r.method] ?? 'text-text-dim'}`}>
                   {r.method}
                 </span>
-                <span className="text-[10px] text-muted shrink-0 w-16 truncate">{r.type}</span>
-                <span className="text-[10px] text-text truncate flex-1">{formatUrl(r.url)}</span>
-                <span className="text-[10px] text-muted shrink-0">
+                <span className="text-xs text-muted shrink-0 w-16 truncate">{r.type}</span>
+                <span className="text-xs text-text truncate flex-1">{formatUrl(r.url)}</span>
+                <span className="text-xs text-muted shrink-0">
                   {new Date(r.timestamp).toLocaleTimeString('en', { hour12: false })}
                 </span>
               </div>
-              <p className="text-[10px] text-muted truncate mt-0.5 pl-14">{r.url}</p>
+              <p className="text-xs text-muted truncate mt-0.5 pl-14">{r.url}</p>
             </div>
           ))
         )}

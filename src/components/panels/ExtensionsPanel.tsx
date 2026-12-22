@@ -108,24 +108,24 @@ export default function ExtensionsPanel() {
       {/* ── Header ── */}
       <div className="p-3 border-b border-border">
         <div className="flex items-center justify-between">
-          <h2 className="text-xs font-mono text-saffron uppercase tracking-widest">Extensions</h2>
-          <div className="flex items-center gap-2">
+          <h2 className="text-xs font-sans text-saffron uppercase tracking-wide">Extensions</h2>
+          <div className="flex items-center gap-2 mr-8">
             {extensions.length > 0 && (
-              <span className="text-[10px] font-mono text-muted">
+              <span className="text-xs font-sans text-muted">
                 {extensions.filter(e => e.enabled !== false).length}/{extensions.length} active
               </span>
             )}
             <button onClick={refresh} title="Refresh list"
-              className="text-muted hover:text-saffron transition-colors text-[10px] font-mono">↺</button>
+              className="text-muted hover:text-saffron transition-colors text-xs font-sans">↺</button>
           </div>
         </div>
-        <p className="text-[10px] text-muted font-mono mt-0.5">Chrome + Firefox extensions</p>
+        <p className="text-xs text-muted font-sans mt-0.5">Chrome + Firefox extensions</p>
       </div>
 
       {/* ── Toast ── */}
       {toast && (
         <div className={[
-          'mx-3 mt-2 px-3 py-2 border text-[10px] font-mono animate-fade-in',
+          'mx-3 mt-2 px-3 py-2 border text-xs font-sans animate-fade-in',
           toast.ok
             ? 'bg-green-900/30 border-green-700/50 text-green-300'
             : 'bg-red-900/30 border-red-700/50 text-red-300',
@@ -141,8 +141,8 @@ export default function ExtensionsPanel() {
             <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="square" className="opacity-25">
               <rect x="2" y="10" width="22" height="22" /><path d="M24 16h8l6 6v10H24" /><circle cx="13" cy="21" r="4" />
             </svg>
-            <p className="text-xs font-mono text-center">No extensions installed</p>
-            <p className="text-[10px] text-muted/70 font-mono text-center leading-relaxed">
+            <p className="text-xs font-sans text-center">No extensions installed</p>
+            <p className="text-xs text-muted/70 font-sans text-center leading-relaxed">
               Install an extension below — it will be remembered across browser restarts
             </p>
           </div>
@@ -163,12 +163,12 @@ export default function ExtensionsPanel() {
 
       {/* ── Install section ── */}
       <div className="border-t border-border p-3 space-y-2.5">
-        <p className="text-[10px] text-muted/70 font-mono uppercase tracking-wider">Install Extensions</p>
+        <p className="text-xs text-muted/70 font-sans uppercase tracking-wider">Install Extensions</p>
 
         {/* Firefox AMO — primary */}
         <button
           onClick={() => window.dispatchEvent(new CustomEvent('dhurta:navigate', { detail: 'https://addons.mozilla.org/en-US/firefox/' }))}
-          className="w-full text-[11px] font-mono text-saffron border border-saffron hover:bg-saffron hover:text-black py-2 transition-colors font-semibold"
+          className="w-full text-xs font-sans text-saffron border border-saffron hover:bg-saffron hover:text-black py-2 transition-colors font-semibold"
         >
           🦊  Firefox Add-ons (AMO)
         </button>
@@ -181,23 +181,23 @@ export default function ExtensionsPanel() {
               onKeyDown={e => { if (e.key === 'Enter') handleInstallBySlug(); if (e.key === 'Escape') { setShowSlugInput(false); setSlugInput('') } }}
               placeholder="e.g. ublock-origin"
               autoFocus
-              className="w-full bg-obsidian border border-saffron text-xs font-mono text-text px-2.5 py-1.5 outline-none placeholder:text-muted/50"
+              className="w-full bg-obsidian border border-saffron text-xs font-sans text-text px-2.5 py-1.5 outline-none placeholder:text-muted/50"
             />
             <div className="flex gap-1.5">
               <button onClick={handleInstallBySlug} disabled={!slugInput.trim() || loading}
-                className="flex-1 text-xs font-mono bg-saffron text-black py-1.5 font-semibold hover:bg-saffron/90 transition-colors disabled:opacity-40">
+                className="flex-1 text-xs font-sans bg-saffron text-black py-1.5 font-semibold hover:bg-saffron/90 transition-colors disabled:opacity-40">
                 Install
               </button>
               <button onClick={() => { setShowSlugInput(false); setSlugInput('') }}
-                className="px-3 text-xs font-mono text-muted border border-border hover:border-saffron hover:text-saffron py-1.5 transition-colors">
+                className="px-3 text-xs font-sans text-muted border border-border hover:border-saffron hover:text-saffron py-1.5 transition-colors">
                 Cancel
               </button>
             </div>
-            <p className="text-[10px] text-muted/60 font-mono">Firefox AMO slug — the part after /firefox/addon/ in the URL</p>
+            <p className="text-xs text-muted/60 font-sans">Firefox AMO slug — the part after /firefox/addon/ in the URL</p>
           </div>
         ) : (
           <button onClick={() => setShowSlugInput(true)} disabled={loading}
-            className="w-full text-[10px] font-mono text-text/80 border border-border hover:border-saffron hover:text-saffron py-1.5 transition-colors disabled:opacity-50">
+            className="w-full text-xs font-sans text-text/80 border border-border hover:border-saffron hover:text-saffron py-1.5 transition-colors disabled:opacity-50">
             {loading ? '…installing' : '⬇  Install by slug / name'}
           </button>
         )}
@@ -205,29 +205,29 @@ export default function ExtensionsPanel() {
         {/* Chrome Web Store */}
         <button
           onClick={() => window.dispatchEvent(new CustomEvent('dhurta:navigate', { detail: 'https://chromewebstore.google.com' }))}
-          className="w-full text-[10px] font-mono text-text/80 border border-border hover:border-saffron hover:text-saffron py-1.5 transition-colors">
+          className="w-full text-xs font-sans text-text/80 border border-border hover:border-saffron hover:text-saffron py-1.5 transition-colors">
           🌐  Chrome Web Store
         </button>
 
         {/* Manual install */}
         <div className="flex gap-2">
           <button onClick={handleLoad} disabled={loading}
-            className="flex-1 text-[10px] font-mono text-muted border border-border hover:border-saffron hover:text-saffron py-1.5 transition-colors disabled:opacity-50">
+            className="flex-1 text-xs font-sans text-muted border border-border hover:border-saffron hover:text-saffron py-1.5 transition-colors disabled:opacity-50">
             📁 Unpacked
           </button>
           <button onClick={handleLoadCrx} disabled={loading}
-            className="flex-1 text-[10px] font-mono text-muted border border-border hover:border-saffron hover:text-saffron py-1.5 transition-colors disabled:opacity-50">
+            className="flex-1 text-xs font-sans text-muted border border-border hover:border-saffron hover:text-saffron py-1.5 transition-colors disabled:opacity-50">
             📦 .crx File
           </button>
         </div>
 
         {msg && (
-          <p className={['text-[10px] font-mono leading-relaxed', msg.startsWith('Error') ? 'text-red-400' : 'text-green-400'].join(' ')}>
+          <p className={['text-xs font-sans leading-relaxed', msg.startsWith('Error') ? 'text-red-400' : 'text-green-400'].join(' ')}>
             {msg}
           </p>
         )}
 
-        <p className="text-[10px] text-muted/50 font-mono leading-relaxed">
+        <p className="text-xs text-muted/50 font-sans leading-relaxed">
           Content-script extensions run automatically on every page. Ghost tabs are isolated — extensions don't run inside them.
         </p>
       </div>
@@ -273,22 +273,22 @@ function ExtensionCard({ ext, confirming, onLaunch, onRemove, onCancelRemove, on
         {/* Info */}
         <div className="flex-1 min-w-0">
           <div className="flex items-baseline gap-1.5">
-            <p className="text-xs font-mono text-text font-medium truncate">{ext.name || ext.id}</p>
-            {ext.version && <span className="text-[10px] font-mono text-muted/60 shrink-0">v{ext.version}</span>}
+            <p className="text-xs font-sans text-text font-medium truncate">{ext.name || ext.id}</p>
+            {ext.version && <span className="text-xs font-sans text-muted/60 shrink-0">v{ext.version}</span>}
           </div>
           {ext.description && (
-            <p className="text-[10px] text-muted/70 font-mono mt-0.5 line-clamp-1 leading-relaxed">
+            <p className="text-xs text-muted/70 font-sans mt-0.5 line-clamp-1 leading-relaxed">
               {ext.description}
             </p>
           )}
           {/* Status badge */}
           <div className="flex gap-1 mt-1">
             {!isEnabled ? (
-              <span className="text-[10px] font-mono border border-border text-muted px-1.5 py-px">DISABLED</span>
+              <span className="text-xs font-sans border border-border text-muted px-1.5 py-px">DISABLED</span>
             ) : hasPage ? (
-              <span className="text-[10px] font-mono border border-saffron/50 text-saffron px-1.5 py-px">POPUP</span>
+              <span className="text-xs font-sans border border-saffron/50 text-saffron px-1.5 py-px">POPUP</span>
             ) : (
-              <span className="text-[10px] font-mono border border-green-700/50 text-green-400/80 px-1.5 py-px">● RUNNING</span>
+              <span className="text-xs font-sans border border-green-700/50 text-green-400/80 px-1.5 py-px">● RUNNING</span>
             )}
           </div>
         </div>
@@ -319,14 +319,14 @@ function ExtensionCard({ ext, confirming, onLaunch, onRemove, onCancelRemove, on
         {confirming ? (
           /* Inline confirm row — replaces action bar while confirming removal */
           <div className="confirm-row flex-1 flex items-center justify-between px-3 py-1.5 bg-red-950/30">
-            <span className="text-[10px] font-mono text-red-400">Remove &ldquo;{ext.name || ext.id}&rdquo;?</span>
+            <span className="text-xs font-sans text-red-400">Remove &ldquo;{ext.name || ext.id}&rdquo;?</span>
             <div className="flex gap-1.5">
               <button onClick={onRemove}
-                className="text-[10px] font-mono px-2 py-0.5 bg-red-700/60 hover:bg-red-600 text-white transition-colors">
+                className="text-xs font-sans px-2 py-0.5 bg-red-700/60 hover:bg-red-600 text-white transition-colors">
                 Remove
               </button>
               <button onClick={onCancelRemove}
-                className="text-[10px] font-mono px-2 py-0.5 border border-border/60 text-muted hover:text-text transition-colors">
+                className="text-xs font-sans px-2 py-0.5 border border-border/60 text-muted hover:text-text transition-colors">
                 Cancel
               </button>
             </div>
@@ -339,7 +339,7 @@ function ExtensionCard({ ext, confirming, onLaunch, onRemove, onCancelRemove, on
               title={!isEnabled ? 'Enable extension first' : isContentOnly ? 'No popup page — will try to open extension UI' : 'Open extension'}
               disabled={!isEnabled}
               className={[
-                'flex-1 flex items-center justify-center gap-1.5 py-2 text-[10px] font-mono border-r border-border/30 transition-colors',
+                'flex-1 flex items-center justify-center gap-1.5 py-2 text-xs font-sans border-r border-border/30 transition-colors',
                 isEnabled && hasPage
                   ? 'text-saffron bg-saffron/5 hover:bg-saffron hover:text-black'
                   : isEnabled

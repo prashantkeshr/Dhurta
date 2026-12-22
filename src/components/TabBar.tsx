@@ -145,7 +145,7 @@ export default function TabBar({ tabs, activeTabId, onSwitch, onClose, onNew, on
                 {isEditing ? (
                   <input
                     autoFocus
-                    className="h-5 px-1.5 text-[10px] font-mono bg-obsidian border text-white w-20 outline-none rounded-sm"
+                    className="h-5 px-1.5 text-xs font-sans bg-obsidian border text-white w-20 outline-none rounded-sm"
                     style={{ borderColor: groupColor ?? '#888' }}
                     value={editGroupName}
                     onChange={e => setEditGroupName(e.target.value)}
@@ -160,7 +160,7 @@ export default function TabBar({ tabs, activeTabId, onSwitch, onClose, onNew, on
                     title={group.collapsed ? `Expand group "${group.name}"` : `Collapse group "${group.name}"`}
                     onDoubleClick={() => { setEditingGroupId(group.id); setEditGroupName(group.name) }}
                     onClick={() => onToggleGroup(group.id)}
-                    className="h-5 px-2 text-[10px] font-sans rounded-full select-none flex items-center gap-1 hover:opacity-80 transition-opacity"
+                    className="h-5 px-2 text-xs font-sans rounded-full select-none flex items-center gap-1 hover:opacity-80 transition-opacity"
                     style={{ background: groupColor + '33', color: groupColor ?? '#888', border: `1px solid ${groupColor}55` }}
                   >
                     <span>{group.collapsed ? '▶' : '▼'}</span>
@@ -294,9 +294,9 @@ export default function TabBar({ tabs, activeTabId, onSwitch, onClose, onNew, on
         return (
           <div
             style={{ position: 'fixed', left: Math.min(tooltip.x, window.innerWidth - 240), top: tooltip.y, zIndex: 9999 }}
-            className="pointer-events-none bg-surface-2 border border-border px-3 py-2 text-[10px] font-mono shadow-2xl max-w-[236px] animate-fade-in rounded-xl ring-1 ring-black/20"
+            className="pointer-events-none bg-surface-2 border border-border px-3 py-2 text-xs font-sans shadow-2xl max-w-[236px] animate-fade-in rounded-xl ring-1 ring-black/20"
           >
-            <p className="text-text truncate font-sans text-[11px]">{t.title || 'New Tab'}</p>
+            <p className="text-text truncate font-sans text-xs">{t.title || 'New Tab'}</p>
             {t.url && t.url !== 'about:blank' && (
               <p className="text-muted truncate mt-0.5">{t.url}</p>
             )}
@@ -311,7 +311,7 @@ export default function TabBar({ tabs, activeTabId, onSwitch, onClose, onNew, on
           style={pipPos
             ? { position: 'fixed', left: pipPos.x, top: pipPos.y, zIndex: 9999 }
             : { position: 'fixed', right: 56, top: 4, zIndex: 9999 }}
-          className="flex items-center gap-1.5 h-7 px-2 bg-surface border border-saffron/60 rounded-full text-[10px] font-mono text-saffron cursor-grab select-none shadow-lg"
+          className="flex items-center gap-1.5 h-7 px-2 bg-surface border border-saffron/60 rounded-full text-xs font-sans text-saffron cursor-grab select-none shadow-lg"
           title="Video PiP active — drag to move"
         >
           <svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" strokeWidth="1.3">

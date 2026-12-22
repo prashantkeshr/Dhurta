@@ -83,14 +83,14 @@ export default function ConnectPanel({
   return (
     <div className="panel-overlay flex flex-col h-full bg-surface border-r border-border w-72">
       <div className="p-3 border-b border-border">
-        <h2 className="text-xs font-mono text-saffron uppercase tracking-widest">Connect Browsers</h2>
-        <p className="text-[10px] text-muted font-mono mt-0.5">Share tabs between two Dhurta windows</p>
+        <h2 className="text-xs font-sans text-saffron uppercase tracking-wide">Connect Browsers</h2>
+        <p className="text-xs text-muted font-sans mt-0.5">Share tabs between two Dhurta windows</p>
       </div>
 
       <div className="flex-1 overflow-y-auto p-3 space-y-4">
 
         {/* How it works */}
-        <div className="text-[10px] font-mono text-muted space-y-1 border border-border p-2">
+        <div className="text-xs font-sans text-muted space-y-1 border border-border p-2">
           <p className="text-saffron">How it works:</p>
           <p>1. One browser clicks <span className="text-text">Host</span> → gets a code.</p>
           <p>2. Other browser enters that code and clicks <span className="text-text">Connect</span>.</p>
@@ -100,17 +100,17 @@ export default function ConnectPanel({
 
         {/* Host section */}
         <div className="border border-border p-2.5">
-          <p className="text-[10px] text-saffron font-mono uppercase tracking-widest mb-2">Host a session</p>
+          <p className="text-xs text-saffron font-sans uppercase tracking-wide mb-2">Host a session</p>
           {mode === 'hosting' ? (
             <div className="space-y-2">
-              <p className="text-[10px] text-muted font-mono">Share this code with the other browser:</p>
-              <p className="text-2xl font-mono text-saffron tracking-[0.4em] text-center py-2 border border-saffron bg-obsidian">
+              <p className="text-xs text-muted font-sans">Share this code with the other browser:</p>
+              <p className="text-2xl font-sans text-saffron tracking-[0.4em] text-center py-2 border border-saffron bg-obsidian">
                 {hostCode}
               </p>
-              <p className="text-[10px] text-muted font-mono">Waiting for connections… Your current tab URL is shared automatically.</p>
+              <p className="text-xs text-muted font-sans">Waiting for connections… Your current tab URL is shared automatically.</p>
               <button
                 onClick={stopHosting}
-                className="w-full text-[10px] font-mono text-muted border border-border hover:border-saffron hover:text-saffron py-1.5 transition-colors"
+                className="w-full text-xs font-sans text-muted border border-border hover:border-saffron hover:text-saffron py-1.5 transition-colors"
               >
                 Stop Hosting
               </button>
@@ -118,7 +118,7 @@ export default function ConnectPanel({
           ) : mode === 'idle' && (
             <button
               onClick={startHosting}
-              className="w-full text-[10px] font-mono text-text border border-border hover:border-saffron hover:text-saffron py-2 transition-colors"
+              className="w-full text-xs font-sans text-text border border-border hover:border-saffron hover:text-saffron py-2 transition-colors"
             >
               Start Hosting → Get Code
             </button>
@@ -128,18 +128,18 @@ export default function ConnectPanel({
         {/* Connect section */}
         {(mode === 'idle' || mode === 'connected' || mode === 'connecting') && (
           <div className="border border-border p-2.5">
-            <p className="text-[10px] text-saffron font-mono uppercase tracking-widest mb-2">Connect to a host</p>
+            <p className="text-xs text-saffron font-sans uppercase tracking-wide mb-2">Connect to a host</p>
             {mode === 'connected' && peerState ? (
               <div className="space-y-2">
-                <p className="text-[10px] text-muted font-mono">Connected · polling every 3s</p>
+                <p className="text-xs text-muted font-sans">Connected · polling every 3s</p>
                 <div className="bg-obsidian border border-border p-2">
-                  <p className="text-[10px] text-muted font-mono">Their current page:</p>
-                  <p className="text-xs text-text font-mono mt-1 truncate">{peerState.title || 'Untitled'}</p>
-                  <p className="text-[10px] text-muted font-mono truncate mt-0.5">{peerState.url}</p>
+                  <p className="text-xs text-muted font-sans">Their current page:</p>
+                  <p className="text-xs text-text font-sans mt-1 truncate">{peerState.title || 'Untitled'}</p>
+                  <p className="text-xs text-muted font-sans truncate mt-0.5">{peerState.url}</p>
                   {peerState.url && !peerState.url.startsWith('dhurta://') && (
                     <button
                       onClick={() => onNavigate(peerState.url)}
-                      className="mt-2 text-[10px] font-mono text-saffron hover:underline"
+                      className="mt-2 text-xs font-sans text-saffron hover:underline"
                     >
                       Open this page in my browser →
                     </button>
@@ -147,13 +147,13 @@ export default function ConnectPanel({
                 </div>
                 <button
                   onClick={pushMyUrl}
-                  className="w-full text-[10px] font-mono text-text border border-border hover:border-saffron hover:text-saffron py-1.5 transition-colors"
+                  className="w-full text-xs font-sans text-text border border-border hover:border-saffron hover:text-saffron py-1.5 transition-colors"
                 >
                   Push my tab to host
                 </button>
                 <button
                   onClick={disconnect}
-                  className="w-full text-[10px] font-mono text-muted border border-border hover:border-saffron hover:text-saffron py-1.5 transition-colors"
+                  className="w-full text-xs font-sans text-muted border border-border hover:border-saffron hover:text-saffron py-1.5 transition-colors"
                 >
                   Disconnect
                 </button>
@@ -166,12 +166,12 @@ export default function ConnectPanel({
                   placeholder="Enter 6-digit code"
                   value={connectCode}
                   onChange={(e) => setConnectCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                  className="w-full bg-obsidian border border-border text-sm text-saffron font-mono px-2 py-1.5 text-center tracking-[0.5em] outline-none focus:border-saffron placeholder:text-muted placeholder:text-xs placeholder:tracking-normal"
+                  className="w-full bg-obsidian border border-border text-sm text-saffron font-sans px-2 py-1.5 text-center tracking-[0.5em] outline-none focus:border-saffron placeholder:text-muted placeholder:text-xs placeholder:tracking-normal"
                 />
                 <button
                   onClick={startConnecting}
                   disabled={mode === 'connecting'}
-                  className="w-full text-[10px] font-mono text-text border border-border hover:border-saffron hover:text-saffron py-2 transition-colors disabled:opacity-40"
+                  className="w-full text-xs font-sans text-text border border-border hover:border-saffron hover:text-saffron py-2 transition-colors disabled:opacity-40"
                 >
                   {mode === 'connecting' ? 'Connecting…' : 'Connect'}
                 </button>
@@ -181,7 +181,7 @@ export default function ConnectPanel({
         )}
 
         {error && (
-          <p className="text-[10px] font-mono text-red-400 border border-red-400/30 p-2">{error}</p>
+          <p className="text-xs font-sans text-red-400 border border-red-400/30 p-2">{error}</p>
         )}
       </div>
     </div>

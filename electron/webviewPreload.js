@@ -49,10 +49,13 @@ try {
   // The require is guarded: if the generated file is somehow absent, we fall
   // back to inline copies so anti-fingerprint / WebRTC-block can never silently
   // become no-ops (a security regression). The fallbacks mirror the core output.
-  var baselineScript, fingerprintScript, webrtcBlockScript
+  var chromeShimScript = '', baselineScript, fingerprintScript, webrtcBlockScript
   try {
     var __inj = require('./injectionScripts.js')
-    baselineScript = __inj.baselineScript
+    chromeShimScript = __inj.chromeShimScript
+    // The uniform profile's Chrome version has to match the engine's request headers
+    var __major = process.versions.chrome.split('.')[0]
+    baselineScript = __inj.baselineScript.replace(/"version":"\d+"(?=\}(,|\]))/g, function (m) { return m.indexOf('"8"') > -1 ? m : '"version":"' + __major + '"' }).replace(/"\d+\.0\.0\.0"/g, '"' + __major + '.0.0.0"')
     fingerprintScript = __inj.fingerprintScript
     webrtcBlockScript = __inj.webrtcBlockScript
   } catch (_) {
@@ -62,7 +65,8 @@ try {
   }
 
   // Inject into main world (world 0) — runs BEFORE any page script
-  try { webFrame.executeJavaScript(baselineScript) } catch (_) {}
+  // Normal tabs see the real window and engine; disguising them broke page layouts
+  try { webFrame.executeJavaScript(doFingerprint ? baselineScript : chromeShimScript) } catch (_) {}
   if (doFingerprint) { try { webFrame.executeJavaScript(fingerprintScript) } catch (_) {} }
   if (doBlockWebRTC) { try { webFrame.executeJavaScript(webrtcBlockScript) } catch (_) {} }
 

@@ -11,7 +11,7 @@ export default function BookmarksBar({ bookmarks, onNavigate, onRemove }: Props)
   return (
     <div className="bookmarks-bar flex items-center h-7 bg-obsidian border-b border-border px-1 gap-0.5 overflow-x-auto shrink-0 no-drag">
       {bookmarks.length === 0 ? (
-        <span className="text-[10px] text-muted font-mono px-2 select-none">
+        <span className="text-xs text-muted font-sans px-2 select-none">
           No bookmarks — star a page to add it here
         </span>
       ) : (
@@ -46,7 +46,7 @@ function BookmarkChip({ bookmark: b, onNavigate, onRemove }: {
           <line x1="1" y1="3.5" x2="9" y2="3.5" stroke="#444" strokeWidth="0.8" />
         </svg>
       )}
-      <span className="text-[11px] text-text-dim group-hover:text-text truncate leading-none font-sans">
+      <span className="text-xs text-text-dim group-hover:text-text truncate leading-none font-sans">
         {b.title || hostname(b.url)}
       </span>
       {hovered && (

@@ -53,7 +53,7 @@ export default function SmartFavicon({ url, name, size = 20, className = '', let
   if (!domain || srcIdx >= sources.length) {
     return (
       <div
-        className={letterClassName || 'flex items-center justify-center text-[10px] font-mono text-saffron border border-saffron/40'}
+        className={letterClassName || 'flex items-center justify-center text-xs font-sans text-saffron border border-saffron/40'}
         style={{ width: size, height: size, flexShrink: 0 }}
       >
         {letter}

@@ -111,7 +111,7 @@ export default function OnboardingModal() {
         {/* Skip */}
         <button
           onClick={dismiss}
-          className="absolute top-3 right-3 text-[10px] font-mono text-muted/50 hover:text-muted transition-colors"
+          className="absolute top-3 right-3 text-xs font-sans text-muted/50 hover:text-muted transition-colors"
         >
           skip
         </button>
@@ -128,7 +128,7 @@ export default function OnboardingModal() {
             <h2 className="text-[18px] font-semibold tracking-tight" style={{ color: current.accent ?? '#FF4500' }}>
               {current.title}
             </h2>
-            <p className="text-[12px] font-mono text-muted">{current.subtitle}</p>
+            <p className="text-[12px] font-sans text-muted">{current.subtitle}</p>
           </div>
 
           <p className="text-[12px] text-text/70 leading-relaxed max-w-[320px]">
@@ -158,7 +158,7 @@ export default function OnboardingModal() {
           <button
             onClick={() => setStep(s => s - 1)}
             disabled={step === 0}
-            className="text-[11px] font-mono text-muted/60 hover:text-muted disabled:opacity-0 transition-colors"
+            className="text-xs font-sans text-muted/60 hover:text-muted disabled:opacity-0 transition-colors"
           >
             ← back
           </button>
@@ -166,7 +166,7 @@ export default function OnboardingModal() {
           {isLast ? (
             <button
               onClick={dismiss}
-              className="text-[11px] font-mono px-5 py-1.5 font-semibold text-black transition-all duration-100 active:scale-[0.95]"
+              className="text-xs font-sans px-5 py-1.5 font-semibold text-black transition-all duration-100 active:scale-[0.95]"
               style={{ background: current.accent ?? '#FF4500' }}
             >
               Start browsing →
@@ -174,7 +174,7 @@ export default function OnboardingModal() {
           ) : (
             <button
               onClick={() => setStep(s => s + 1)}
-              className="text-[11px] font-mono px-5 py-1.5 border text-text hover:text-saffron hover:border-saffron transition-all duration-100 active:scale-[0.95]"
+              className="text-xs font-sans px-5 py-1.5 border text-text hover:text-saffron hover:border-saffron transition-all duration-100 active:scale-[0.95]"
               style={{ borderColor: '#333' }}
             >
               Next →

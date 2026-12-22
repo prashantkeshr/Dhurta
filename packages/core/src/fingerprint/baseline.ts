@@ -38,11 +38,6 @@ export function buildBaselineScript(
   def(screen, 'availHeight', ${s.availHeight});
   def(screen, 'colorDepth', ${s.colorDepth});
   def(screen, 'pixelDepth', ${s.pixelDepth});
-  def(window, 'devicePixelRatio', ${s.devicePixelRatio});
-  def(window, 'outerWidth', ${s.width});
-  def(window, 'outerHeight', ${s.availHeight});
-  def(window, 'innerWidth', ${s.width});
-  def(window, 'innerHeight', ${s.availHeight});
   // Hardware
   def(navigator, 'hardwareConcurrency', ${n.hardwareConcurrency});
   def(navigator, 'deviceMemory', ${n.deviceMemory});
@@ -68,6 +63,35 @@ export function buildBaselineScript(
       return p;
     }, configurable: true });
   } catch (e) {}
+  ${buildChromeShimScript()}
+  // Client Hints (userAgentData)
+  try {
+    var UA_BRANDS = ${brands};
+    var fakeUAData = {
+      brands: UA_BRANDS, mobile: ${ua.platform === 'Android'}, platform: ${JSON.stringify(ua.platform)},
+      getHighEntropyValues: function(hints) {
+        var out = {
+          brands: UA_BRANDS,
+          fullVersionList: UA_BRANDS.map(function(b) { return { brand: b.brand, version: b.version + '.0.0.0' }; }),
+          mobile: ${ua.platform === 'Android'}, platform: ${JSON.stringify(ua.platform)},
+          platformVersion: ${JSON.stringify(ua.platformVersion)}, architecture: ${JSON.stringify(ua.architecture)},
+          bitness: ${JSON.stringify(ua.bitness)}, model: '', uaFullVersion: ${JSON.stringify(ua.uaFullVersion)}, wow64: false
+        };
+        var filtered = {};
+        (hints || []).forEach(function(h) { if (h in out) filtered[h] = out[h]; });
+        filtered.brands = out.brands; filtered.mobile = out.mobile; filtered.platform = out.platform;
+        return Promise.resolve(filtered);
+      },
+      toJSON: function() { return { brands: UA_BRANDS, mobile: ${ua.platform === 'Android'}, platform: ${JSON.stringify(ua.platform)} }; }
+    };
+    Object.defineProperty(navigator, 'userAgentData', { get: function() { return fakeUAData; }, configurable: true });
+  } catch (e) {}
+})();`
+}
+
+/** The window.chrome surface CAPTCHA providers probe. Safe for every tab: it disguises nothing else. */
+export function buildChromeShimScript(): string {
+  return `(function() {
   // window.chrome — reCAPTCHA v2/v3 and Cloudflare Turnstile score the browser
   // as a bot when chrome.runtime is absent from a Chromium UA. Inject the
   // minimal surface CAPTCHA providers probe so the fingerprint score stays high.
@@ -119,28 +143,6 @@ export function buildBaselineScript(
         };
       };
     }
-  } catch (e) {}
-  // Client Hints (userAgentData)
-  try {
-    var UA_BRANDS = ${brands};
-    var fakeUAData = {
-      brands: UA_BRANDS, mobile: ${ua.platform === 'Android'}, platform: ${JSON.stringify(ua.platform)},
-      getHighEntropyValues: function(hints) {
-        var out = {
-          brands: UA_BRANDS,
-          fullVersionList: UA_BRANDS.map(function(b) { return { brand: b.brand, version: b.version + '.0.0.0' }; }),
-          mobile: ${ua.platform === 'Android'}, platform: ${JSON.stringify(ua.platform)},
-          platformVersion: ${JSON.stringify(ua.platformVersion)}, architecture: ${JSON.stringify(ua.architecture)},
-          bitness: ${JSON.stringify(ua.bitness)}, model: '', uaFullVersion: ${JSON.stringify(ua.uaFullVersion)}, wow64: false
-        };
-        var filtered = {};
-        (hints || []).forEach(function(h) { if (h in out) filtered[h] = out[h]; });
-        filtered.brands = out.brands; filtered.mobile = out.mobile; filtered.platform = out.platform;
-        return Promise.resolve(filtered);
-      },
-      toJSON: function() { return { brands: UA_BRANDS, mobile: ${ua.platform === 'Android'}, platform: ${JSON.stringify(ua.platform)} }; }
-    };
-    Object.defineProperty(navigator, 'userAgentData', { get: function() { return fakeUAData; }, configurable: true });
   } catch (e) {}
 })();`
 }

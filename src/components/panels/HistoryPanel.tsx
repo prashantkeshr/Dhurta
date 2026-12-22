@@ -45,17 +45,17 @@ export default function HistoryPanel({ onNavigate, closedTabs = [], onReopenTab 
   return (
     <div className="panel-overlay flex flex-col h-full bg-surface border-r border-border w-72">
       <div className="p-3 border-b border-border">
-        <h2 className="text-xs font-mono text-saffron uppercase tracking-widest mb-2">History</h2>
+        <h2 className="text-xs font-sans text-saffron uppercase tracking-wide mb-2">History</h2>
         <input
-          className="w-full bg-obsidian border border-border text-xs text-text px-2 py-1 font-mono placeholder:text-muted"
+          className="w-full bg-obsidian border border-border text-xs text-text px-2 py-1 font-sans placeholder:text-muted"
           placeholder="Search history..."
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
         <div className="flex items-center gap-2 mt-2">
-          <span className="text-[10px] text-muted">Auto-incinerate after</span>
+          <span className="text-xs text-muted">Auto-incinerate after</span>
           <select
-            className="bg-obsidian border border-border text-xs text-text-dim px-1 py-0.5 font-mono"
+            className="bg-obsidian border border-border text-xs text-text-dim px-1 py-0.5 font-sans"
             value={incinerateDays}
             onChange={(e) => updateIncinerate(Number(e.target.value))}
           >
@@ -73,11 +73,11 @@ export default function HistoryPanel({ onNavigate, closedTabs = [], onReopenTab 
         {closedTabs.length > 0 && !query && (
           <div className="border-b border-border">
             <div className="sticky top-0 z-10 px-3 py-1.5 bg-obsidian/90 border-b border-border/50 flex items-center justify-between">
-              <span className="text-[10px] font-mono text-saffron uppercase tracking-widest">Recently Closed</span>
+              <span className="text-xs font-sans text-saffron uppercase tracking-wide">Recently Closed</span>
               <button
                 onClick={onReopenTab}
                 title="Reopen last closed tab (Ctrl+Shift+T)"
-                className="text-[10px] font-mono text-muted/60 hover:text-saffron transition-colors"
+                className="text-xs font-sans text-muted/60 hover:text-saffron transition-colors"
               >↩ reopen</button>
             </div>
             {closedTabs.map((t, i) => (
@@ -93,9 +93,9 @@ export default function HistoryPanel({ onNavigate, closedTabs = [], onReopenTab 
                 )}
                 <div className="flex-1 min-w-0">
                   <p className="text-xs text-text/60 truncate">{t.title}</p>
-                  <p className="text-[10px] text-muted/70 font-mono truncate">{formatUrl(t.url)}</p>
+                  <p className="text-xs text-muted/70 font-sans truncate">{formatUrl(t.url)}</p>
                 </div>
-                <span className="text-[10px] text-muted/30 shrink-0 font-mono">↩</span>
+                <span className="text-xs text-muted/30 shrink-0 font-sans">↩</span>
               </div>
             ))}
           </div>
@@ -107,7 +107,7 @@ export default function HistoryPanel({ onNavigate, closedTabs = [], onReopenTab 
               <circle cx="18" cy="18" r="15" stroke="currentColor" strokeWidth="1.5" />
               <polyline points="18,10 18,18 24,18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            <p className="text-muted text-[11px] text-center font-mono leading-relaxed">
+            <p className="text-muted text-xs text-center font-sans leading-relaxed">
               {query ? 'No results for that search' : 'Your browsing history will appear here'}
             </p>
           </div>
@@ -116,7 +116,7 @@ export default function HistoryPanel({ onNavigate, closedTabs = [], onReopenTab 
           grouped.map(({ label, items }) => (
             <div key={label}>
               <div className="sticky top-0 z-10 px-3 py-1 bg-obsidian/90 border-b border-border/50">
-                <span className="text-[10px] font-mono text-saffron uppercase tracking-widest">{label}</span>
+                <span className="text-xs font-sans text-saffron uppercase tracking-wide">{label}</span>
               </div>
               {items.map((e) => <HistoryRow key={e.id} entry={e} onNavigate={onNavigate} onDelete={deleteEntry} />)}
             </div>
@@ -144,7 +144,7 @@ function HistoryRow({ entry: e, onNavigate, onDelete }: {
       )}
       <div className="flex-1 min-w-0" onClick={() => onNavigate(e.url)}>
         <p className="text-xs text-text truncate">{e.title || e.url}</p>
-        <p className="text-[10px] text-muted font-mono truncate">{formatUrl(e.url)}</p>
+        <p className="text-xs text-muted font-sans truncate">{formatUrl(e.url)}</p>
       </div>
       <button
         onClick={() => onDelete(e.id)}

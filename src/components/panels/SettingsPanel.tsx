@@ -184,15 +184,15 @@ export default function SettingsPanel() {
   return (
     <div className="panel-overlay flex h-full w-full bg-surface border-r border-border overflow-hidden">
       {/* Left nav */}
-      <div className="w-44 shrink-0 border-r border-border bg-obsidian flex flex-col">
+      <div className="settings-nav w-44 shrink-0 border-r border-border bg-obsidian flex flex-col">
         <div className="p-3 border-b border-border space-y-2">
-          <h2 className="text-xs font-sans text-saffron uppercase tracking-widest">Settings</h2>
+          <h2 className="text-xs font-sans text-saffron uppercase tracking-wide">Settings</h2>
           <input
             type="text"
             value={navSearch}
             onChange={e => setNavSearch(e.target.value)}
             placeholder="Search…"
-            className="w-full bg-surface border border-border text-[11px] font-sans text-text px-2 py-1 outline-none focus:border-saffron placeholder:text-muted rounded-md transition-colors"
+            className="w-full bg-surface border border-border text-xs font-sans text-text px-2 py-1 outline-none focus:border-saffron placeholder:text-muted rounded-md transition-colors"
           />
         </div>
         <nav className="flex-1 py-1">
@@ -213,7 +213,7 @@ export default function SettingsPanel() {
           ))}
         </nav>
         <div className="p-3 border-t border-border">
-          <p className="text-[10px] text-muted font-mono">Dhurta v{__APP_VERSION__}</p>
+          <p className="text-xs text-muted font-sans">Dhurta v{__APP_VERSION__}</p>
         </div>
       </div>
 
@@ -226,7 +226,7 @@ export default function SettingsPanel() {
             <PageTitle>General</PageTitle>
 
             <SettingGroup title="Search Engine">
-              <p className="text-[10px] text-muted font-mono mb-3">
+              <p className="text-xs text-muted font-sans mb-3">
                 Used when typing a query in the home page or address bar.
               </p>
               <div className="grid grid-cols-1 gap-1">
@@ -262,30 +262,30 @@ export default function SettingsPanel() {
                         }}
                       />
                       <span
-                        className="w-5 h-5 hidden items-center justify-center text-[10px] font-mono font-bold border"
+                        className="w-5 h-5 hidden items-center justify-center text-xs font-sans font-bold border"
                         style={{ color: e.letterColor, borderColor: e.letterColor + '55', background: e.letterColor + '11' }}
                       >{e.letter}</span>
                     </span>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <p className="text-xs font-mono text-text group-hover:text-saffron transition-colors">{e.label}</p>
+                        <p className="text-xs font-sans text-text group-hover:text-saffron transition-colors">{e.label}</p>
                         {e.badge && (
                           <span
-                            className="text-[10px] font-mono px-1 py-px leading-tight border shrink-0"
+                            className="text-xs font-sans px-1 py-px leading-tight border shrink-0"
                             style={{ color: e.badgeColor, borderColor: e.badgeColor + '60', background: e.badgeColor + '15' }}
                           >
                             {e.badge}
                           </span>
                         )}
                       </div>
-                      <p className="text-[10px] text-muted font-mono truncate">{e.desc || e.url}</p>
+                      <p className="text-xs text-muted font-sans truncate">{e.desc || e.url}</p>
                     </div>
                   </label>
                 ))}
               </div>
               {searchEngine === 'custom' && (
                 <div className="mt-2 space-y-1">
-                  <label className="text-[10px] text-muted font-mono">
+                  <label className="text-xs text-muted font-sans">
                     URL — use <span className="text-saffron font-bold">%s</span> for the query
                   </label>
                   <input
@@ -294,7 +294,7 @@ export default function SettingsPanel() {
                     value={customSearchUrl}
                     onChange={e => setCustomSearchUrl(e.target.value)}
                     onBlur={() => saveAndNotify('searchEngineCustomUrl', customSearchUrl)}
-                    className="w-full bg-obsidian border border-border text-xs text-text font-mono px-2 py-1.5 outline-none focus:border-saffron"
+                    className="w-full bg-obsidian border border-border text-xs text-text font-sans px-2 py-1.5 outline-none focus:border-saffron"
                   />
                 </div>
               )}
@@ -328,7 +328,7 @@ export default function SettingsPanel() {
               <div className="flex items-center gap-3">
                 <p className="text-xs text-text flex-1">Automatically delete history older than</p>
                 <select
-                  className="bg-obsidian border border-border text-xs text-text px-2 py-1.5 font-mono"
+                  className="bg-obsidian border border-border text-xs text-text px-2 py-1.5 font-sans"
                   value={incinerateDays}
                   onChange={e => {
                     const v = Number(e.target.value)
@@ -359,7 +359,7 @@ export default function SettingsPanel() {
               >
                 <button
                   onClick={changeDownloadPath}
-                  className="text-[10px] font-mono border border-border text-muted hover:border-saffron hover:text-saffron px-2.5 py-1 transition-colors shrink-0"
+                  className="text-xs font-sans border border-border text-muted hover:border-saffron hover:text-saffron px-2.5 py-1 transition-colors shrink-0"
                 >
                   Change…
                 </button>
@@ -369,7 +369,7 @@ export default function SettingsPanel() {
                   <svg width="11" height="9" viewBox="0 0 11 9" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" className="text-muted shrink-0">
                     <path d="M0.5 7.5V2.5h3L5 4h5.5v3.5H0.5z" />
                   </svg>
-                  <span className="text-[10px] font-mono text-muted/70 truncate" title={downloadPath}>{downloadPath}</span>
+                  <span className="text-xs font-sans text-muted/70 truncate" title={downloadPath}>{downloadPath}</span>
                 </div>
               )}
             </SettingGroup>
@@ -385,7 +385,7 @@ export default function SettingsPanel() {
             <SettingGroup title="Browser Theme">
               <SettingRow label="Night Mode" desc="Switch the browser interface between dark and light themes.">
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-mono text-muted">{uiTheme === 'dark' ? 'Dark' : 'Light'}</span>
+                  <span className="text-xs font-sans text-muted">{uiTheme === 'dark' ? 'Dark' : 'Light'}</span>
                   <Toggle value={uiTheme === 'light'} onChange={() => toggleUiTheme()} />
                 </div>
               </SettingRow>
@@ -393,7 +393,7 @@ export default function SettingsPanel() {
 
             {/* ── UI density ── */}
             <SettingGroup title="UI Density">
-              <p className="text-[10px] text-muted font-mono mb-2">Controls the overall scale of the browser interface.</p>
+              <p className="text-xs text-muted font-sans mb-2">Controls the overall scale of the browser interface.</p>
               <div className="flex gap-1.5">
                 {(['compact', 'normal', 'comfortable'] as const).map(d => (
                   <button
@@ -405,7 +405,7 @@ export default function SettingsPanel() {
                       api().setSetting('uiDensity', d)
                     }}
                     className={[
-                      'flex-1 py-1.5 text-[10px] font-sans border capitalize rounded-md transition-colors',
+                      'flex-1 py-1.5 text-xs font-sans border capitalize rounded-md transition-colors',
                       uiDensity === d ? 'border-saffron text-saffron bg-saffron/5' : 'border-border text-muted hover:border-saffron/50 hover:text-text',
                     ].join(' ')}
                   >{d}</button>
@@ -415,7 +415,7 @@ export default function SettingsPanel() {
 
             {/* ── Text Size ── */}
             <SettingGroup title="Text Size">
-              <p className="text-[10px] text-muted font-mono mb-2">Controls the base text size across the browser interface.</p>
+              <p className="text-xs text-muted font-sans mb-2">Controls the base text size across the browser interface.</p>
               <div className="flex gap-1.5">
                 {([
                   { id: 'small',  label: 'Small',   hint: 'A' },
@@ -437,7 +437,7 @@ export default function SettingsPanel() {
                     ].join(' ')}
                   >
                     <span className="font-sans font-medium leading-none" style={{ fontSize: `${10 + i * 2}px` }}>{opt.hint}</span>
-                    <span className="text-[9px] font-mono capitalize">{opt.label}</span>
+                    <span className="text-xs font-sans capitalize">{opt.label}</span>
                   </button>
                 ))}
               </div>
@@ -464,7 +464,7 @@ export default function SettingsPanel() {
                     ].join(' ')}
                   >
                     <div className="w-full h-8 rounded-sm" style={{ background: t.bg }} />
-                    <span className="text-[11px] font-mono text-muted truncate w-full text-center">{t.label}</span>
+                    <span className="text-xs font-sans text-muted truncate w-full text-center">{t.label}</span>
                   </button>
                 ))}
               </div>
@@ -501,11 +501,11 @@ export default function SettingsPanel() {
                         <div className="absolute inset-0 border-2 border-saffron rounded-sm pointer-events-none" />
                       )}
                     </div>
-                    <span className="text-[11px] font-mono text-muted truncate w-full text-center">{t.label}</span>
+                    <span className="text-xs font-sans text-muted truncate w-full text-center">{t.label}</span>
                   </button>
                 ))}
               </div>
-              <p className="text-[10px] text-muted font-mono mt-2">
+              <p className="text-xs text-muted font-sans mt-2">
                 Built-in wallpapers. Selecting any theme clears custom wallpapers.
               </p>
             </SettingGroup>
@@ -519,10 +519,10 @@ export default function SettingsPanel() {
                     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-colors" />
                     <button
                       onClick={() => removeWallpaper(i)}
-                      className="absolute top-0.5 right-0.5 w-4 h-4 text-[10px] bg-black/80 hover:bg-red-600 text-white opacity-0 group-hover:opacity-100 transition-all flex items-center justify-center"
+                      className="absolute top-0.5 right-0.5 w-4 h-4 text-xs bg-black/80 hover:bg-red-600 text-white opacity-0 group-hover:opacity-100 transition-all flex items-center justify-center"
                     >✕</button>
                     {i === 0 && wallpapers.length > 1 && (
-                      <span className="absolute bottom-0.5 left-0.5 text-[7px] font-mono bg-black/70 text-saffron px-1">1st</span>
+                      <span className="absolute bottom-0.5 left-0.5 text-[7px] font-sans bg-black/70 text-saffron px-1">1st</span>
                     )}
                   </div>
                 ))}
@@ -534,11 +534,11 @@ export default function SettingsPanel() {
                     style={{ aspectRatio: '1' }}
                   >
                     <span className="text-white/30 group-hover:text-saffron/60 text-lg leading-none transition-colors">+</span>
-                    <span className="text-[7px] font-mono text-white/25 group-hover:text-saffron/50 transition-colors">Add</span>
+                    <span className="text-[7px] font-sans text-white/25 group-hover:text-saffron/50 transition-colors">Add</span>
                   </button>
                 )}
               </div>
-              <p className="text-[10px] text-muted font-mono mt-2">
+              <p className="text-xs text-muted font-sans mt-2">
                 Up to 5 images · Multiple wallpapers cycle every 18 s · Overrides theme wallpapers
               </p>
             </SettingGroup>
@@ -570,15 +570,15 @@ export default function SettingsPanel() {
 
             <SettingGroup title="Ghost Mode">
               <div className="bg-obsidian border border-border p-3 space-y-2">
-                <p className="text-xs text-saffron font-mono">In-memory session · Zero disk writes</p>
+                <p className="text-xs text-saffron font-sans">In-memory session · Zero disk writes</p>
                 <ul className="space-y-1">
                   {['Routed through bundled Tor binary (traffic + DNS)', 'Canvas/WebGL/Audio fingerprint spoofing', 'WebRTC IP leak blocked', 'User-Agent rotation every 5 min', 'All data wiped on tab close'].map(f => (
-                    <li key={f} className="text-[11px] text-muted font-mono flex gap-2">
+                    <li key={f} className="text-xs text-muted font-sans flex gap-2">
                       <span className="text-saffron shrink-0">✓</span>{f}
                     </li>
                   ))}
                 </ul>
-                <p className="text-[10px] text-muted font-mono mt-1">
+                <p className="text-xs text-muted font-sans mt-1">
                   Toggle via the <span className="text-saffron">⚡</span> icon in the sidebar.
                 </p>
               </div>
@@ -588,7 +588,7 @@ export default function SettingsPanel() {
               <div className="flex gap-2">
                 <button
                   onClick={() => api().clearCookies()}
-                  className="text-xs font-mono text-muted border border-border hover:border-saffron hover:text-saffron px-3 py-2 transition-colors"
+                  className="text-xs font-sans text-muted border border-border hover:border-saffron hover:text-saffron px-3 py-2 transition-colors"
                 >
                   Clear Cookies
                 </button>
@@ -607,10 +607,10 @@ export default function SettingsPanel() {
               <div className="flex items-center gap-3 p-3 border border-border bg-obsidian">
                 <div className={['w-2 h-2 rounded-full', lockStatus.hasPin ? 'bg-saffron' : 'bg-muted/40'].join(' ')} />
                 <div>
-                  <p className="text-xs font-mono text-text">
+                  <p className="text-xs font-sans text-text">
                     {lockStatus.hasPin ? 'Lock is active' : 'No lock configured'}
                   </p>
-                  <p className="text-[10px] font-mono text-muted mt-0.5">
+                  <p className="text-xs font-sans text-muted mt-0.5">
                     {lockStatus.hasPin
                       ? 'Browser requires PIN on startup. Remove it below.'
                       : 'Set up a lock from the sidebar lock icon.'}
@@ -618,7 +618,7 @@ export default function SettingsPanel() {
                 </div>
               </div>
               {lockRemoveOk && (
-                <div className="flex items-center gap-2 p-2 border border-green-600/30 bg-green-900/10 text-green-400 text-[11px] font-mono">
+                <div className="flex items-center gap-2 p-2 border border-green-600/30 bg-green-900/10 text-green-400 text-xs font-sans">
                   <span>✓</span> Lock removed successfully.
                 </div>
               )}
@@ -627,7 +627,7 @@ export default function SettingsPanel() {
             {/* Remove lock */}
             {lockStatus.hasPin && !lockRemoveOk && (
               <SettingGroup title="Remove Lock">
-                <p className="text-[10px] font-mono text-muted leading-relaxed">
+                <p className="text-xs font-sans text-muted leading-relaxed">
                   Permanently disable the browser lock. Verify your identity using your PIN or your recovery phrase.
                 </p>
 
@@ -635,13 +635,13 @@ export default function SettingsPanel() {
                   <div className="flex gap-2 mt-1">
                     <button
                       onClick={() => { setLockRemoveMode('pin'); setLockRemoveInput(''); setLockRemoveErr('') }}
-                      className="flex-1 py-2 border border-border text-[11px] font-mono text-muted hover:border-saffron hover:text-saffron transition-colors"
+                      className="flex-1 py-2 border border-border text-xs font-sans text-muted hover:border-saffron hover:text-saffron transition-colors"
                     >
                       Remove via PIN
                     </button>
                     <button
                       onClick={() => { setLockRemoveMode('recovery'); setLockRemoveInput(''); setLockRemoveErr('') }}
-                      className="flex-1 py-2 border border-border text-[11px] font-mono text-muted hover:border-saffron hover:text-saffron transition-colors"
+                      className="flex-1 py-2 border border-border text-xs font-sans text-muted hover:border-saffron hover:text-saffron transition-colors"
                     >
                       Remove via Recovery
                     </button>
@@ -651,11 +651,11 @@ export default function SettingsPanel() {
                 {lockRemoveMode !== 'none' && (
                   <div className="space-y-2 mt-1">
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="text-[10px] font-mono text-saffron uppercase tracking-wider">
+                      <span className="text-xs font-sans text-saffron uppercase tracking-wider">
                         {lockRemoveMode === 'pin' ? 'Enter your PIN' : 'Enter recovery phrase'}
                       </span>
                       <button onClick={() => { setLockRemoveMode('none'); setLockRemoveErr('') }}
-                        className="ml-auto text-[10px] font-mono text-muted hover:text-saffron transition-colors">
+                        className="ml-auto text-xs font-sans text-muted hover:text-saffron transition-colors">
                         Cancel
                       </button>
                     </div>
@@ -668,7 +668,7 @@ export default function SettingsPanel() {
                         onKeyDown={e => e.key === 'Enter' && handleRemoveLock()}
                         placeholder="Your current PIN"
                         autoFocus
-                        className="w-full bg-obsidian border border-border focus:border-saffron px-3 py-2 text-xs font-mono text-text outline-none transition-colors tracking-widest"
+                        className="w-full bg-obsidian border border-border focus:border-saffron px-3 py-2 text-xs font-sans text-text outline-none transition-colors tracking-wide"
                       />
                     ) : (
                       <textarea
@@ -677,17 +677,17 @@ export default function SettingsPanel() {
                         placeholder="word1 word2 word3 word4 word5 word6"
                         rows={2}
                         autoFocus
-                        className="w-full bg-obsidian border border-border focus:border-saffron px-3 py-2 text-xs font-mono text-text outline-none resize-none transition-colors"
+                        className="w-full bg-obsidian border border-border focus:border-saffron px-3 py-2 text-xs font-sans text-text outline-none resize-none transition-colors"
                       />
                     )}
 
                     {lockRemoveErr && (
-                      <p className="text-[10px] font-mono text-red-400">{lockRemoveErr}</p>
+                      <p className="text-xs font-sans text-red-400">{lockRemoveErr}</p>
                     )}
 
                     <button
                       onClick={handleRemoveLock}
-                      className="w-full py-2 border border-red-500/50 text-red-400 text-[11px] font-mono hover:bg-red-500/10 transition-colors"
+                      className="w-full py-2 border border-red-500/50 text-red-400 text-xs font-sans hover:bg-red-500/10 transition-colors"
                     >
                       Remove Lock Permanently
                     </button>
@@ -713,8 +713,8 @@ export default function SettingsPanel() {
               <div className="flex items-center gap-3">
                 <img src="./dhurta-logo.png" alt="Dhurta" className="w-10 h-10 object-contain" />
                 <div>
-                  <p className="text-sm font-mono text-text">Dhurta</p>
-                  <p className="text-xs text-muted font-mono">Sovereign Browser · v1.0.0</p>
+                  <p className="text-sm font-sans text-text">Dhurta</p>
+                  <p className="text-xs text-muted font-sans">Sovereign Browser · v1.0.0</p>
                 </div>
               </div>
               <div className="border-t border-border pt-3 space-y-1">
@@ -725,8 +725,8 @@ export default function SettingsPanel() {
                   ['Storage',  'SQLite (local only)'],
                 ].map(([k, v]) => (
                   <div key={k} className="flex gap-4">
-                    <span className="text-[10px] text-muted font-mono w-20 shrink-0">{k}</span>
-                    <span className="text-[10px] text-text font-mono">{v}</span>
+                    <span className="text-xs text-muted font-sans w-20 shrink-0">{k}</span>
+                    <span className="text-xs text-text font-sans">{v}</span>
                   </div>
                 ))}
               </div>
@@ -826,14 +826,14 @@ export default function SettingsPanel() {
                   },
                 ].map(({ icon, title, lines }) => (
                   <details key={title} className="group border border-border">
-                    <summary className="flex items-center gap-2 px-3 py-2 cursor-pointer list-none text-xs font-mono text-text hover:text-saffron transition-colors select-none">
+                    <summary className="flex items-center gap-2 px-3 py-2 cursor-pointer list-none text-xs font-sans text-text hover:text-saffron transition-colors select-none">
                       <span className="text-sm shrink-0">{icon}</span>
                       <span className="flex-1">{title}</span>
-                      <span className="text-muted text-[10px] group-open:rotate-90 transition-transform">▶</span>
+                      <span className="text-muted text-xs group-open:rotate-90 transition-transform">▶</span>
                     </summary>
                     <div className="px-3 pb-3 pt-1 space-y-1 border-t border-border">
                       {lines.map((l, i) => (
-                        <p key={i} className="text-[10px] text-muted font-mono flex gap-2">
+                        <p key={i} className="text-xs text-muted font-sans flex gap-2">
                           <span className="text-saffron shrink-0">—</span>{l}
                         </p>
                       ))}
@@ -851,11 +851,11 @@ export default function SettingsPanel() {
                   ['Support',   'Support@dhurta.com'],
                 ].map(([k, v]) => (
                   <div key={k} className="flex gap-4">
-                    <span className="text-[10px] text-muted font-mono w-20 shrink-0">{k}</span>
-                    <span className="text-[10px] text-text font-mono">{v}</span>
+                    <span className="text-xs text-muted font-sans w-20 shrink-0">{k}</span>
+                    <span className="text-xs text-text font-sans">{v}</span>
                   </div>
                 ))}
-                <p className="text-[10px] text-muted font-mono pt-2 border-t border-border mt-2">
+                <p className="text-xs text-muted font-sans pt-2 border-t border-border mt-2">
                   Dhurta is provided "as is" for general-purpose private browsing. Privacy features
                   (Ghost Mode, fingerprint spoofing, ad/tracker blocking) reduce identifiability but
                   do not guarantee anonymity against a determined adversary, and do not authorize
@@ -873,13 +873,13 @@ export default function SettingsPanel() {
 
 // ── Sub-components ────────────────────────────────────────────────────────────
 function PageTitle({ children }: { children: React.ReactNode }) {
-  return <h2 className="text-sm font-mono text-text border-b border-border pb-2">{children}</h2>
+  return <h2 className="text-sm font-sans text-text border-b border-border pb-2">{children}</h2>
 }
 
 function SettingGroup({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h3 className="text-[10px] font-mono text-saffron uppercase tracking-widest mb-3">{title}</h3>
+      <h3 className="text-xs font-sans text-saffron uppercase tracking-wide mb-3">{title}</h3>
       <div className="space-y-3">{children}</div>
     </div>
   )
@@ -889,8 +889,8 @@ function SettingRow({ label, desc, children }: { label: string; desc: string; ch
   return (
     <div className="flex items-start justify-between gap-4">
       <div className="flex-1">
-        <p className="text-xs text-text font-mono">{label}</p>
-        <p className="text-[10px] text-muted font-mono mt-0.5 leading-relaxed">{desc}</p>
+        <p className="text-xs text-text font-sans">{label}</p>
+        <p className="text-xs text-muted font-sans mt-0.5 leading-relaxed">{desc}</p>
       </div>
       <div className="shrink-0 mt-0.5">{children}</div>
     </div>
@@ -937,16 +937,16 @@ function DohSetting() {
   return (
     <div className="flex items-start justify-between gap-4">
       <div className="flex-1">
-        <p className="text-xs text-text font-mono">DNS-over-HTTPS</p>
-        <p className="text-[10px] text-muted font-mono mt-0.5 leading-relaxed">
+        <p className="text-xs text-text font-sans">DNS-over-HTTPS</p>
+        <p className="text-xs text-muted font-sans mt-0.5 leading-relaxed">
           Encrypts DNS queries to prevent ISP snooping. Takes effect on next launch.
         </p>
-        {saved && <p className="text-[10px] text-saffron font-mono mt-1">✓ Saved — restart to apply</p>}
+        {saved && <p className="text-xs text-saffron font-sans mt-1">✓ Saved — restart to apply</p>}
       </div>
       <select
         value={provider}
         onChange={e => handleChange(e.target.value)}
-        className="shrink-0 mt-0.5 bg-obsidian border border-border text-text text-[11px] font-mono px-2 py-1 outline-none focus:border-saffron/60 hover:border-border/80 cursor-pointer"
+        className="shrink-0 mt-0.5 bg-obsidian border border-border text-text text-xs font-sans px-2 py-1 outline-none focus:border-saffron/60 hover:border-border/80 cursor-pointer"
       >
         {DOH_PROVIDERS.map(p => (
           <option key={p.value} value={p.value}>{p.label}</option>
@@ -979,7 +979,7 @@ function ChangePinForm({ onChanged }: { onChanged: () => void }) {
   }
 
   if (ok) return (
-    <div className="flex items-center gap-2 p-2 border border-green-600/30 bg-green-900/10 text-green-400 text-[11px] font-mono">
+    <div className="flex items-center gap-2 p-2 border border-green-600/30 bg-green-900/10 text-green-400 text-xs font-sans">
       <span>✓</span> PIN changed successfully.
     </div>
   )
@@ -988,7 +988,7 @@ function ChangePinForm({ onChanged }: { onChanged: () => void }) {
     <div className="space-y-2">
       {(['Current PIN', 'New PIN (min 4)', 'Confirm new PIN'] as const).map((label, i) => (
         <div key={i}>
-          <p className="text-[10px] font-mono text-muted mb-1">{label}</p>
+          <p className="text-xs font-sans text-muted mb-1">{label}</p>
           <input
             type="password"
             value={[oldPin, newPin, newPin2][i]}
@@ -999,13 +999,13 @@ function ChangePinForm({ onChanged }: { onChanged: () => void }) {
               else { setNewPin2(v); setErr('') }
             }}
             onKeyDown={e => e.key === 'Enter' && i === 2 && handleChange()}
-            className="w-full bg-obsidian border border-border focus:border-saffron px-3 py-1.5 text-xs font-mono text-text outline-none transition-colors tracking-widest"
+            className="w-full bg-obsidian border border-border focus:border-saffron px-3 py-1.5 text-xs font-sans text-text outline-none transition-colors tracking-wide"
           />
         </div>
       ))}
-      {err && <p className="text-[10px] font-mono text-red-400">{err}</p>}
+      {err && <p className="text-xs font-sans text-red-400">{err}</p>}
       <button onClick={handleChange}
-        className="w-full py-2 border border-saffron/50 text-saffron text-[11px] font-mono hover:bg-saffron/10 transition-colors">
+        className="w-full py-2 border border-saffron/50 text-saffron text-xs font-sans hover:bg-saffron/10 transition-colors">
         Change PIN
       </button>
     </div>

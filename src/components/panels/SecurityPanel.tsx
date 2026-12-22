@@ -142,8 +142,8 @@ export default function SecurityPanel() {
   return (
     <div className="panel-overlay flex flex-col h-full bg-surface border-r border-border w-80">
       <div className="p-3 border-b border-border">
-        <h2 className="text-xs font-mono text-saffron uppercase tracking-widest">Security & VPN</h2>
-        <p className="text-[10px] text-muted font-mono mt-0.5">Client-side · no accounts · no cost</p>
+        <h2 className="text-xs font-sans text-saffron uppercase tracking-wide">Security & VPN</h2>
+        <p className="text-xs text-muted font-sans mt-0.5">Client-side · no accounts · no cost</p>
       </div>
 
       <div className="flex-1 overflow-y-auto p-3 space-y-3">
@@ -153,24 +153,24 @@ export default function SecurityPanel() {
           <div className="flex items-center gap-2">
             <span className="text-sm">🛡️</span>
             <div className="flex-1 min-w-0">
-              <p className="text-xs text-text font-mono">Free VPN</p>
-              <p className="text-[10px] text-muted font-mono mt-0.5 leading-relaxed">
+              <p className="text-xs text-text font-sans">Free VPN</p>
+              <p className="text-xs text-muted font-sans mt-0.5 leading-relaxed">
                 Routes your traffic through a free public server, hiding your real IP. No sign-up needed.
               </p>
             </div>
-            <span className={['text-[10px] font-mono px-1.5 py-px border shrink-0', settings.ipRotation ? 'text-saffron border-saffron' : 'text-muted border-border'].join(' ')}>
+            <span className={['text-xs font-sans px-1.5 py-px border shrink-0', settings.ipRotation ? 'text-saffron border-saffron' : 'text-muted border-border'].join(' ')}>
               {settings.ipRotation ? 'ON' : 'OFF'}
             </span>
           </div>
 
           {/* Country selector */}
           <div>
-            <label className="text-[10px] text-muted font-mono block mb-1">Server location</label>
+            <label className="text-xs text-muted font-sans block mb-1">Server location</label>
             <select
               value={vpnCountry}
               onChange={(e) => setVpnCountry(e.target.value)}
               disabled={settings.ipRotation}
-              className="w-full bg-surface border border-border text-xs text-text font-mono px-2 py-1 outline-none focus:border-saffron disabled:opacity-50"
+              className="w-full bg-surface border border-border text-xs text-text font-sans px-2 py-1 outline-none focus:border-saffron disabled:opacity-50"
             >
               {VPN_COUNTRIES.map(c => (
                 <option key={c.code} value={c.code}>{c.label}</option>
@@ -180,7 +180,7 @@ export default function SecurityPanel() {
 
           {/* Status */}
           {vpnStatus && (
-            <p className="text-[10px] font-mono text-text-dim truncate">{vpnStatus}</p>
+            <p className="text-xs font-sans text-text-dim truncate">{vpnStatus}</p>
           )}
 
           {/* Buttons */}
@@ -190,14 +190,14 @@ export default function SecurityPanel() {
                 <button
                   onClick={handleVpnRotate}
                   disabled={vpnBusy}
-                  className="flex-1 text-[10px] font-mono text-text border border-border hover:border-saffron hover:text-saffron py-1.5 transition-colors disabled:opacity-40"
+                  className="flex-1 text-xs font-sans text-text border border-border hover:border-saffron hover:text-saffron py-1.5 transition-colors disabled:opacity-40"
                 >
                   {vpnBusy ? 'Switching…' : '↻ Switch Server'}
                 </button>
                 <button
                   onClick={handleVpnDisconnect}
                   disabled={vpnBusy}
-                  className="flex-1 text-[10px] font-mono text-muted border border-border hover:border-saffron hover:text-saffron py-1.5 transition-colors disabled:opacity-40"
+                  className="flex-1 text-xs font-sans text-muted border border-border hover:border-saffron hover:text-saffron py-1.5 transition-colors disabled:opacity-40"
                 >
                   Disconnect
                 </button>
@@ -206,13 +206,13 @@ export default function SecurityPanel() {
               <button
                 onClick={handleVpnConnect}
                 disabled={vpnBusy}
-                className="w-full text-[10px] font-mono text-text border border-saffron hover:bg-saffron hover:text-white py-1.5 transition-colors disabled:opacity-40"
+                className="w-full text-xs font-sans text-text border border-saffron hover:bg-saffron hover:text-white py-1.5 transition-colors disabled:opacity-40"
               >
                 {vpnBusy ? 'Connecting…' : 'Connect VPN'}
               </button>
             )}
           </div>
-          <p className="text-[10px] text-muted font-mono italic">Free servers may be slower than paid VPNs. Takes effect on new requests.</p>
+          <p className="text-xs text-muted font-sans italic">Free servers may be slower than paid VPNs. Takes effect on new requests.</p>
         </div>
 
         {/* Anti-Fingerprint */}
@@ -249,7 +249,7 @@ export default function SecurityPanel() {
 
         {/* Ghost Mode explainer */}
         <div className="border-t border-border pt-3">
-          <p className="text-[10px] font-mono text-saffron uppercase tracking-widest mb-2">Ghost Mode — Maximum Privacy</p>
+          <p className="text-xs font-sans text-saffron uppercase tracking-wide mb-2">Ghost Mode — Maximum Privacy</p>
           <div className="bg-obsidian border border-border p-2.5 space-y-1.5">
             <FeatureLine icon="🎭" label="Auto-Spoof" detail="Fingerprint + UA rotation every 5 min" />
             <FeatureLine icon="🔇" label="WebRTC Killed" detail="IP leaks impossible" />
@@ -263,8 +263,8 @@ export default function SecurityPanel() {
 
           {/* Tor Exit Node Country */}
           <div className="mt-2.5 p-2.5 bg-obsidian border border-border">
-            <p className="text-[10px] font-mono text-saffron mb-1.5">Tor Exit Node Country</p>
-            <p className="text-[10px] text-muted font-mono mb-2 leading-relaxed">
+            <p className="text-xs font-sans text-saffron mb-1.5">Tor Exit Node Country</p>
+            <p className="text-xs text-muted font-sans mb-2 leading-relaxed">
               Pin Tor to exit via a specific country. Changes take effect immediately if Ghost Mode is active (Tor restarts).
             </p>
             <div className="flex gap-1.5">
@@ -272,7 +272,7 @@ export default function SecurityPanel() {
                 value={exitCountry}
                 onChange={(e) => { setExitCountry(e.target.value); setExitStatus('') }}
                 disabled={exitBusy}
-                className="flex-1 bg-surface border border-border text-xs text-text font-mono px-2 py-1 outline-none focus:border-saffron disabled:opacity-50"
+                className="flex-1 bg-surface border border-border text-xs text-text font-sans px-2 py-1 outline-none focus:border-saffron disabled:opacity-50"
               >
                 {TOR_EXIT_COUNTRIES.map(c => (
                   <option key={c.code} value={c.code}>{c.label}</option>
@@ -281,17 +281,17 @@ export default function SecurityPanel() {
               <button
                 onClick={handleSetExitNode}
                 disabled={exitBusy}
-                className="text-[10px] font-mono text-text border border-border hover:border-saffron hover:text-saffron px-2.5 py-1 transition-colors disabled:opacity-40"
+                className="text-xs font-sans text-text border border-border hover:border-saffron hover:text-saffron px-2.5 py-1 transition-colors disabled:opacity-40"
               >
                 {exitBusy ? '…' : 'Apply'}
               </button>
             </div>
             {exitStatus && (
-              <p className="text-[10px] font-mono text-text-dim mt-1.5 leading-relaxed">{exitStatus}</p>
+              <p className="text-xs font-sans text-text-dim mt-1.5 leading-relaxed">{exitStatus}</p>
             )}
           </div>
 
-          <p className="text-[10px] text-muted font-mono mt-2 leading-relaxed">
+          <p className="text-xs text-muted font-sans mt-2 leading-relaxed">
             Toggle via the <span className="text-saffron">Trishula</span> icon in the sidebar.
           </p>
         </div>
@@ -313,9 +313,9 @@ function SecurityCard({
         <div className="flex items-start gap-2 flex-1 min-w-0">
           <span className="text-sm mt-0.5 shrink-0">{icon}</span>
           <div className="min-w-0">
-            <p className="text-xs text-text font-mono">{title}</p>
-            <p className="text-[10px] text-muted font-mono mt-0.5 leading-relaxed">{desc}</p>
-            {note && <p className="text-[10px] text-text-dim font-mono mt-1 italic">{note}</p>}
+            <p className="text-xs text-text font-sans">{title}</p>
+            <p className="text-xs text-muted font-sans mt-0.5 leading-relaxed">{desc}</p>
+            {note && <p className="text-xs text-text-dim font-sans mt-1 italic">{note}</p>}
           </div>
         </div>
         <button
@@ -335,8 +335,8 @@ function FeatureLine({ icon, label, detail }: { icon: string; label: string; det
   return (
     <div className="flex gap-2 items-baseline">
       <span className="text-xs shrink-0">{icon}</span>
-      <span className="text-[10px] font-mono text-saffron shrink-0">{label}</span>
-      <span className="text-[10px] font-mono text-muted">— {detail}</span>
+      <span className="text-xs font-sans text-saffron shrink-0">{label}</span>
+      <span className="text-xs font-sans text-muted">— {detail}</span>
     </div>
   )
 }

@@ -26,8 +26,9 @@ function main() {
     throw err
   }
 
-  const { buildBaselineScript, buildNoiseScript, buildWebRTCBlockScript, DESKTOP_PROFILE } = core
+  const { buildBaselineScript, buildChromeShimScript, buildNoiseScript, buildWebRTCBlockScript, DESKTOP_PROFILE } = core
 
+  const chromeShimScript = buildChromeShimScript()
   const baselineScript = buildBaselineScript(DESKTOP_PROFILE)
   const fingerprintScript = buildNoiseScript(DESKTOP_PROFILE)
   const webrtcBlockScript = buildWebRTCBlockScript()
@@ -40,6 +41,7 @@ function main() {
   const body =
     banner +
     'module.exports = {\n' +
+    `  chromeShimScript: ${JSON.stringify(chromeShimScript)},\n` +
     `  baselineScript: ${JSON.stringify(baselineScript)},\n` +
     `  fingerprintScript: ${JSON.stringify(fingerprintScript)},\n` +
     `  webrtcBlockScript: ${JSON.stringify(webrtcBlockScript)}\n` +

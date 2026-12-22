@@ -542,13 +542,13 @@ export default function OmniPage({ activeTabId, theme = 'dark' }: Props) {
             <img src="./dhurta-logo.png" alt="" className="w-9 h-9 object-contain relative z-10" draggable={false} />
           </div>
           <div className="flex-1">
-            <h1 className="omni-title text-2xl font-mono font-bold tracking-[0.2em]">DHURTA :: OMNI</h1>
-            <p className="text-[11px] font-mono text-[#00fff2]/70 tracking-widest">PRIVACY CONTROL DECK // LOCAL-ONLY // ZERO TELEMETRY</p>
+            <h1 className="omni-title text-2xl font-sans font-bold tracking-[0.2em]">DHURTA :: OMNI</h1>
+            <p className="text-xs font-sans text-[#00fff2]/70 tracking-wide">PRIVACY CONTROL DECK // LOCAL-ONLY // ZERO TELEMETRY</p>
           </div>
         </div>
 
         {loading ? (
-          <p className="text-[11px] font-mono text-[#39ff14] mt-10 animate-pulse">&gt; scanning local privacy state_</p>
+          <p className="text-xs font-sans text-[#39ff14] mt-10 animate-pulse">&gt; scanning local privacy state_</p>
         ) : (
           <>
             {/* ── Row 1: Globe + World Map, side by side ── */}
@@ -556,13 +556,13 @@ export default function OmniPage({ activeTabId, theme = 'dark' }: Props) {
               <div className="omni-panel omni-cyan flex flex-col items-center justify-center py-4">
                 <p className="omni-panel-label text-[#00fff2]">◉ Egress Node — Live 3D View</p>
                 <OmniGlobe lat={ipInfo?.lat} lon={ipInfo?.lon} label={ipInfo?.countryCode} size={260} />
-                <p className="text-[10px] font-mono text-muted/60 mt-1">drag / scroll to rotate — shows what sites currently see</p>
+                <p className="text-xs font-sans text-muted/60 mt-1">drag / scroll to rotate — shows what sites currently see</p>
               </div>
 
               <div className="omni-panel omni-magenta p-4 flex flex-col">
                 <div className="flex items-center justify-between mb-2">
                   <p className="omni-panel-label text-[#ff2bd6]">🗺 Origin Location — World Map</p>
-                  <span className="text-[10px] font-mono text-muted">
+                  <span className="text-xs font-sans text-muted">
                     {realIpStatus === 'done' && realIpInfo
                       ? `${realIpInfo.city ?? '—'}, ${realIpInfo.country ?? '—'}`
                       : realIpStatus === 'loading' ? 'locating…' : '—'}
@@ -575,7 +575,7 @@ export default function OmniPage({ activeTabId, theme = 'dark' }: Props) {
                     width={480} height={260}
                   />
                 </div>
-                <p className="text-[10px] font-mono text-muted/60 mt-1">
+                <p className="text-xs font-sans text-muted/60 mt-1">
                   {isMasked
                     ? "Magenta pin is your real, unmasked location — where you're actually connecting from. Green pin is what sites currently see (your VPN/Tor exit)."
                     : "Pin marks your real, unmasked IP's location — where you're actually connecting from, regardless of VPN/Ghost Mode."}
@@ -586,32 +586,32 @@ export default function OmniPage({ activeTabId, theme = 'dark' }: Props) {
             {/* ── Row: IP / DNS Leak Check — full width ── */}
             <div className="omni-panel omni-orange mt-4 p-4">
               <div className="flex items-center justify-between mb-2">
-                <p className="omni-panel-label text-[#FF4500]">◈ IP / DNS Leak Check</p>
+                <p className="omni-panel-label text-saffron">◈ IP / DNS Leak Check</p>
                 <button
                   onClick={checkIp}
                   disabled={ipStatus === 'loading'}
-                  className="text-[10px] font-mono border border-[#FF4500]/40 text-[#FF4500] hover:bg-[#FF4500]/10 px-2 py-1 transition-colors disabled:opacity-40"
+                  className="text-xs font-sans border border-saffron/40 text-saffron hover:bg-saffron/10 px-2 py-1 transition-colors disabled:opacity-40"
                 >
                   {ipStatus === 'loading' ? 'checking…' : '↻ re-check'}
                 </button>
               </div>
 
               {ipStatus === 'loading' && (
-                <p className="text-[10px] font-mono text-muted animate-pulse">&gt; querying external lookup service_</p>
+                <p className="text-xs font-sans text-muted animate-pulse">&gt; querying external lookup service_</p>
               )}
               {ipStatus === 'error' && (
-                <p className="text-[10px] font-mono text-[#ff2bd6]">✕ {ipInfo?.error ?? 'Lookup failed (offline or blocked).'}</p>
+                <p className="text-xs font-sans text-[#ff2bd6]">✕ {ipInfo?.error ?? 'Lookup failed (offline or blocked).'}</p>
               )}
               {ipStatus === 'done' && ipInfo && (
                 <>
                   <div className={[
-                    'text-[10px] font-mono px-2 py-1 mb-3 inline-block border',
+                    'text-xs font-sans px-2 py-1 mb-3 inline-block border',
                     isMasked ? 'text-[#39ff14] border-[#39ff14]/50 bg-[#39ff14]/5' : 'text-[#ff2bd6] border-[#ff2bd6]/50 bg-[#ff2bd6]/5',
                   ].join(' ')}>
                     {isMasked ? '● MASKED — this is what a DNS/IP checker would see (not your real IP)' : '● EXPOSED — this is your REAL IP, visible to every site and checker you visit'}
                   </div>
                   {ghostMode && !isMasked && (
-                    <p className="text-[10px] font-mono text-muted mb-3 -mt-1">
+                    <p className="text-xs font-sans text-muted mb-3 -mt-1">
                       This reading is for the tab you're viewing Omni from, which is separate from any Ghost tab you opened —
                       opening Omni doesn't move you into the Ghost tab. Switch to your Ghost tab (👻) to browse anonymously.
                     </p>
@@ -639,37 +639,37 @@ export default function OmniPage({ activeTabId, theme = 'dark' }: Props) {
                 <button
                   onClick={() => { checkRealIp(); checkIp() }}
                   disabled={realIpStatus === 'loading' || ipStatus === 'loading'}
-                  className="text-[10px] font-mono border border-[#00fff2]/40 text-[#00fff2] hover:bg-[#00fff2]/10 px-2 py-1 transition-colors disabled:opacity-40"
+                  className="text-xs font-sans border border-[#00fff2]/40 text-[#00fff2] hover:bg-[#00fff2]/10 px-2 py-1 transition-colors disabled:opacity-40"
                 >
                   ↻ re-check both
                 </button>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="border border-white/10 p-3">
-                  <p className="text-[10px] font-mono text-muted uppercase tracking-widest mb-1.5">Your Real IP (forced direct)</p>
-                  {realIpStatus === 'loading' && <p className="text-[10px] font-mono text-muted animate-pulse">checking…</p>}
-                  {realIpStatus === 'error' && <p className="text-[10px] font-mono text-[#ff2bd6]">✕ {realIpInfo?.error ?? 'lookup failed'}</p>}
+                  <p className="text-xs font-sans text-muted uppercase tracking-wide mb-1.5">Your Real IP (forced direct)</p>
+                  {realIpStatus === 'loading' && <p className="text-xs font-sans text-muted animate-pulse">checking…</p>}
+                  {realIpStatus === 'error' && <p className="text-xs font-sans text-[#ff2bd6]">✕ {realIpInfo?.error ?? 'lookup failed'}</p>}
                   {realIpStatus === 'done' && realIpInfo && (
                     <>
-                      <p className="text-xs font-mono text-[#FF4500]">{realIpInfo.ip}</p>
-                      <p className="text-[10px] font-mono text-muted mt-0.5">{realIpInfo.country} ({realIpInfo.countryCode}) · {realIpInfo.org}</p>
+                      <p className="text-xs font-sans text-saffron">{realIpInfo.ip}</p>
+                      <p className="text-xs font-sans text-muted mt-0.5">{realIpInfo.country} ({realIpInfo.countryCode}) · {realIpInfo.org}</p>
                     </>
                   )}
                 </div>
                 <div className="border border-white/10 p-3">
-                  <p className="text-[10px] font-mono text-muted uppercase tracking-widest mb-1.5">What A Site Sees Right Now</p>
-                  {ipStatus === 'loading' && <p className="text-[10px] font-mono text-muted animate-pulse">checking…</p>}
-                  {ipStatus === 'error' && <p className="text-[10px] font-mono text-[#ff2bd6]">✕ {ipInfo?.error ?? 'lookup failed'}</p>}
+                  <p className="text-xs font-sans text-muted uppercase tracking-wide mb-1.5">What A Site Sees Right Now</p>
+                  {ipStatus === 'loading' && <p className="text-xs font-sans text-muted animate-pulse">checking…</p>}
+                  {ipStatus === 'error' && <p className="text-xs font-sans text-[#ff2bd6]">✕ {ipInfo?.error ?? 'lookup failed'}</p>}
                   {ipStatus === 'done' && ipInfo && (
                     <>
-                      <p className="text-xs font-mono" style={{ color: isMasked ? '#39ff14' : '#ff2bd6' }}>{ipInfo.ip}</p>
-                      <p className="text-[10px] font-mono text-muted mt-0.5">{ipInfo.country} ({ipInfo.countryCode}) · {ipInfo.org}</p>
+                      <p className="text-xs font-sans" style={{ color: isMasked ? '#39ff14' : '#ff2bd6' }}>{ipInfo.ip}</p>
+                      <p className="text-xs font-sans text-muted mt-0.5">{ipInfo.country} ({ipInfo.countryCode}) · {ipInfo.org}</p>
                     </>
                   )}
                 </div>
               </div>
               {realIpStatus === 'done' && ipStatus === 'done' && realIpInfo && ipInfo && (
-                <p className={['text-[10px] font-mono mt-2', realIpInfo.ip !== ipInfo.ip ? 'text-[#39ff14]' : 'text-[#ff2bd6]'].join(' ')}>
+                <p className={['text-xs font-sans mt-2', realIpInfo.ip !== ipInfo.ip ? 'text-[#39ff14]' : 'text-[#ff2bd6]'].join(' ')}>
                   {realIpInfo.ip !== ipInfo.ip
                     ? '✓ These differ — your protection is genuinely masking your IP.'
                     : '✕ These match — nothing is masking your IP right now. Enable VPN or Ghost Mode below.'}
@@ -730,13 +730,13 @@ export default function OmniPage({ activeTabId, theme = 'dark' }: Props) {
               <div className="flex items-center justify-between">
                 <p className="omni-panel-label text-[#00fff2]">🧅 Tor / Onion Routing Configuration</p>
                 <span className={[
-                  'text-[10px] font-mono px-2 py-1 border',
+                  'text-xs font-sans px-2 py-1 border',
                   torReady ? 'text-[#39ff14] border-[#39ff14]/50 bg-[#39ff14]/5' : 'text-[#ff2bd6] border-[#ff2bd6]/50 bg-[#ff2bd6]/5',
                 ].join(' ')}>
                   {torReady === null ? '· CHECKING…' : torReady ? '● TOR CONFIGURED & READY' : '○ TOR NOT RUNNING'}
                 </span>
               </div>
-              <p className="text-[10px] font-mono text-muted mt-2 leading-relaxed">
+              <p className="text-xs font-sans text-muted mt-2 leading-relaxed">
                 {torReady
                   ? 'The bundled Tor binary is bootstrapped and listening — Ghost Mode traffic exits through the onion network right now, not your ISP.'
                   : 'Tor is not currently bootstrapped. It starts automatically the moment you enable Ghost Mode above (or the 👻 sidebar icon) — this is expected while Ghost Mode is off.'}
@@ -752,7 +752,7 @@ export default function OmniPage({ activeTabId, theme = 'dark' }: Props) {
                     value={vpnCountry}
                     onChange={e => setVpnCountry(e.target.value)}
                     disabled={settings.ipRotation}
-                    className="flex-1 bg-black/40 border border-white/10 text-[10px] text-text font-mono px-2 py-1.5 outline-none focus:border-[#39ff14] disabled:opacity-50"
+                    className="flex-1 bg-black/40 border border-white/10 text-xs text-text font-sans px-2 py-1.5 outline-none focus:border-[#39ff14] disabled:opacity-50"
                   >
                     <option value="all">Auto (fastest)</option>
                     <option value="US">United States</option>
@@ -768,20 +768,20 @@ export default function OmniPage({ activeTabId, theme = 'dark' }: Props) {
                 <div className="flex gap-1.5">
                   {settings.ipRotation ? (
                     <>
-                      <button onClick={vpnRotateFull} disabled={vpnBusy} className="flex-1 text-[10px] font-mono border border-[#39ff14]/40 text-[#39ff14] hover:bg-[#39ff14]/10 py-1.5 transition-colors disabled:opacity-40">
+                      <button onClick={vpnRotateFull} disabled={vpnBusy} className="flex-1 text-xs font-sans border border-[#39ff14]/40 text-[#39ff14] hover:bg-[#39ff14]/10 py-1.5 transition-colors disabled:opacity-40">
                         {vpnBusy ? '…' : '↻ Switch Server'}
                       </button>
-                      <button onClick={vpnDisconnectFull} disabled={vpnBusy} className="flex-1 text-[10px] font-mono border border-white/15 text-muted hover:text-text py-1.5 transition-colors disabled:opacity-40">
+                      <button onClick={vpnDisconnectFull} disabled={vpnBusy} className="flex-1 text-xs font-sans border border-white/15 text-muted hover:text-text py-1.5 transition-colors disabled:opacity-40">
                         Disconnect
                       </button>
                     </>
                   ) : (
-                    <button onClick={vpnConnectFull} disabled={vpnBusy} className="w-full text-[10px] font-mono border border-[#39ff14] text-[#39ff14] hover:bg-[#39ff14]/10 py-1.5 transition-colors disabled:opacity-40">
+                    <button onClick={vpnConnectFull} disabled={vpnBusy} className="w-full text-xs font-sans border border-[#39ff14] text-[#39ff14] hover:bg-[#39ff14]/10 py-1.5 transition-colors disabled:opacity-40">
                       {vpnBusy ? 'Connecting…' : 'Connect VPN'}
                     </button>
                   )}
                 </div>
-                {vpnMsg && <p className="text-[10px] font-mono text-muted mt-1.5 truncate">{vpnMsg}</p>}
+                {vpnMsg && <p className="text-xs font-sans text-muted mt-1.5 truncate">{vpnMsg}</p>}
               </div>
 
               <div className="omni-panel omni-magenta p-4">
@@ -791,7 +791,7 @@ export default function OmniPage({ activeTabId, theme = 'dark' }: Props) {
                     value={exitCountry}
                     onChange={e => setExitCountry(e.target.value)}
                     disabled={torBusy}
-                    className="flex-1 bg-black/40 border border-white/10 text-[10px] text-text font-mono px-2 py-1.5 outline-none focus:border-[#ff2bd6] disabled:opacity-50"
+                    className="flex-1 bg-black/40 border border-white/10 text-xs text-text font-sans px-2 py-1.5 outline-none focus:border-[#ff2bd6] disabled:opacity-50"
                   >
                     <option value="any">Any exit country</option>
                     <option value="US">United States</option>
@@ -803,12 +803,12 @@ export default function OmniPage({ activeTabId, theme = 'dark' }: Props) {
                     <option value="SE">Sweden</option>
                     <option value="JP">Japan</option>
                   </select>
-                  <button onClick={applyExitNode} disabled={torBusy} className="text-[10px] font-mono border border-[#ff2bd6]/50 text-[#ff2bd6] hover:bg-[#ff2bd6]/10 px-2.5 py-1.5 transition-colors disabled:opacity-40">
+                  <button onClick={applyExitNode} disabled={torBusy} className="text-xs font-sans border border-[#ff2bd6]/50 text-[#ff2bd6] hover:bg-[#ff2bd6]/10 px-2.5 py-1.5 transition-colors disabled:opacity-40">
                     Apply
                   </button>
                 </div>
                 <button onClick={toggleGhost} disabled={busy === 'ghost'} className={[
-                  'w-full text-[10px] font-mono border py-1.5 transition-colors disabled:opacity-40',
+                  'w-full text-xs font-sans border py-1.5 transition-colors disabled:opacity-40',
                   ghostMode ? 'border-[#ff2bd6] text-[#ff2bd6] bg-[#ff2bd6]/10' : 'border-white/15 text-muted hover:text-text',
                 ].join(' ')}>
                   {busy === 'ghost' ? '…' : ghostMode ? '● Ghost Mode ON — click to disable' : 'Enable Ghost Mode (Tor)'}
@@ -816,38 +816,38 @@ export default function OmniPage({ activeTabId, theme = 'dark' }: Props) {
                 {ghostMode && torReady && (
                   <div className="mt-2 border-t border-white/10 pt-2">
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-[10px] font-mono text-[#ff2bd6]/70 tracking-widest">CIRCUIT #{circuitCount} · AUTO-ROTATES EVERY 5 MIN</span>
+                      <span className="text-xs font-sans text-[#ff2bd6]/70 tracking-wide">CIRCUIT #{circuitCount} · AUTO-ROTATES EVERY 5 MIN</span>
                       {lastRotation && (
-                        <span className="text-[10px] font-mono text-muted">last: {lastRotation.toLocaleTimeString()}</span>
+                        <span className="text-xs font-sans text-muted">last: {lastRotation.toLocaleTimeString()}</span>
                       )}
                     </div>
                     <button
                       onClick={requestNewnym}
                       disabled={newnymBusy}
-                      className="w-full text-[10px] font-mono border border-[#ff2bd6]/40 text-[#ff2bd6] hover:bg-[#ff2bd6]/10 py-1.5 transition-colors disabled:opacity-40"
+                      className="w-full text-xs font-sans border border-[#ff2bd6]/40 text-[#ff2bd6] hover:bg-[#ff2bd6]/10 py-1.5 transition-colors disabled:opacity-40"
                     >
                       {newnymBusy ? '↻ requesting…' : '↻ New Circuit (NEWNYM)'}
                     </button>
                   </div>
                 )}
-                {torMsg && <p className="text-[10px] font-mono text-muted mt-1.5 truncate">{torMsg}</p>}
+                {torMsg && <p className="text-xs font-sans text-muted mt-1.5 truncate">{torMsg}</p>}
               </div>
             </div>
 
             {/* ── Row: Fingerprint surface scanner ── */}
             <div className="omni-panel omni-orange mt-4 p-4">
               <div className="flex items-center justify-between mb-2">
-                <p className="omni-panel-label text-[#FF4500]">◎ Fingerprint Surface Scanner — Active Tab</p>
+                <p className="omni-panel-label text-saffron">◎ Fingerprint Surface Scanner — Active Tab</p>
                 <button
                   onClick={scanFingerprint}
                   disabled={fpStatus === 'loading'}
-                  className="text-[10px] font-mono border border-[#FF4500]/40 text-[#FF4500] hover:bg-[#FF4500]/10 px-2 py-1 transition-colors disabled:opacity-40"
+                  className="text-xs font-sans border border-saffron/40 text-saffron hover:bg-saffron/10 px-2 py-1 transition-colors disabled:opacity-40"
                 >
                   {fpStatus === 'loading' ? 'scanning…' : '↻ rescan'}
                 </button>
               </div>
               {fpStatus === 'error' && (
-                <p className="text-[10px] font-mono text-muted">{fp?.error ?? 'Could not scan — open a website in the active tab.'}</p>
+                <p className="text-xs font-sans text-muted">{fp?.error ?? 'Could not scan — open a website in the active tab.'}</p>
               )}
               {fpStatus === 'done' && fp && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -884,11 +884,11 @@ export default function OmniPage({ activeTabId, theme = 'dark' }: Props) {
                 </div>
                 <div className="flex-1">
                   <p className="omni-panel-label text-[#39ff14]">◆ Privacy Posture</p>
-                  <p className="text-[10px] font-mono text-muted mt-1 leading-relaxed">
+                  <p className="text-xs font-sans text-muted mt-1 leading-relaxed">
                     {activeCount}/{layers.length} layers active.{' '}
                     {score === 100 ? 'Maximally hardened.' : `${layers.length - activeCount} suggested below.`}
                   </p>
-                  <div className="flex flex-wrap gap-x-3 gap-y-0.5 mt-2 text-[10px] font-mono">
+                  <div className="flex flex-wrap gap-x-3 gap-y-0.5 mt-2 text-xs font-sans">
                     <span className="text-muted">History:<span className="text-text/80"> {data?.history.count ?? 0}</span></span>
                     <span className="text-muted">Bookmarks:<span className="text-text/80"> {data?.bookmarks.count ?? 0}</span></span>
                     <span className="text-muted">Extensions:<span className="text-text/80"> {data?.extensions.count ?? 0}</span></span>
@@ -900,15 +900,15 @@ export default function OmniPage({ activeTabId, theme = 'dark' }: Props) {
 
               <div className="omni-panel omni-orange p-4">
                 <div className="flex items-center justify-between mb-2">
-                  <p className="omni-panel-label text-[#FF4500]">▣ Live Request Feed — Active Tab</p>
-                  <span className="text-[10px] font-mono text-muted">{requests.length} captured</span>
+                  <p className="omni-panel-label text-saffron">▣ Live Request Feed — Active Tab</p>
+                  <span className="text-xs font-sans text-muted">{requests.length} captured</span>
                 </div>
                 <div className="omni-scroll max-h-56 overflow-y-auto space-y-1 pr-1">
                   {requests.length === 0 && (
-                    <p className="text-[10px] font-mono text-muted/50">No requests captured yet — navigate in the active tab.</p>
+                    <p className="text-xs font-sans text-muted/50">No requests captured yet — navigate in the active tab.</p>
                   )}
                   {[...requests].reverse().slice(0, 60).map(r => (
-                    <div key={r.id} className="flex items-center gap-2 text-[10px] font-mono border-b border-white/5 pb-1">
+                    <div key={r.id} className="flex items-center gap-2 text-xs font-sans border-b border-white/5 pb-1">
                       <span className={[
                         'shrink-0 px-1 border w-11 text-center',
                         r.method === 'POST' ? 'text-[#ff2bd6] border-[#ff2bd6]/40'
@@ -927,13 +927,13 @@ export default function OmniPage({ activeTabId, theme = 'dark' }: Props) {
             <div className="omni-panel omni-cyan mt-4 p-4">
               <div className="flex items-center justify-between mb-2">
                 <p className="omni-panel-label text-[#00fff2]">📤 Other Data Leaving This Browser</p>
-                <span className="text-[10px] font-mono text-muted">{dataLeaving.uniqueHosts.length} destination(s)</span>
+                <span className="text-xs font-sans text-muted">{dataLeaving.uniqueHosts.length} destination(s)</span>
               </div>
               {dataLeaving.uniqueHosts.length === 0 ? (
-                <p className="text-[10px] font-mono text-muted/50">No outbound destinations captured yet.</p>
+                <p className="text-xs font-sans text-muted/50">No outbound destinations captured yet.</p>
               ) : (
                 <>
-                  <p className="text-[10px] font-mono text-muted mb-2 leading-relaxed">
+                  <p className="text-xs font-sans text-muted mb-2 leading-relaxed">
                     Every request below carries, at minimum, your IP address, User-Agent, and — for same-domain
                     requests — any cookies set by that site. The primary domain (most-contacted) is where you're
                     browsing; every other domain is a <span className="text-[#ff2bd6]">third party</span> that also
@@ -941,7 +941,7 @@ export default function OmniPage({ activeTabId, theme = 'dark' }: Props) {
                   </p>
                   <div className="omni-scroll max-h-32 overflow-y-auto space-y-1 pr-1">
                     {dataLeaving.uniqueHosts.map(({ host, count, isPrimary }) => (
-                      <div key={host} className="flex items-center gap-2 text-[10px] font-mono border-b border-white/5 pb-1">
+                      <div key={host} className="flex items-center gap-2 text-xs font-sans border-b border-white/5 pb-1">
                         <span className={[
                           'shrink-0 px-1 border w-16 text-center',
                           isPrimary ? 'text-[#39ff14] border-[#39ff14]/40' : 'text-[#ff2bd6] border-[#ff2bd6]/40',
@@ -952,7 +952,7 @@ export default function OmniPage({ activeTabId, theme = 'dark' }: Props) {
                     ))}
                   </div>
                   {dataLeaving.thirdPartyCount > 0 && (
-                    <p className="text-[10px] font-mono text-[#ff2bd6] mt-2">
+                    <p className="text-xs font-sans text-[#ff2bd6] mt-2">
                       ⚠ {dataLeaving.thirdPartyCount} of {dataLeaving.uniqueHosts.length} destinations are third parties — the ad blocker already strips known trackers, but not every third-party request is a tracker.
                     </p>
                   )}
@@ -963,13 +963,13 @@ export default function OmniPage({ activeTabId, theme = 'dark' }: Props) {
             {/* Suggestions */}
             {suggestions.length > 0 && (
               <div className="omni-panel omni-orange mt-4 p-4">
-                <p className="omni-panel-label text-[#FF4500] mb-2">⚠ Suggested Next Steps</p>
+                <p className="omni-panel-label text-saffron mb-2">⚠ Suggested Next Steps</p>
                 <div className="flex flex-wrap gap-2">
                   {suggestions.map(s => (
                     <button
                       key={s.id}
                       onClick={() => setExpanded(s.id)}
-                      className="text-[10px] font-mono border border-[#FF4500]/40 text-[#FF4500]/90 hover:bg-[#FF4500]/10 hover:border-[#FF4500] px-2.5 py-1.5 transition-colors"
+                      className="text-xs font-sans border border-saffron/40 text-saffron/90 hover:bg-saffron/10 hover:border-saffron px-2.5 py-1.5 transition-colors"
                     >
                       {s.icon} {s.title}
                     </button>
@@ -989,15 +989,15 @@ export default function OmniPage({ activeTabId, theme = 'dark' }: Props) {
                       <span className="text-lg leading-none mt-0.5">{layer.icon}</span>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <p className="text-xs font-mono text-text">{layer.title}</p>
+                          <p className="text-xs font-sans text-text">{layer.title}</p>
                           <span className={[
-                            'text-[10px] font-mono px-1.5 py-px border shrink-0',
+                            'text-xs font-sans px-1.5 py-px border shrink-0',
                             layer.active ? 'border-[#39ff14]/50 text-[#39ff14]' : 'text-muted border-border',
                           ].join(' ')}>
                             {layer.active ? '● ACTIVE' : '○ INACTIVE'}
                           </span>
                         </div>
-                        <p className="text-[10px] font-mono text-muted mt-1 leading-relaxed">{layer.desc}</p>
+                        <p className="text-xs font-sans text-muted mt-1 leading-relaxed">{layer.desc}</p>
 
                         <div className="flex items-center gap-2 mt-2">
                           {layer.onEnable && (
@@ -1005,14 +1005,14 @@ export default function OmniPage({ activeTabId, theme = 'dark' }: Props) {
                               onClick={layer.onEnable}
                               disabled={busy === layer.id}
                               style={{ borderColor: `${c}80`, color: c }}
-                              className="text-[10px] font-mono border px-2 py-1 transition-colors disabled:opacity-40 hover:bg-white/5"
+                              className="text-xs font-sans border px-2 py-1 transition-colors disabled:opacity-40 hover:bg-white/5"
                             >
                               {busy === layer.id ? '…' : layer.enableLabel}
                             </button>
                           )}
                           <button
                             onClick={() => setExpanded(expanded === layer.id ? null : layer.id)}
-                            className="text-[10px] font-mono text-muted hover:text-text px-2 py-1 transition-colors"
+                            className="text-xs font-sans text-muted hover:text-text px-2 py-1 transition-colors"
                           >
                             {expanded === layer.id ? '▲ Hide steps' : '▼ How to set up'}
                           </button>
@@ -1021,7 +1021,7 @@ export default function OmniPage({ activeTabId, theme = 'dark' }: Props) {
                         {expanded === layer.id && (
                           <div className="mt-2 pl-3 space-y-1" style={{ borderLeft: `2px solid ${c}55` }}>
                             {layer.steps.map((step, si) => (
-                              <p key={si} className="text-[10px] font-mono text-text-dim leading-relaxed">
+                              <p key={si} className="text-xs font-sans text-text-dim leading-relaxed">
                                 <span style={{ color: `${c}bb` }}>{si + 1}.</span> {step}
                               </p>
                             ))}
@@ -1044,12 +1044,12 @@ export default function OmniPage({ activeTabId, theme = 'dark' }: Props) {
                   'Device hardware identifiers',
                   'Any analytics or telemetry',
                 ].map(line => (
-                  <p key={line} className="text-[10px] font-mono text-muted">✓ {line}</p>
+                  <p key={line} className="text-xs font-sans text-muted">✓ {line}</p>
                 ))}
               </div>
             </div>
 
-            <p className="text-center text-[10px] font-mono text-muted/40 mt-8 mb-4 tracking-widest">
+            <p className="text-center text-xs font-sans text-muted/40 mt-8 mb-4 tracking-wide">
               DHURTA-OMNI :: RUNS 100% LOCALLY :: NO SERVER :: NO ACCOUNT
             </p>
           </>
@@ -1062,8 +1062,8 @@ export default function OmniPage({ activeTabId, theme = 'dark' }: Props) {
 function OmniStat({ label, value, accent }: { label: string; value: string; accent: string }) {
   return (
     <div className="flex items-baseline justify-between gap-2 border-b border-white/5 pb-1">
-      <span className="text-[10px] font-mono text-muted shrink-0">{label}</span>
-      <span className="text-[10px] font-mono text-right truncate" style={{ color: accent }}>{value}</span>
+      <span className="text-xs font-sans text-muted shrink-0">{label}</span>
+      <span className="text-xs font-sans text-right truncate" style={{ color: accent }}>{value}</span>
     </div>
   )
 }
@@ -1075,11 +1075,11 @@ function FpRow({ label, value, ok, why }: { label: string; value: string; ok: bo
   return (
     <div className="border border-white/5 p-2">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[10px] font-mono text-muted">{label}</span>
-        <span className="text-[10px] font-mono px-1 border" style={{ color, borderColor: `${color}55` }}>{badge}</span>
+        <span className="text-xs font-sans text-muted">{label}</span>
+        <span className="text-xs font-sans px-1 border" style={{ color, borderColor: `${color}55` }}>{badge}</span>
       </div>
-      <p className="text-[10px] font-mono text-text/90 truncate mt-0.5" title={value}>{value}</p>
-      <p className="text-[10px] font-mono text-muted/60 mt-0.5 leading-relaxed">{why}</p>
+      <p className="text-xs font-sans text-text/90 truncate mt-0.5" title={value}>{value}</p>
+      <p className="text-xs font-sans text-muted/60 mt-0.5 leading-relaxed">{why}</p>
     </div>
   )
 }
@@ -1112,15 +1112,15 @@ function ModeCard({
           />
         </span>
         <div className="min-w-0">
-          <p className="text-xs font-mono text-text truncate">{title}</p>
-          <p className="text-[10px] font-mono text-muted truncate">{subtitle}</p>
+          <p className="text-xs font-sans text-text truncate">{title}</p>
+          <p className="text-xs font-sans text-muted truncate">{subtitle}</p>
         </div>
       </div>
-      <p className="text-[10px] font-mono text-muted mt-2 leading-relaxed flex-1">{desc}</p>
+      <p className="text-xs font-sans text-muted mt-2 leading-relaxed flex-1">{desc}</p>
       <button
         onClick={onClick}
         disabled={busy || active}
-        className="mt-2 w-full text-[10px] font-mono border py-1.5 transition-colors disabled:opacity-60"
+        className="mt-2 w-full text-xs font-sans border py-1.5 transition-colors disabled:opacity-60"
         style={active
           ? { borderColor: `${accent}80`, color: accent, background: `${accent}1a` }
           : { borderColor: `${accent}50`, color: accent }}
@@ -1129,7 +1129,7 @@ function ModeCard({
       </button>
       <div className="mt-2 pl-2 space-y-0.5" style={{ borderLeft: `2px solid ${accent}55` }}>
         {steps.map((step, i) => (
-          <p key={i} className="text-[10px] font-mono text-text-dim">{i + 1}. {step}</p>
+          <p key={i} className="text-xs font-sans text-text-dim">{i + 1}. {step}</p>
         ))}
       </div>
     </div>

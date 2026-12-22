@@ -35,7 +35,7 @@ export default function NotificationPermissionBanner({ activeTabId }: Props) {
   }
 
   return (
-    <div className="flex items-center gap-3 px-3 py-1.5 bg-[#1a1000] border-b border-[#f8a000]/30 text-[11px] shrink-0">
+    <div className="flex items-center gap-3 px-3 py-1.5 bg-[#1a1000] border-b border-[#f8a000]/30 text-xs shrink-0">
       {/* Bell icon */}
       <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="#f8a000" strokeWidth="1.3" className="shrink-0">
         <path d="M6.5 1.5a4 4 0 0 1 4 4v2.5l1 1.5H1.5l1-1.5V5.5a4 4 0 0 1 4-4z" />

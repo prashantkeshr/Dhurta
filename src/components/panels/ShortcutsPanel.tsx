@@ -78,7 +78,7 @@ const GROUPS: ShortcutGroup[] = [
 
 function Key({ label }: { label: string }) {
   return (
-    <kbd className="inline-flex items-center justify-center min-w-[1.5rem] h-5 px-1.5 border border-border bg-obsidian text-[10px] font-mono text-muted rounded-none">
+    <kbd className="inline-flex items-center justify-center min-w-[1.5rem] h-5 px-1.5 border border-border bg-obsidian text-xs font-sans text-muted rounded-none">
       {label}
     </kbd>
   )
@@ -90,24 +90,24 @@ export default function ShortcutsPanel() {
 
       {/* Header */}
       <div className="p-3 border-b border-border shrink-0">
-        <h2 className="text-xs font-mono text-saffron uppercase tracking-widest">Keyboard Shortcuts</h2>
-        <p className="text-[10px] text-muted font-mono mt-0.5">Press ? to toggle this panel</p>
+        <h2 className="text-xs font-sans text-saffron uppercase tracking-wide">Keyboard Shortcuts</h2>
+        <p className="text-xs text-muted font-sans mt-0.5">Press ? to toggle this panel</p>
       </div>
 
       {/* List */}
       <div className="flex-1 overflow-y-auto">
         {GROUPS.map(group => (
           <section key={group.title} className="border-b border-border">
-            <p className="text-[10px] font-mono text-muted uppercase tracking-widest px-3 pt-2.5 pb-1 bg-obsidian/40">
+            <p className="text-xs font-sans text-muted uppercase tracking-wide px-3 pt-2.5 pb-1 bg-obsidian/40">
               {group.title}
             </p>
             {group.items.map(item => (
               <div key={item.label} className="flex items-center justify-between px-3 py-1.5 hover:bg-obsidian/50 gap-3">
-                <span className="text-[10px] font-mono text-text/80 leading-tight min-w-0">{item.label}</span>
+                <span className="text-xs font-sans text-text/80 leading-tight min-w-0">{item.label}</span>
                 <div className="flex items-center gap-0.5 shrink-0">
                   {item.keys.map((k, i) => (
                     <React.Fragment key={i}>
-                      {i > 0 && <span className="text-[10px] text-muted/50 font-mono mx-0.5">+</span>}
+                      {i > 0 && <span className="text-xs text-muted/50 font-sans mx-0.5">+</span>}
                       <Key label={k} />
                     </React.Fragment>
                   ))}
@@ -120,7 +120,7 @@ export default function ShortcutsPanel() {
 
       {/* Footer */}
       <div className="px-3 py-2 border-t border-border shrink-0">
-        <p className="text-[10px] font-mono text-muted/60">
+        <p className="text-xs font-sans text-muted/60">
           Shortcuts apply when focus is in the browser chrome, not inside a web page.
         </p>
       </div>

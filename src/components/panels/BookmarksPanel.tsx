@@ -90,18 +90,18 @@ export default function BookmarksPanel({ onNavigate, currentUrl, currentTitle }:
     <div className="panel-overlay flex flex-col h-full bg-surface border-r border-border w-72">
       {/* Header */}
       <div className="p-3 border-b border-border shrink-0">
-        <h2 className="text-xs font-mono text-saffron uppercase tracking-widest mb-2">Bookmarks</h2>
+        <h2 className="text-xs font-sans text-saffron uppercase tracking-wide mb-2">Bookmarks</h2>
         <div className="flex gap-1.5">
           <button
             onClick={addCurrent}
-            className="flex-1 text-xs border border-saffron text-saffron px-2 py-1 hover:bg-saffron hover:text-obsidian transition-colors font-mono"
+            className="flex-1 text-xs border border-saffron text-saffron px-2 py-1 hover:bg-saffron hover:text-obsidian transition-colors font-sans"
           >
             + Bookmark Page
           </button>
           <button
             onClick={createFolder}
             title="New folder"
-            className="text-xs border border-border text-muted px-2 py-1 hover:border-saffron hover:text-saffron transition-colors font-mono"
+            className="text-xs border border-border text-muted px-2 py-1 hover:border-saffron hover:text-saffron transition-colors font-sans"
           >
             <svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round">
               <path d="M1 2.5h3.5l1 1.5H10a.5.5 0 01.5.5v5a.5.5 0 01-.5.5H1a.5.5 0 01-.5-.5V3a.5.5 0 01.5-.5z" />
@@ -129,7 +129,7 @@ export default function BookmarksPanel({ onNavigate, currentUrl, currentTitle }:
             {editingFolder === f.id ? (
               <input
                 ref={editRef}
-                className="h-5 px-1.5 text-[10px] font-mono bg-surface border border-saffron text-text w-24 outline-none"
+                className="h-5 px-1.5 text-xs font-sans bg-surface border border-saffron text-text w-24 outline-none"
                 value={editName}
                 onChange={(e) => setEditName(e.target.value)}
                 onBlur={() => commitRename(f.id)}
@@ -143,7 +143,7 @@ export default function BookmarksPanel({ onNavigate, currentUrl, currentTitle }:
                 onDoubleClick={() => { setEditingFolder(f.id); setEditName(f.name) }}
                 onClick={() => setSelectedFolder(f.id)}
                 className={[
-                  'h-5 px-1.5 text-[10px] font-mono rounded-sm transition-colors max-w-[90px] truncate',
+                  'h-5 px-1.5 text-xs font-sans rounded-sm transition-colors max-w-[90px] truncate',
                   selectedFolder === f.id
                     ? 'bg-saffron text-obsidian'
                     : 'bg-surface text-text-dim hover:bg-surface-2 hover:text-text',
@@ -172,7 +172,7 @@ export default function BookmarksPanel({ onNavigate, currentUrl, currentTitle }:
             <svg width="36" height="36" viewBox="0 0 36 36" fill="none" className="opacity-20">
               <path d="M8 4h20a2 2 0 012 2v26l-12-7-12 7V6a2 2 0 012-2z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
             </svg>
-            <p className="text-muted text-[11px] text-center font-mono leading-relaxed">
+            <p className="text-muted text-xs text-center font-sans leading-relaxed">
               {selectedFolder === ALL_ID
                 ? 'Bookmark a page with the + button above'
                 : 'No bookmarks in this folder yet'}
@@ -191,7 +191,7 @@ export default function BookmarksPanel({ onNavigate, currentUrl, currentTitle }:
               )}
               <div className="flex-1 min-w-0" onClick={() => onNavigate(b.url)}>
                 <p className="text-xs text-text truncate">{b.title || b.url}</p>
-                <p className="text-[10px] text-muted font-mono truncate">{formatUrl(b.url)}</p>
+                <p className="text-xs text-muted font-sans truncate">{formatUrl(b.url)}</p>
               </div>
 
               {/* Move-to-folder button */}
@@ -222,7 +222,7 @@ export default function BookmarksPanel({ onNavigate, currentUrl, currentTitle }:
                   onMouseLeave={() => setMovingBookmark(null)}
                 >
                   <button
-                    className="w-full text-left px-3 py-1 text-[11px] font-mono text-text-dim hover:bg-surface-2 hover:text-text"
+                    className="w-full text-left px-3 py-1 text-xs font-sans text-text-dim hover:bg-surface-2 hover:text-text"
                     onClick={() => moveToFolder(b.id, null)}
                   >
                     Unfiled
@@ -230,14 +230,14 @@ export default function BookmarksPanel({ onNavigate, currentUrl, currentTitle }:
                   {folders.map((f) => (
                     <button
                       key={f.id}
-                      className="w-full text-left px-3 py-1 text-[11px] font-mono text-text-dim hover:bg-surface-2 hover:text-text"
+                      className="w-full text-left px-3 py-1 text-xs font-sans text-text-dim hover:bg-surface-2 hover:text-text"
                       onClick={() => moveToFolder(b.id, f.id)}
                     >
                       {f.name}
                     </button>
                   ))}
                   {folders.length === 0 && (
-                    <p className="px-3 py-1 text-[10px] text-muted font-mono">No folders yet</p>
+                    <p className="px-3 py-1 text-xs text-muted font-sans">No folders yet</p>
                   )}
                 </div>
               )}
@@ -254,7 +254,7 @@ function FolderChip({ label, active, onClick }: { label: string; active: boolean
     <button
       onClick={onClick}
       className={[
-        'h-5 px-1.5 text-[10px] font-mono rounded-sm transition-colors shrink-0',
+        'h-5 px-1.5 text-xs font-sans rounded-sm transition-colors shrink-0',
         active ? 'bg-saffron text-obsidian' : 'bg-surface text-text-dim hover:bg-surface-2 hover:text-text',
       ].join(' ')}
     >

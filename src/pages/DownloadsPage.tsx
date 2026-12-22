@@ -114,9 +114,9 @@ export default function DownloadsPage() {
               <polyline points="3,8 7.5,13 12,8" />
               <line x1="1" y1="15.5" x2="14" y2="15.5" />
             </svg>
-            <h1 className="text-sm font-mono text-text tracking-widest uppercase">Downloads</h1>
+            <h1 className="text-sm font-sans text-text tracking-wide uppercase">Downloads</h1>
           </div>
-          <p className="text-[10px] text-muted font-mono mt-0.5 ml-[23px]">
+          <p className="text-xs text-muted font-sans mt-0.5 ml-[23px]">
             {active.length > 0 ? `${active.length} active · ` : ''}{downloads.length} total
           </p>
         </div>
@@ -129,16 +129,16 @@ export default function DownloadsPage() {
             </svg>
             <input value={query} onChange={e => setQuery(e.target.value)}
               placeholder="Search downloads…"
-              className="w-full bg-surface border border-border focus:border-saffron pl-7 pr-3 py-1.5 text-[11px] font-mono text-text outline-none transition-colors" />
+              className="w-full bg-surface border border-border focus:border-saffron pl-7 pr-3 py-1.5 text-xs font-sans text-text outline-none transition-colors" />
             {query && (
-              <button onClick={() => setQuery('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted hover:text-saffron text-[10px]">✕</button>
+              <button onClick={() => setQuery('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted hover:text-saffron text-xs">✕</button>
             )}
           </div>
         </div>
 
         <div className="flex items-center gap-2 ml-auto shrink-0">
           {active.some(d => d.state === 'progressing') && (
-            <span className="flex items-center gap-1.5 text-[10px] font-mono text-saffron">
+            <span className="flex items-center gap-1.5 text-xs font-sans text-saffron">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute h-2 w-2 rounded-full bg-saffron opacity-50" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-saffron" />
@@ -148,7 +148,7 @@ export default function DownloadsPage() {
           )}
           {completed.length > 0 && (
             <button onClick={clearDone}
-              className="text-[10px] font-mono border border-border text-muted hover:border-saffron hover:text-saffron px-2.5 py-1 transition-colors">
+              className="text-xs font-sans border border-border text-muted hover:border-saffron hover:text-saffron px-2.5 py-1 transition-colors">
               Clear completed
             </button>
           )}
@@ -164,8 +164,8 @@ export default function DownloadsPage() {
               <polyline points="9,22 22,35 35,22" />
               <line x1="2" y1="44" x2="42" y2="44" />
             </svg>
-            <p className="text-xs font-mono">No downloads yet</p>
-            <p className="text-[10px] font-mono text-center opacity-60 leading-relaxed">
+            <p className="text-xs font-sans">No downloads yet</p>
+            <p className="text-xs font-sans text-center opacity-60 leading-relaxed">
               Files you download appear here with live progress
             </p>
           </div>
@@ -216,10 +216,10 @@ export default function DownloadsPage() {
         <svg width="12" height="10" viewBox="0 0 12 10" fill="none" stroke="#555" strokeWidth="1.2" strokeLinecap="round">
           <path d="M1 8.5V3h3L5.5 4.5H11V8.5H1z" />
         </svg>
-        <span className="text-[10px] font-mono text-muted">Save location:</span>
-        <span className="text-[10px] font-mono text-text/70 flex-1 truncate" title={savePath}>{savePath || '…'}</span>
+        <span className="text-xs font-sans text-muted">Save location:</span>
+        <span className="text-xs font-sans text-text/70 flex-1 truncate" title={savePath}>{savePath || '…'}</span>
         <button onClick={changeSavePath}
-          className="shrink-0 text-[10px] font-mono border border-border text-muted hover:border-saffron hover:text-saffron px-2.5 py-1 transition-colors">
+          className="shrink-0 text-xs font-sans border border-border text-muted hover:border-saffron hover:text-saffron px-2.5 py-1 transition-colors">
           Change…
         </button>
       </div>
@@ -229,7 +229,7 @@ export default function DownloadsPage() {
 
 function SectionHeader({ label, count }: { label: string; count: number }) {
   return (
-    <p className="text-[10px] font-mono text-muted/60 uppercase tracking-widest mb-2 pb-1 border-b border-border/30">
+    <p className="text-xs font-sans text-muted/60 uppercase tracking-wide mb-2 pb-1 border-b border-border/30">
       {label} · {count}
     </p>
   )
@@ -281,11 +281,11 @@ function DownloadRow({ d, onRemove, onDeleteFile, onPause, onResume, onCancel }:
       {/* Info */}
       <div className="flex-1 min-w-0">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-[12px] font-mono text-text truncate" title={d.filename}>
+          <p className="text-[12px] font-sans text-text truncate" title={d.filename}>
             {d.filename || 'Unnamed file'}
           </p>
           <span className={[
-            'shrink-0 text-[10px] font-mono font-bold',
+            'shrink-0 text-xs font-sans font-bold',
             isActive ? 'text-saffron' : isPaused ? 'text-muted' : isDone ? 'text-green-400' : 'text-red-400/70',
           ].join(' ')}>
             {isActive && pct !== null && `${pct}%`}
@@ -299,25 +299,25 @@ function DownloadRow({ d, onRemove, onDeleteFile, onPause, onResume, onCancel }:
         {/* Size / path line */}
         <div className="flex items-center gap-2 mt-0.5">
           {isRunning && (
-            <span className="text-[10px] font-mono text-muted">
+            <span className="text-xs font-sans text-muted">
               {fmtBytes(d.receivedBytes)}{d.totalBytes > 0 ? ` / ${fmtBytes(d.totalBytes)}` : ''}
             </span>
           )}
           {isActive && d.speed && d.speed > 0 && (
-            <span className="text-[10px] font-mono text-saffron/80">{fmtBytes(d.speed)}/s</span>
+            <span className="text-xs font-sans text-saffron/80">{fmtBytes(d.speed)}/s</span>
           )}
           {isActive && d.speed && d.speed > 0 && d.totalBytes > 0 && (() => {
             const secs = Math.ceil((d.totalBytes - d.receivedBytes) / d.speed)
             const eta = secs < 60 ? `${secs}s` : secs < 3600 ? `${Math.ceil(secs/60)}m` : `${Math.ceil(secs/3600)}h`
-            return <span className="text-[10px] font-mono text-muted/60">{eta} left</span>
+            return <span className="text-xs font-sans text-muted/60">{eta} left</span>
           })()}
           {isDone && d.savePath && (
-            <span className="text-[10px] font-mono text-muted/60 truncate flex-1" title={d.savePath}>
+            <span className="text-xs font-sans text-muted/60 truncate flex-1" title={d.savePath}>
               {d.savePath}
             </span>
           )}
           {(isDone || isFailed) && (
-            <span className="text-[10px] font-mono text-muted/40 shrink-0">{fmtDate(d.startTime)}</span>
+            <span className="text-xs font-sans text-muted/40 shrink-0">{fmtDate(d.startTime)}</span>
           )}
         </div>
 
