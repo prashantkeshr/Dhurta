@@ -27,6 +27,7 @@ import CaptchaBanner from './components/CaptchaBanner'
 import SecurityBreachBanner from './components/SecurityBreachBanner'
 import OnboardingModal from './components/OnboardingModal'
 import TabSearchOverlay from './components/TabSearchOverlay'
+import CommandPalette, { type PaletteCommand } from './components/CommandPalette'
 import UpdateBanner from './components/UpdateBanner'
 import GhostBootstrapBanner from './components/GhostBootstrapBanner'
 import ConnectionTroubleBanner from './components/ConnectionTroubleBanner'
@@ -121,6 +122,7 @@ export default function App() {
   const [downloads, setDownloads] = useState<Download[]>([])
   const [warmthLevel, setWarmthLevel] = useState(0)
   const [tabSearchOpen, setTabSearchOpen] = useState(false)
+  const [paletteOpen, setPaletteOpen] = useState(false)
   const [bookmarks, setBookmarks] = useState<Bookmark[]>([])
   const [showBookmarksBar, setShowBookmarksBar] = useState(() => {
     try { return localStorage.getItem('dhurta_bookmarks_bar') === 'true' } catch { return false }
@@ -371,6 +373,64 @@ export default function App() {
     else window.dhurta.reload(activeTabId)
   }, [activeTab, activeTabId])
 
+  // ── Command palette ──────────────────────────────────────────────────────────
+  const overlayOpen = paletteOpen || tabSearchOpen
+  useEffect(() => {
+    if (isElectron) window.dhurta.setOverlay(overlayOpen)
+  }, [overlayOpen])
+
+  useEffect(() => {
+    if (!isElectron) return
+    const open = () => setPaletteOpen(true)
+    window.dhurta.on('ui:palette', open as never)
+    return () => window.dhurta.off('ui:palette', open as never)
+  }, [])
+
+  const commands = useMemo<PaletteCommand[]>(() => {
+    if (!paletteOpen) return []
+    const list: PaletteCommand[] = tabs.map(t => ({
+      id: `tab-${t.id}`, group: 'Tabs', title: t.title || 'New Tab', subtitle: t.url,
+      iconUrl: t.url.startsWith('http') ? t.url : undefined, run: () => switchTab(t.id),
+    }))
+    const add = (group: PaletteCommand['group'], title: string, run: () => void, keywords = '', shortcut?: string) =>
+      list.push({ id: `${group}-${title}`, group, title, run, keywords, shortcut })
+    const panel = (id: Parameters<typeof setActivePanel>[0], title: string, keywords = '') =>
+      add('Panels', title, () => setActivePanel(id), keywords)
+
+    add('Actions', 'New tab', () => newTab(), 'open', 'Ctrl+T')
+    add('Actions', 'New Ghost tab', () => newTab('', true), 'private tor incognito', 'Ctrl+Shift+N')
+    if (activeTabId > 0) {
+      add('Actions', 'Close tab', () => closeTab(activeTabId), '', 'Ctrl+W')
+      add('Actions', 'Duplicate tab', () => duplicateTab(activeTabId), 'copy clone')
+      add('Actions', 'Reload page', handleReload, 'refresh', 'Ctrl+R')
+      add('Actions', 'Bookmark this page', handleBookmark, 'save star favourite')
+      add('Actions', 'Toggle reader mode', () => toggleReader(activeTabId), 'reading article')
+    }
+    add('Actions', 'Reopen closed tab', reopenTab, 'restore undo', 'Ctrl+Shift+T')
+    add('Actions', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme', toggleTheme, 'appearance colour mode')
+    add('Actions', 'Show or hide bookmarks bar', toggleBookmarksBar, 'toolbar')
+
+    for (const [url, title, keywords] of [
+      ['dhurta://history', 'History', 'visited'], ['dhurta://bookmarks', 'Bookmarks', 'saved favourites'],
+      ['dhurta://downloads', 'Downloads', 'files'], ['dhurta://omni', 'Omni dashboard', 'privacy stats'],
+      ['dhurta://privacy', 'Privacy policy', ''], ['dhurta://update', 'Updates', 'version'],
+    ]) add('Pages', title, () => handleNavigate(url), keywords)
+
+    panel('settings', 'Settings', 'preferences search engine wallpaper')
+    panel('security', 'Security', 'privacy ad blocker cookies fingerprint webrtc')
+    panel('network', 'Network', 'vpn proxy tor')
+    panel('extensions', 'Extensions', 'addons')
+    panel('ai', 'AI assistant', 'chat')
+    panel('media', 'Media downloader', 'video audio')
+    panel('data', 'Data hub', 'storage clear')
+    panel('transparency', 'Transparency', 'blocked trackers')
+    panel('connect', 'Connect', 'share link')
+    panel('interceptor', 'Request interceptor', 'developer')
+    panel('shortcuts', 'Keyboard shortcuts', 'keys help')
+    return list
+  }, [paletteOpen, tabs, activeTabId, theme, switchTab, setActivePanel, newTab, closeTab, duplicateTab, reopenTab,
+      toggleReader, toggleTheme, toggleBookmarksBar, handleReload, handleBookmark, handleNavigate])
+
   // Keyboard shortcuts
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -391,6 +451,7 @@ export default function App() {
       if (e.altKey && !e.ctrlKey && e.key === 'ArrowLeft')  { e.preventDefault(); window.dhurta.goBack(activeTabId) }
       if (e.altKey && !e.ctrlKey && e.key === 'ArrowRight') { e.preventDefault(); window.dhurta.goForward(activeTabId) }
 
+      if (e.ctrlKey && !e.shiftKey && !e.altKey && e.key === 'k') { e.preventDefault(); setTabSearchOpen(false); setPaletteOpen(v => !v); return }
       if (e.ctrlKey && e.key === 'f') { e.preventDefault(); window.dispatchEvent(new CustomEvent('dhurta:findInPage')) }
       if (e.ctrlKey) {
         // ── Zoom ─────────────────────────────────────────────────────────────
@@ -747,6 +808,15 @@ export default function App() {
           onSwitch={switchTab}
           onOpenClosed={handleNavigate}
           onClose={() => setTabSearchOpen(false)}
+        />
+      )}
+
+      {paletteOpen && (
+        <CommandPalette
+          commands={commands}
+          searchLabel="Search the web"
+          onSearch={handleNavigate}
+          onClose={() => setPaletteOpen(false)}
         />
       )}
 

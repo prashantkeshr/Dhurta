@@ -13,24 +13,6 @@
 import type { Session } from 'electron'
 import { PORTS, CHROME_UA, SETTINGS, NetContext } from './types'
 
-// Privacy-relevant request-header normalization shared by ghost tabs and
-// anti-fingerprint normal tabs. Applied on EVERY outbound request:
-//   DNT / Sec-GPC     — assert "do not track" / "global privacy control" so
-//                       compliant sites (and the law, in some regions) must honor it.
-//   Accept-Language   — pinned to en-US to MATCH the JS-side navigator.language
-//                       spoof. Without this the header still carries the real OS
-//                       locale, which is both a standalone leak AND a contradiction
-//                       with the spoofed navigator.language — the mismatch itself
-//                       fingerprints the session as "a spoofed browser".
-function normalizePrivacyHeaders(sess: Session): void {
-  sess.webRequest.onBeforeSendHeaders((details, callback) => {
-    details.requestHeaders['DNT'] = '1'
-    details.requestHeaders['Sec-GPC'] = '1'
-    details.requestHeaders['Accept-Language'] = 'en-US,en;q=0.9'
-    callback({ requestHeaders: details.requestHeaders })
-  })
-}
-
 // ── Ghost (Tor) session hardening ────────────────────────────────────────────
 // A ghost tab lives in its own in-memory partition and must exit exclusively via
 // Tor. Everything here is fail-closed: if any step can't be satisfied the tab
@@ -55,15 +37,6 @@ export function applyGhostPermissionsAndHeaders(ctx: NetContext, sess: Session):
     if (permission === 'media' || permission === 'geolocation') cb(false)
     else cb(true)
   })
-
-  // Each ghost tab gets its own unique memory: partition, so the ad/tracker
-  // blocker (registered once for persist:default) must be enabled per-session
-  // here. Wrapped in try/catch: a blocker failure must not abort hardening and
-  // leave the tab in a half-configured state.
-  try { ctx.enableAdBlocker(sess) } catch (_) {}
-
-  // Pin privacy headers so they match the JS-side spoof (see helper comment).
-  normalizePrivacyHeaders(sess)
 
   // Strip "Electron/x.x" from the UA — sites that detect Electron render broken,
   // and a unique Electron UA is itself a fingerprint. Present as plain Chrome.
@@ -114,10 +87,6 @@ export async function hardenNormalSession(ctx: NetContext, sess: Session): Promi
       if (permission === 'geolocation') cb(false)
       else cb(true)
     })
-    // Same header normalization as ghost mode — without it the anti-fingerprint
-    // JS spoof of navigator.language is contradicted by the real-locale
-    // Accept-Language header, and that contradiction fingerprints the session.
-    normalizePrivacyHeaders(sess)
   }
 
   // Proxy application always runs. If IP rotation is on and we have an active

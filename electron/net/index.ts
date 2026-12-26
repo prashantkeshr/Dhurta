@@ -45,8 +45,6 @@ export interface NetHostDeps {
   getSetting(key: string): string | null
   /** persist a setting. */
   setSetting(key: string, value: string): void
-  /** enable the ad/tracker blocker on a session. */
-  enableAdBlocker(sess: Session): void
   /** Called right after ghost sessions are upgraded from the fast proxy rail to
    *  real Tor. Swapping a session's proxy does NOT retroactively re-route
    *  content already rendered — without this hook the user keeps looking at a
@@ -99,7 +97,6 @@ function buildContext(deps: NetHostDeps): NetContext {
     getSetting: (key: string) => deps.getSetting(key),
     setSetting: (key: string, value: string) => deps.setSetting(key, value),
     sendToRenderer: (channel: string, ...args: unknown[]) => safeSend(channel, ...args),
-    enableAdBlocker: (sess: Session) => deps.enableAdBlocker(sess),
   }
 }
 
@@ -114,48 +111,16 @@ export function netContext(): NetContext {
   return _ctx
 }
 
-// ── Progressive Ghost session — instant open, silent upgrade to Tor ──────────
-// A cold Tor bootstrap takes ~15-25s. Blocking ghost-tab creation on that (the
-// original design) meant every "enable Ghost Mode" click either sat on a spinner
-// for that long or failed outright if Tor couldn't start at all — and any orphan/
-// port issue turned into "Ghost Mode is broken" from the user's perspective.
-//
-// Instead: open the tab immediately on whichever proxy is fastest to get (an
-// already-active VPN proxy, instantly; otherwise a fresh free-proxy fetch, a few
-// seconds), and register the session to be silently re-pointed at the real Tor
-// SOCKS listener the instant Tor finishes bootstrapping in the background. If
-// NEITHER a cached nor a fresh proxy is available, fall back to the original
-// fail-closed behavior (apply the Tor rule anyway — Chromium blocks with
-// ECONNREFUSED rather than ever leaking direct). The real IP is never exposed on
-// any path; the only thing that varies is how many hops protect it while Tor
-// finishes coming up.
+// ── Ghost session: Tor or nothing ────────────────────────────────────────────
+// Until Tor has bootstrapped, the Tor proxy rule refuses every connection, so
+// nothing leaves the machine. The session is remembered and its tabs are loaded
+// the moment Tor is ready. Public proxies are never used for Ghost traffic.
 export async function openGhostSession(
   ctx: NetContext, sess: Session
-): Promise<{ rail: 'tor' | 'proxy' | 'pending'; proxy?: string }> {
+): Promise<{ rail: 'tor' | 'pending' }> {
   applyGhostPermissionsAndHeaders(ctx, sess)
-
-  if (isTorReady()) {
-    await applyTorProxyRule(sess)
-    return { rail: 'tor' }
-  }
-
-  // Tor isn't up yet. Prefer an already-active VPN proxy — instant, no network
-  // round-trip. Otherwise fetch a fresh one in parallel with Tor's own bootstrap
-  // (which ghost:enable already kicked off). Never touch the DB directly — go
-  // through ctx, per the net-layer contract.
-  const cachedProxy = ctx.getSetting(SETTINGS.activeProxy)
-  const fastProxy = cachedProxy || await fetchFreeProxy().catch(() => null)
-
-  if (fastProxy) {
-    await sess.setProxy({ proxyRules: `socks5://${fastProxy}`, proxyBypassRules: '' })
-    _pendingTorUpgrade.add(sess)
-    onTorReady(() => upgradePendingGhostSessions())
-    return { rail: 'proxy', proxy: fastProxy }
-  }
-
-  // No fast proxy available either — fail closed exactly as before: the Tor rule
-  // blocks (ECONNREFUSED) until Tor bootstraps, never a direct/unprotected leak.
   await applyTorProxyRule(sess)
+  if (isTorReady()) return { rail: 'tor' }
   _pendingTorUpgrade.add(sess)
   onTorReady(() => upgradePendingGhostSessions())
   return { rail: 'pending' }

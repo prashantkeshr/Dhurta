@@ -36,6 +36,7 @@ const GROUPS: ShortcutGroup[] = [
   {
     title: 'Page',
     items: [
+      { keys: ['Ctrl', 'K'],        label: 'Command palette' },
       { keys: ['Ctrl', 'F'],        label: 'Find in page' },
       { keys: ['Ctrl', 'P'],        label: 'Print page' },
       { keys: ['Ctrl', '+'],        label: 'Zoom in' },

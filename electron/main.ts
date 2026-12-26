@@ -197,11 +197,7 @@ app.whenReady().then(async () => {
     console.error('[Dhurta] DB init failed:', e)
   }
 
-  try {
-    await setupAdBlocker(session.defaultSession)
-  } catch (e) {
-    console.error('[Dhurta] AdBlocker failed:', e)
-  }
+  setupAdBlocker()
 
   // Hard-block sensitive permissions for all regular BrowserView sessions.
   // Ghost sessions have their own stricter handler in createBrowserView().

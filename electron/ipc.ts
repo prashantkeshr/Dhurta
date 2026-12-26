@@ -25,7 +25,8 @@ import {
   type NetHostDeps,
 } from './net'
 import { CHROME_UA } from './net/types'
-import { enableAdBlocker, getBlockedCount } from './adBlocker'
+import { installRequestPolicy } from './net/requestPolicy'
+import { getBlockedCount } from './adBlocker'
 import { isLockEnabled, verifyPin, verifyRecovery, setupPin, changePin, clearPin } from './appLock'
 import { resolveToolUrl, shutdownAllTools } from './tools'
 import { getMediaToolsStatus, installMediaTools, ytdlpCommand, ffmpegLocation } from './mediaTools'
@@ -515,6 +516,8 @@ interface Tab {
   loading: boolean
   ghost: boolean
   jsDisabled: boolean
+  /** Ghost only: the address to load once Tor is ready. */
+  pendingUrl?: string
   pinned: boolean
   muted: boolean
   playing: boolean
@@ -644,7 +647,7 @@ interface CreatedView {
   // means neither a cached VPN proxy nor a fresh free-proxy fetch was available,
   // so the session fails closed on the (not-yet-live) Tor rule — the one case
   // where the tab genuinely cannot load anything until Tor finishes bootstrapping.
-  ghostRail?: 'tor' | 'proxy' | 'pending'
+  ghostRail?: 'tor' | 'pending'
 }
 
 async function createBrowserView(ghost: boolean): Promise<CreatedView> {
@@ -668,6 +671,7 @@ async function createBrowserView(ghost: boolean): Promise<CreatedView> {
   // wired up, leaking the real IP/DNS.
   const ctx = netContext()
   let ghostRail: CreatedView['ghostRail']
+  installRequestPolicy(sess, { ghost, flag: getSecurityFlag })
   if (ghost) ghostRail = (await openGhostSession(ctx, sess)).rail
   else       await hardenNormalSession(ctx, sess)
 
@@ -1162,6 +1166,12 @@ function attachViewEvents(tab: Tab) {
 
   wc.on('before-input-event', (e, input) => {
     if (input.type !== 'keyDown' || !input.control || input.meta || input.shift) return
+    if (input.key.toLowerCase() === 'k') {
+      e.preventDefault()
+      win.webContents.focus()
+      safeSend(win, 'ui:palette')
+      return
+    }
     let next: number | null = null
     if (input.key === '=' || input.key === '+') {
       next = Math.min(3, Math.round((wc.getZoomFactor() + 0.1) * 10) / 10)
@@ -1806,8 +1816,7 @@ export function registerIpcHandlers() {
     },
     setSetting: (key: string, value: string) => {
       getDb().prepare('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)').run(key, value)
-    },
-    enableAdBlocker,
+    },
     onGhostSessionsUpgraded: (sessions) => {
       // A session's proxy swap (fast rail → real Tor) doesn't retroactively
       // re-route content already rendered — reload each open ghost tab backed
@@ -1816,9 +1825,16 @@ export function registerIpcHandlers() {
       const upgraded = new Set(sessions)
       for (const [, tab] of tabs) {
         if (!tab.ghost || !upgraded.has(tab.view.webContents.session)) continue
-        if (isNewTabUrl(tab.url)) continue // nothing rendered yet — no need to reload
-        if (tab.view.webContents.isDestroyed()) continue
-        tab.view.webContents.reload()
+        const wc = tab.view.webContents
+        if (wc.isDestroyed()) continue
+        // A waiting or error page is showing: go to the address it stood in for
+        const shown = wc.getURL()
+        const target = !shown || shown.startsWith('file:')
+          ? (shown && new URL(shown).searchParams.get('url')) || tab.pendingUrl
+          : ''
+        tab.pendingUrl = undefined
+        if (target) wc.loadURL(target).catch(() => {})
+        else if (!isNewTabUrl(tab.url)) wc.reload()
       }
     },
   }
@@ -2063,6 +2079,7 @@ export function registerIpcHandlers() {
     if (ghost) attachDownloadSession(view.webContents.session)
     showTab(id)
     if (ghost && ghostRail === 'pending') {
+      tab.pendingUrl = url
       // Neither an active VPN proxy nor a fresh free-proxy fetch was available,
       // so the session fails closed on the (not-yet-live) Tor rule — this is the
       // one case where the tab genuinely can't load anything yet. Every other
@@ -2506,18 +2523,18 @@ export function registerIpcHandlers() {
   })
 
   ipcMain.handle('privacy:clearCookies', async () => {
-    await session.defaultSession.clearStorageData({ storages: ['cookies'] })
+    await Promise.all(getNonGhostSessions().map(s => s.clearStorageData({ storages: ['cookies'] })))
   })
 
   ipcMain.handle('privacy:nuclearWipe', async () => {
     const win = getMainWindow()
+    const sessions = getNonGhostSessions()
     for (const [, t] of tabs) {
       if (win) win.removeBrowserView(t.view)
       ;(t.view.webContents as any).close?.()
     }
     tabs.clear()
-    await session.defaultSession.clearStorageData()
-    await session.defaultSession.clearCache()
+    await Promise.all(sessions.map(async s => { await s.clearStorageData(); await s.clearCache() }))
     nukeDatabase()
     app.exit(0)
   })
@@ -2651,6 +2668,16 @@ export function registerIpcHandlers() {
   })
   ipcMain.handle('security:setAutoClean', (_e, enabled: boolean) => {
     getDb().prepare('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)').run('security_autoClean', String(enabled))
+  })
+
+  // Web pages are native layers painted above the UI, so they are lifted off
+  // while a full-window overlay (command palette, tab search) is open.
+  ipcMain.handle('ui:setOverlay', (_e, open: boolean) => {
+    const win = getMainWindow()
+    const tab = tabs.get(activeTabId)
+    if (!win || !tab) return
+    if (open) win.removeBrowserView(tab.view)
+    else if (tab.url && !tab.url.startsWith('dhurta://')) showTab(activeTabId)
   })
 
   // Panel width sync
@@ -4040,11 +4067,6 @@ export function registerIpcHandlers() {
       req.end()
     })
   })
-
-  // Cookie auto-purge every 60 minutes
-  setInterval(async () => {
-    await session.defaultSession.clearStorageData({ storages: ['cookies'] })
-  }, 60 * 60 * 1000)
 
   // Note: ghost tabs get their Tor proxy at creation time (openGhostSession).
   // The proxy rule (socks5://127.0.0.1:19050) is static, so once Tor bootstraps

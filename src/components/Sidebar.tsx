@@ -121,7 +121,7 @@ export default function Sidebar({
       {/* Ghost toggle — primary action, always prominent */}
       <button
         title={ghostMode
-          ? (torActive ? 'Ghost ON · Tor active ✓' : 'Ghost ON · upgrading to Tor…')
+          ? (torActive ? 'Ghost ON · Tor active ✓' : 'Ghost ON · connecting to Tor…')
           : 'Enable Ghost Mode — Tor routing + fingerprint spoofing'}
         onClick={onToggleGhost}
         className="w-10 h-10 flex items-center justify-center mb-0.5 transition-all duration-300 active:scale-[0.92] relative"

@@ -1,44 +1,36 @@
-import { ElectronBlocker } from '@cliqz/adblocker-electron'
-import { Session } from 'electron'
+import { ElectronBlocker, Request } from '@cliqz/adblocker-electron'
+import type { CallbackResponse } from 'electron'
 import path from 'path'
 import fs from 'fs'
 import { app } from 'electron'
 
-let blocker: ElectronBlocker | null = null
+let engine: ElectronBlocker | null = null
 
 // Session-lifetime counter of blocked ad/tracker requests — surfaced in the
 // Omni dashboard as a concrete "here's what was actually stopped" stat.
 let blockedCount = 0
 export function getBlockedCount() { return blockedCount }
 
-export async function setupAdBlocker(sess: Session) {
-  const resourcesPath = app.isPackaged
-    ? path.join(process.resourcesPath, 'resources', 'filters')
-    : path.join(__dirname, '../resources/filters')
-
-  const easylistPath = path.join(resourcesPath, 'easylist.txt')
-
+/** Load the filter lists from disk when present, else download them. */
+export async function setupAdBlocker() {
   try {
-    if (fs.existsSync(easylistPath)) {
-      blocker = await ElectronBlocker.fromLists(fetch, [
-        `file://${easylistPath}`,
-      ])
-    } else {
-      // Fallback: load from bundled minimal list
-      blocker = await ElectronBlocker.fromPrebuiltAdsOnly(fetch)
-    }
-    blocker.on('request-blocked', () => { blockedCount++ })
-    blocker.enableBlockingInSession(sess)
-    console.log('[Dhurta] AdBlocker active')
+    engine = await ElectronBlocker.fromPrebuiltAdsAndTracking(fetch, {
+      path: path.join(app.getPath('userData'), 'adblock-engine.bin'),
+      read: fs.promises.readFile,
+      write: fs.promises.writeFile,
+    })
+    console.log('[Dhurta] AdBlocker ready')
   } catch (e) {
     console.error('[Dhurta] AdBlocker init failed:', e)
   }
 }
 
-export function disableAdBlocker(sess: Session) {
-  blocker?.disableBlockingInSession(sess)
-}
-
-export function enableAdBlocker(sess: Session) {
-  blocker?.enableBlockingInSession(sess)
+export function matchAd(r: { id: number; url: string; type: string; page: string }): CallbackResponse {
+  if (!engine) return {}
+  const { match, redirect } = engine.match(Request.fromRawDetails({
+    requestId: String(r.id), url: r.url, sourceUrl: r.page, type: (r.type || 'other') as never,
+  }))
+  if (!match && !redirect) return {}
+  blockedCount++
+  return redirect ? { redirectURL: redirect.dataUrl } : { cancel: true }
 }

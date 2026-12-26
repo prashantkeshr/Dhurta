@@ -149,6 +149,7 @@ export interface DhurtaAPI {
   }>
   setWarmth(level: number): Promise<void>
   getWarmth(): Promise<number>
+  setOverlay(open: boolean): Promise<void>
   showDownloadPopup(pos: { x: number; y: number }): Promise<void>
   showWarmthPopup(pos: { x: number; y: number }): Promise<void>
   showSitePopup(pos: { x: number; y: number }, tabId: number, url: string): Promise<void>

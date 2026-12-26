@@ -15,7 +15,7 @@ const VALID_CHANNELS = new Set([
   'download:start', 'download:update', 'download:done',
   'pip:loadInMain', 'menu:action', 'context-menu:action',
   'extension:installed', 'appLock:locked',
-  'ghost:tor-crashed', 'ghost:tor-failed', 'ghost:upgradedToTor',
+  'ghost:tor-crashed', 'ghost:tor-failed', 'ghost:upgradedToTor', 'ui:palette',
   'tor:circuitRotated', 'tor:bootstrapProgress', 'pip:opened', 'pip:closed',
   'update:checking', 'update:available', 'update:not-available',
   'update:progress', 'update:downloaded', 'update:error',
@@ -59,6 +59,8 @@ contextBridge.exposeInMainWorld('dhurta', {
   torNewnym: () => ipcRenderer.invoke('tor:newnym'),
   torCircuitCount: () => ipcRenderer.invoke('tor:circuitCount'),
   getTorBootstrapProgress: () => ipcRenderer.invoke('tor:getBootstrapProgress'),
+
+  setOverlay: (open: boolean) => ipcRenderer.invoke('ui:setOverlay', open),
 
   // Screen warmth (eye-protection blue-light filter)
   setWarmth: (level: number) => ipcRenderer.invoke('display:setWarmth', level),

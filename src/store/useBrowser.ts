@@ -32,7 +32,7 @@ export function useBrowser() {
   const [torActive, setTorActive] = useState(false)
   // Ghost Mode is instant now (see toggleGhost) — there's no "connecting" wait
   // state anymore. This just means "Ghost Mode is on but Tor hasn't finished
-  // bootstrapping yet", so the UI can show "upgrading to Tor…" instead of a
+  // bootstrapping yet", so the UI can show "connecting to Tor…" instead of a
   // fixed on/off badge. It's derived, not a state variable, so it can never
   // drift out of sync with the two flags it depends on.
   const torConnecting = ghostMode && !torActive
@@ -267,13 +267,11 @@ export function useBrowser() {
     // Flip torActive so the sidebar shows the warning badge immediately.
     const onTorCrashed = () => { setTorActive(false) }
 
-    // Background Tor bootstrap finished — every ghost tab that was riding the
-    // fast proxy rail just got silently re-pointed at real Tor onion routing.
+    // Background Tor bootstrap finished — waiting ghost tabs are now loading over Tor.
     const onTorUpgraded = () => { setTorActive(true) }
 
     // Tor failed to start at all (e.g. orphaned process, blocked binary). Ghost
-    // tabs stay usable via the fast proxy rail; this just means they'll never
-    // upgrade to Tor until the user retries (re-enable Ghost Mode).
+    // tabs stay blocked until the user retries (re-enable Ghost Mode).
     const onTorFailed = (msg: string) => { console.error('[Ghost] Tor failed to start:', msg) }
 
     const onPipOpened = (title: string) => { setPipActive(true); setPipTitle(title ?? '') }
@@ -468,8 +466,7 @@ export function useBrowser() {
       // Tor happened to already be ready (e.g. re-enabling Ghost Mode after a
       // prior session left it running); otherwise torActive flips to true later
       // via the 'ghost:upgradedToTor' event once bootstrap actually completes.
-      // The ghost tab below opens immediately either way, riding a fast proxy
-      // rail until Tor is ready — never blocked on the ~15-25s bootstrap.
+      // The ghost tab below opens immediately and loads once Tor is ready.
       const result = await api().enableGhost() as { tor?: boolean } | undefined
       // Normal-tab sessions return to their direct baseline; ghost tabs stay
       // proxy/Tor-routed (and fail closed on their own if neither is available).
