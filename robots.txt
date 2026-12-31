@@ -1,11 +1,11 @@
 # Dhurta — Sovereign · Privacy-Native · Yours
-# https://dhurta.com
+# https://browser.dhurta.org
 
 User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://dhurta.com/sitemap.xml
+Sitemap: https://browser.dhurta.org/sitemap.xml
 
 # ── AI & LLM crawlers — welcome, we want to be indexed ──
 User-agent: GPTBot
